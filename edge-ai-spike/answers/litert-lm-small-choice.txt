@@ -1,0 +1,61 @@
+<a2ui-json>
+{
+  "version": "v1.0",
+  "createSurface": {
+    "surfaceId": "survey_surface",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        {
+          "id": "question_text",
+          "component": "Text",
+          "text": "What is your favorite color?"
+        },
+        {
+          "id": "color_picker",
+          "component": "ChoicePicker",
+          "label": "Select a color",
+          "options": [
+            {
+              "label": "Red",
+              "value": "red"
+            },
+            {
+              "label": "Blue",
+              "value": "blue"
+            },
+            {
+              "label": "Green",
+              "value": "green"
+            }
+          ],
+          "value": {
+            "path": "/survey/favorite_color"
+          },
+          "variant": "checkbox"
+        },
+        },
+        {
+          "id": "next_button",
+          "component": "Button",
+          "action": {
+            "event": {
+              "name": "submit",
+              "context": {}
+            }
+          },
+          "child": {
+            "id": "next_button_label",
+            "component": "Text",
+            "text": "Next"
+          }
+        }
+      ]
+    }
+  ]
+}
+</a2ui-json>

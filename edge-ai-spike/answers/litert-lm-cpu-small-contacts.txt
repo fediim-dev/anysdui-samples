@@ -1,0 +1,3 @@
+<a2ui-json>
+[{"version":"v1.0","createSurface":{"surfaceId":"contacts_list","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"List","direction":"vertical","children":[{"componentId":"contact_row_1","path":"/contacts/contact/1"},{"componentId":"contact_row_2","path":"/contacts/contact/2"},{"componentId":"contact_row_3","path":"/contacts/contact/3"}]}}]}]
+</a2ui-json>

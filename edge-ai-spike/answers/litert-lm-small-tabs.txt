@@ -1,0 +1,25 @@
+<a2ui-json>
+{
+  "version": "v1.0",
+  "createSurface": {
+    "surfaceId": "main",
+  },
+  "components": [
+    {
+      "id": "root",
+    },
+    {
+      "component": "Tabs",
+      "id": "tabs",
+      "tabs": [
+        {
+          "title": "Overview",
+          },
+        },
+        {
+          "title": "Details",
+        },
+      ]
+    }
+  ]
+</a2ui-json>

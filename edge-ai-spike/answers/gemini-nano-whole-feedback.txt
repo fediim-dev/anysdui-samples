@@ -1,0 +1,56 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "feedback_form",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "comment_field",
+              "component": "TextField",
+              "label": "Your Comment",
+              "placeholder": "Enter your feedback here",
+              "value": {
+                "path": "/form/comment"
+              },
+              "variant": "longText"
+            },
+            {
+              "id": "rating_slider",": "Slider",
+              "label": "Rating (1-5)",
+              "min": 1,
+              "max": 5,
+              "steps": 4,
+              "value": {
+                "path": "/form/rating"
+              }
+            },
+            {
+              "id": "submit_button",
+              "component": "Button",
+              "child": "submit_label",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "send_feedback"
+                }
+              }
+            },
+            {
+              "id": "submit_label",
+              "component": "Text",
+              "text": "Send Feedback"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

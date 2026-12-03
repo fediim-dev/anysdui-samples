@@ -1,0 +1,75 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "survey_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "question_container",
+              "component": "Column",
+              "align": "stretch",
+              "justify": "center",
+              "weight": 1.0,
+              "children": [
+                {
+                  "id": "question_text",
+                  "component": "Text",
+                  "text": "What is your favorite color?",
+                  "variant": "body",
+                  "weight": 0.5
+                },
+                {
+                  "id": "color_choice",
+                  "component": "ChoicePicker",
+                  "label": "Select a color:",
+                  "options": [
+                    {
+                      "label": "Red",
+                      "value": "red"
+                    },
+                    {
+                      "label": "Blue",
+                      "value": "blue"
+                    },
+                    {
+                      "label": "Green",
+                      "value": "green"
+                    }
+                  ],
+                  "value": {
+                    "path": "/form/favorite_color"
+                  },
+                  "variant": "checkbox"
+                }
+              ]
+            },
+            {
+              "id": "next_button",
+              "component": "Button",
+              "action": {
+                "event": {
+                  "name": "next_question",
+                  "context": {}
+                }
+              },
+              "child": {
+                "id": "next_label",
+                "component": "Text",
+                "text": "Next"
+              },
+              "variant": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

@@ -1,0 +1,54 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "product_surface",
+  "catalogId": "https://a2ui.org/specification/v1_0/catalogsbasic/catalog.json",
+  "DataModel": false,
+  "components": [
+    {
+      "id": "root",
+        "component": "Column",
+        "children": [
+          {
+            "id": "product_image_card",
+            "component": "Card",
+            "child": {
+              "id": "product_image",
+              "component": "Image",
+              "url": "https://example.com/product/image.jpg",
+              "description": "Product image",
+              "variant": "mediumFeature"
+            }
+          },
+          {
+            "id": "product_name",
+            "component": "Text",
+            "text": "Product Name",
+          
+          },
+          {
+            "id": "product_price",
+            "component": "Text",
+            "text": "Price: $999.999"          
+          },
+          {
+            "id": "buy_button",
+            "component": "Button",
+            "child": {
+              "id": "buy_label",
+              "component": "Text",
+              "text": "Buy Now"
+            },
+              "variant": "primary",
+            "action": {
+              "event": {
+                "name": "purchase_product_buy"
+              }
+            }
+          }
+        ]
+    }
+  ]
+}
+</a2ui-json>

@@ -1,0 +1,41 @@
+<a2ui-json>
+{
+  "version": "v1.0",
+  "createSurface": {
+    "surfaceId": "signin_surface",
+    "catalogId": "https://a2ui.org/specification/v1.0/catalogs/basic/catalog.json"
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Sign in"
+        },
+        {
+          "id": "email",
+          "component": "TextField",
+          "label": "Email",
+        },
+        {
+          "id": "password",
+          "component": "TextField",
+          "label": "Password",
+        },
+        {
+          "id": "submit",
+          "component": "Button",
+          "child": "submit_label",
+        }
+      ]
+    },
+    {
+      "id": "submit_label",
+      "component": "Text",
+      "text": "Sign in"
+    }
+  ]
+</a2ui-json>

@@ -1,0 +1,44 @@
+<a2ui-json>
+{
+  "version": "v1.0",
+  "createSurface": {
+    "surfaceId": "todo_list_surface",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "children": [
+          {
+            "id": "task1_checkbox",
+            "component": "CheckBox",
+            "label": "Task 1",
+            "value": {
+              "path": "/todo/task1"
+            }
+          },
+          {
+            "id": "task2_checkbox",
+            "component": "CheckBox",
+            "label": "Task 2",
+            "value": {
+              "path": "/todo/task2"
+            }
+          },
+          {
+            "id": "task3_checkbox",
+            "component": "CheckBox",
+            "label": "Task 3",
+            "value": {
+              "path": "/todo/task3"
+            }
+          }
+        ],
+        "align": "stretch",
+        "justify": "start"
+      }
+    ]
+  }
+}
+</a2ui-json>

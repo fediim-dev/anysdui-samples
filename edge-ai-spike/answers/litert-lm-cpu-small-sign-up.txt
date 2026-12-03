@@ -1,0 +1,76 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "registration_form",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Create Account"
+            },
+            {
+              "id": "name",
+              "component": "TextField",
+              "label": "Full Name",
+              "placeholder": "Enter your full name",
+              "value": {
+                "path": "/form/name"
+              }
+            },
+            {
+              "id": "email",
+              "component": "TextField",
+              "label": "Email",
+              "placeholder": "Enter your email address",
+              "value": {
+                "path": "/form/email"
+              }
+            },
+            {
+              "id": "password",
+              "component": "TextField",
+              "label": "Password",
+              "variant": "obscured",
+              "value": {
+                "path": "/form/password"
+              }
+            },
+            {
+              "id": "terms",
+              "component": "CheckBox",
+              "label": "I accept the terms",
+              "value": {
+                "path": "/form/accepted"
+              }
+            },
+            {
+              "id": "submit",
+              "component": "Button",
+              "child": "submit_label",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "create_account"
+                }
+              }
+            },
+            {
+              "id": "submit_label",
+              "component": "Text",
+              "text": "Create Account"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

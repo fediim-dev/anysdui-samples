@@ -1,0 +1,69 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "counter_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Row",
+          "children": [
+            {
+              "componentId": "Text",
+              "id": "counter_display",
+              "component": "Text",
+              "text": "100",
+              "variant": "body"
+            },
+            {
+              "componentId": "Button",
+              "id": "minus_button",
+              "component": "Button",
+              "action": {
+                "event": {
+                  "name": "decrement",
+                  "context": {
+                    "counter_value": {
+                      "path": "/counter/value"
+                    }
+                  }
+                }
+              },
+              "child": {
+                "componentId": "Text",
+                "text": "-",
+                "variant": "body"
+              },
+              "variant": "primary"
+            },
+            {
+              "componentId": "Button",
+              "id": "plus_button",
+              "component": "Button",
+              "action": {
+                "event": {
+                  "name": "increment",
+                  "context": {
+                    "counter_value": {
+                      "path": "/counter/value"
+                    }
+                  }
+                }
+              },
+              "child": {
+                "componentId": "Text",
+                "text": "+",
+                "variant": "body"
+              },
+              "variant": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

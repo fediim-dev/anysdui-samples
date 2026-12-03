@@ -1,0 +1,74 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "contacts_list",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "List",
+          "children": [
+            {
+              "componentId": "contact_item_1",
+              "path": "/contacts/contact_1"
+            },
+            {
+              "componentId": "contact_item_2",
+              "path": "/contacts/contact_2"
+            },
+            {
+              "componentId": "contact_item_3",
+              "path": "/contacts/contact_3"
+            }
+          ]
+        },
+        {
+          "id": "contact_item_1",
+          "component": "Card",
+          "child": {
+            "componentId": "contact_icon_1",
+            "path": "/contacts/contact_1/icon"
+          }
+        },
+        {
+          "id": "contact_item_2",
+          "component": "Card",
+          "child": {
+            "componentId": "contact_icon_2",
+            "path": "/contacts/contact_2/icon"
+          }
+        },
+        {
+          "id": "contact_item_3",
+          "component": "Card",
+          "child": {
+            "componentId": "contact_icon_3",
+            "path": "/contacts/contact_3/icon"
+          }
+        },
+        {
+          "id": "contact_icon_1",
+          "component": "Icon",
+          "name": "accountCircle",
+          "weight": 0.2
+        },
+        {
+          "id": "contact_icon_2",
+          "component": "Icon",
+          "name": "accountCircle",
+          "weight": 0.2
+        },
+        {
+          "id": "contact_icon_3",
+          "component": "Icon",
+          "name": "accountCircle",
+          "weight": 0.2
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

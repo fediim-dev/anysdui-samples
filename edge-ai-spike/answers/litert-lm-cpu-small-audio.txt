@@ -1,0 +1,3 @@
+<a2ui-json>
+[{"version":"v1.0","createSurface":{"surfaceId":"podcast_episode_surface","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"Card","child":"episode_content","weight":1},{"id":"episode_content","component":"Column","align":"stretch","justify":"start","weight":1},{"id":"title","component":"Text","text":"Episode Title Here"},{"id":"description","component":"Text","text":"Episode Description Here"},{"id":"audio_player","component":"AudioPlayer","description":"Podcast Audio Player","url":"https://example.com/podcast/episode_1.mp3"}]}}]
+</a2ui-json>

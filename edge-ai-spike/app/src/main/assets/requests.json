@@ -1,0 +1,22 @@
+[
+  {"id": "sign-in", "prompt": "Create a sign-in form with an email field, a password field and a Sign in button"},
+  {"id": "sign-up", "prompt": "Create a registration form with name, email and password fields, a checkbox to accept the terms and a Create account button"},
+  {"id": "feedback", "prompt": "Create a feedback form with a comment text field, a slider for a rating from 1 to 5 and a Send button"},
+  {"id": "newsletter", "prompt": "Create a card with a title, an email field and a Subscribe button"},
+  {"id": "profile-card", "prompt": "Create a profile card with a person icon, a name, a job title and a Follow button"},
+  {"id": "product-card", "prompt": "Create a product card with an image, a product name, a price and a Buy button"},
+  {"id": "weather-card", "prompt": "Create a weather card that shows the city, the temperature and a short forecast text"},
+  {"id": "counter", "prompt": "Create a counter with a large number and two buttons, Minus and Plus, in a row"},
+  {"id": "todo-list", "prompt": "Create a to-do list with three tasks, each a checkbox with a label"},
+  {"id": "contacts", "prompt": "Create a list of three contacts, each a row with an icon and a name"},
+  {"id": "settings", "prompt": "Create a settings screen with a checkbox for notifications, a checkbox for dark mode and a slider for the volume"},
+  {"id": "date-picker", "prompt": "Create a booking form with a date and time input and a Confirm button"},
+  {"id": "choice", "prompt": "Create a survey question with a choice picker offering three answers and a Next button"},
+  {"id": "tabs", "prompt": "Create tabs named Overview and Details, each showing one line of text"},
+  {"id": "modal", "prompt": "Create a Delete button that opens a dialog asking the user to confirm"},
+  {"id": "video", "prompt": "Create a media card with a video player and a title under it"},
+  {"id": "audio", "prompt": "Create a podcast episode card with a title, a description and an audio player"},
+  {"id": "article", "prompt": "Create an article view with a headline, an image, a divider and two paragraphs of text"},
+  {"id": "pricing", "prompt": "Create two pricing cards side by side, each with a plan name, a price and a Choose button"},
+  {"id": "empty-state", "prompt": "Create an empty state with an icon, a message saying there are no messages and a Refresh button"}
+]

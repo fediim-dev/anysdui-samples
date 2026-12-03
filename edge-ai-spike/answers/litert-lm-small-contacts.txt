@@ -1,0 +1,66 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "contacts_list_surface",
+  "catalogId": "https://a2ui.org/specification/v1_0/catalogsbasic/catalog.json",
+  "DataModel": false,
+},
+  "components": [
+    {
+      "id": "root",
+      "component": "Column"
+      "children": [
+        {
+          "id": "contact_1",
+          "component": "List"
+          "children": [
+            {
+              "id": "icon_1",
+              "component": "Icon",
+              "name": "home"
+            },
+            {
+              "id": "name_1",
+              "component": "Text",
+              "text": "Contact One"
+            }
+          ]
+        },
+        {
+          "id": "contact_2",
+          "component": "List"
+          "children": [
+            {
+              "id": "icon_2",
+              "component": "Icon",
+              "name": "mail"
+            },
+            {
+              "id": "name_2",
+              "component": "Text",
+              "text": "Contact Two Two"
+            }
+          ]
+        },
+        {
+          "id": "contact_3",
+          "component": "List"
+          "children": [
+            {
+              "id": "icon_3",
+              "component": "Icon",
+              "name": "phone"
+            },
+            {
+              "id": "name_3",
+              "component": "Text",
+              "text": "Contact Three"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</a2ui-json>

@@ -1,0 +1,57 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "article_view",
+      "catalogId": "https://a2ui.org/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false
+    },
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "children": [
+          {
+            "id": "title",
+            "component": "Text",
+            "text": {
+              "path": "/article/title"
+            }
+            "variant": "body"
+          },
+          {
+            "id": "image",
+            "component": "Image",
+            "url": "https://example.com/article_image.jpg",
+            "description": "A descriptive image of the article content.",
+            "fit": "cover",
+            "variant": "mediumFeature"
+          },
+          {
+            "id": "divider",
+            "component": "Divider",
+            "axis": "horizontal"
+          },
+          {
+            "id": "paragraph1",
+            "component": "Text",
+            "text": {
+              "path": "/article/paragraph1"
+            }
+            "variant": "body"
+          },
+          {
+            "id": "paragraph2",
+            "component": "Text",
+            "text": {
+              "path": "/article/paragraph/2"
+            }
+            "variant": "body"
+          }
+        ]
+      }
+    ]
+  }
+]
+</a2ui-json>

@@ -1,0 +1,9 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+__pycache__/
+.venv/
+.build/
+.DS_Store

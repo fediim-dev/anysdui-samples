@@ -1,0 +1,13 @@
+{
+  "anysdui_xr_panel": {
+    "widthDp": 1024,
+    "heightDp": 720,
+    "offsetDp": { "x": 0, "y": 0, "z": 0 }
+  },
+  "anysdui_theme": {
+    "mode": "dark",
+    "colors": {
+      "primary": "#112233"
+    }
+  }
+}

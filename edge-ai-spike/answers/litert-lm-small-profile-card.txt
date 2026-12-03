@@ -1,0 +1,39 @@
+<a2ui-json>
+{
+  "version": "v1.0",
+  "createSurface": {
+    "surfaceId": "profile_surface",
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        {
+          "id": "person_icon",
+          "component": "Icon",
+          "name": "person"
+        },
+        {
+          "id": "name",          "component": "Text",
+          "text": "Name"
+        },
+        {
+          "id": "job_title",          "component": "Text",
+          "text": "Job Title"
+        },
+        {
+          "id": "follow_button",          "component": "Button",
+          "action": {
+            "event": {
+              "name": "follow"
+            },
+            "context": {}
+          },
+          "child": "Follow"
+        }
+      ]
+    }
+  ]
+}
+</a2ui-json>

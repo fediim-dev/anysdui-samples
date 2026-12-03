@@ -1,0 +1,52 @@
+<a2ui-json>
+{
+  "version": "v1.0",
+  "createSurface": {
+    "surfaceId": "weather_surface",
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        {
+          "id": "city",
+          "component": "Text",
+          "text": "City Name"
+        },
+        {
+          "id": "temp",
+          "component": "Text",
+          "text": "Temperature: 25°C"
+        },
+        {
+          "id": "forecast",
+          "component": "Text",
+          "text": "Forecast:Sunny, 25°C"
+        }
+      ]
+    },
+    {
+      "id": "weather_card",
+      "component": "Card",
+      "children": [
+        {
+          "id": "city_text",
+          "component": "Text",
+          "text": "City Name"
+        },
+        {
+          "id": "temp_text",
+          "component": "Text",
+          "text": "Temperature: 25°C"
+        },
+        {
+          "id": "forecast_text",
+          "component": "Text",
+          "text": "Forecast:Sunny, 2, 5°C"
+        }
+      ]
+    }
+  ]
+}
+</a2ui-json>

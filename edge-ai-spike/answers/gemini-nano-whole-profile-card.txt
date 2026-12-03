@@ -1,0 +1,55 @@
+<a2ui-json>
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "profile_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Row",
+          "children": [
+            {
+              "componentId": "person_icon",
+              "component": "Icon",
+              "id": "person_icon",
+              "name": "person"
+            },
+            {
+              "componentId": "name_text",
+              "component": "Text",
+              "id": "name_text",
+              "text": "Jane Doe"
+            },
+            {
+              "componentId": "job_title_text",
+              "component": "Text",
+              "id": "job_title_text",
+              "text": "Software Engineer"
+            },
+            {
+              "componentId": "follow_button",
+              "component": "Button",
+              "id": "follow_button",
+              "child": "follow_label",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "follow_user"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "follow_label",
+          "component": "Text",
+          "text": "Follow"
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>
