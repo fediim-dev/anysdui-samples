@@ -1,0 +1,54 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "delete_surface",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Modal",
+        "trigger": {
+          "componentId": "delete_button",
+          "path": "/delete_button"
+        },
+        "content": {
+          "componentId": "confirm_text",
+          "text": "Are you sure you want to delete this item?"
+        },
+        "weight": 1
+      },
+      {
+        "id": "delete_button",
+        "component": "Button",
+        "child": {
+          "componentId": "delete_label",
+          "text": "Delete"
+        },
+        "variant": "primary",
+        "action": {
+          "event": {
+            "name": "delete_item",
+            "context": {
+              "itemId": {
+                "@path": "/item/id"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "confirm_text",
+        "component": "Text",
+        "text": "Confirm deletion"
+      },
+      {
+        "id": "delete_label",
+        "component": "Text",
+        "text": "Delete"
+      }
+    ]
+  }
+}
+</a2ui-json>

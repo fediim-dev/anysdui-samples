@@ -1,0 +1,120 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "contacts_list",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "List",
+          "children": [
+            {
+              "componentId": "contact_item",
+              "path": "/contacts/list"
+            }
+          ]
+        },
+        {
+          "id": "contact_item",
+          "component": "Card",
+          "child": "contact_row"
+        },
+        {
+          "id": "contact_row",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "contact_icon",
+              "component": "Icon",
+              "name": "home"
+            },
+            {
+              "componentId": "contact_name",
+              "component": "Text",
+              "text": "Contact Name"
+            }
+          ]
+
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "contacts_list",
+      "components": [
+        {
+          "id": "contact_item",
+          "component": "Card",
+          "child": "contact_row"
+        },
+        {
+          "id": "contact_row",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "contact_icon",
+              "component": "Icon",
+              "name": "home"
+            },
+            {
+              "componentId": "contact_name",
+              "component": "Text",
+              "text": "Contact Name"
+            }
+          ]
+        },
+        {
+          "id": "contact_item_2",
+          "component": "Card",
+          "child": "contact_row"
+        },
+        {
+          "id": "contact_row_2",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "contact_icon_2",
+              "component": "Icon",
+              "name": "mail"
+            },
+            {
+              "componentId": "contact_name_2",
+              "component": "Text",
+              "text": "Another Contact"
+            }
+          ]
+        },
+        {
+          "id": "contact_item_3",
+          "component": "Card",
+          "child": "contact_row"
+        },
+        {
+          "id": "contact_row_3",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "contact_icon_3",
+              "component": "Icon",
+              "name": "phone"
+            },
+            {
+              "componentId": "contact_name_3",
+              "component": "Text",
+              "text": "Third Contact"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

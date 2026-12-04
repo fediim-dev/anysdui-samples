@@ -1,0 +1,35 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "terms",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "terms",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsCheckbox",
+                    "label": "I accept the terms",
+                    "value": {
+                        "@path": "/form/terms"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "terms",
+            "path": "/form",
+            "value": {
+                "terms": false
+            }
+        }
+    }
+]

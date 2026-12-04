@@ -1,0 +1,105 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "pricing_surface",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+  },
+  "components": [
+    {
+      "id": "root",
+      "component": "Column",
+      "children": [
+        {
+          "id": "plan_card_1",
+          "component": "Card",
+          "child": "plan_card_1_content",
+          "weight": 1
+        },
+        {
+          "id": "plan_card_2",
+          "component": "Card",
+          "child": "plan_card_2_content",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "plan_card_1_content",
+      "component": "Column",
+      "align": "stretch",
+      "children": [
+        {
+          "id": "plan_name_1",
+          "component": "Text",
+          "text": "Basic Plan",
+          "variant": "body"
+        },
+        {
+          "id": "price_1",
+          "component": "Text",
+          "text": "$19/month",
+          "variant": "caption"
+        },
+        {
+          "id": "choose_button_1",
+          "component": "Button",
+          "child": "choose_button_1_label",
+          "variant": "primary",
+          "action": {
+            "event": {
+              "name": "select_plan",
+              "context": {
+                "planId": "basic_plan"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "plan_card_2_content",
+      "component": "Column",
+      "align": "stretch",
+      "children": [
+        {
+          "id": "plan_name_2",
+          "component": "Text",
+          "text": "Premium Plan",
+          "variant": "body"
+        },
+        {
+          "id": "price_2",
+          "component": "Text",
+          "text": "$49/month",
+          "variant": "caption"
+        },
+        {
+          "id": "choose_button_2",
+          "component": "Button",
+          "child": "choose_button_2_label",
+          "variant": "primary",
+          "action": {
+            "event": {
+              "name": "select_plan",
+              "context": {
+                "planId": "premium_plan"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose_button_1_label",
+      "component": "Text",
+      "text": "Choose Plan 1"
+    },
+    {
+      "id": "choose_button_2_label",
+      "component": "Text",
+      "text": "Choose Plan 2"
+    }
+  ]
+}
+</a2ui-json>

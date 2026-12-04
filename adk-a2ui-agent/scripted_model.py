@@ -1,4 +1,4 @@
-"""Scripted ADK model for SPIKE-00 (#327): fixed A2UI v1.0 responses, no network, no LLM spend.
+"""Scripted ADK model: fixed A2UI v1.0 responses, no network, no LLM spend.
 
 Turn 1 answers any user text with a basic-catalog form. Turn 2 answers the renderer `action`
 with a confirmation. Each response wraps its A2UI messages in `<a2ui-json>...</a2ui-json>`, the

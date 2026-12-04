@@ -97,7 +97,7 @@ wheels = [
 ]
 
 [[package]]
-name = "adk-a2ui-agent-spike"
+name = "adk-a2ui-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

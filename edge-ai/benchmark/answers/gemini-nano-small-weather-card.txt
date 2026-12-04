@@ -1,0 +1,9 @@
+<a2ui-json>
+{"version":"1.0","createSurface":{"surfaceId":"weather_surface","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"Card","child":"weather_content","weight":1}]}
+{"id":"weather_content","component":"Column","align":"stretch","justify":"start","children":["Text","Text","Text"]
+{"id":"Text_city","component":"Text","text":"City: Weather Forecast"
+{"id":"Text_city_value","component":"Text","text":"San Francisco"
+{"id":"Text_temp","component":"Text","text":"Temperature: 68°F"}
+{"id":"Text_forecast","component":"Text","text":"Sunny with a chance of light rain."
+]
+</a2ui-json>

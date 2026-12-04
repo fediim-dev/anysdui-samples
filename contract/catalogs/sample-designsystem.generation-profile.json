@@ -433,6 +433,31 @@
                 }
             ]
         },
+        "CheckRule": {
+            "additionalProperties": false,
+            "description": "A single validation check rule applied to an input component. The condition function or path evaluates to a structured validation result object or a boolean (which is coerced to a validation result object).",
+            "properties": {
+                "condition": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/$defs/FunctionCall"
+                        }
+                    ],
+                    "description": "Path or function call evaluating to a structured validation result object or a boolean."
+                },
+                "message": {
+                    "description": "Optional fallback error message.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "condition"
+            ],
+            "type": "object"
+        },
         "ChildList": {
             "anyOf": [
                 {
@@ -1292,7 +1317,12 @@
                             "const": "shape"
                         },
                         "value": {
-                            "type": "string"
+                            "enum": [
+                                "large",
+                                "medium",
+                                "pill",
+                                "small"
+                            ]
                         }
                     },
                     "required": [
@@ -1432,7 +1462,7 @@
     "components": {
         "DsButton": {
             "additionalProperties": false,
-            "description": "Standard button component for the AnySDUI Design System.\n\nExposes options for variants, enabled state, custom click actions, and content slot.",
+            "description": "Standard button component for the AnySDUI Design System.\n\nExposes options for variants, enabled state, custom click actions, and content slot. Usage: Use DsButton for an action the user takes. Put its label in a child DsText and its handler in onClick; use variant ghost for a secondary or dismissive action.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
@@ -1445,22 +1475,8 @@
                     "description": "Composable content rendered inside the button row.",
                     "x-scope": "RowScope"
                 },
-                "enabled": {
-                    "$ref": "#/$defs/DynamicBoolean",
-                    "default": true,
-                    "description": "Whether the button responds to user interaction."
-                },
                 "id": {
                     "$ref": "#/$defs/ComponentId"
-                },
-                "loading": {
-                    "$ref": "#/$defs/DynamicBoolean",
-                    "default": false,
-                    "description": "Whether the button is in a loading state, suppressing click interactions."
-                },
-                "modifier": {
-                    "$ref": "#/$defs/ModifierOps",
-                    "description": "Layout modifiers applied to the button container."
                 },
                 "onClick": {
                     "$ref": "#/$defs/Action",
@@ -1491,12 +1507,12 @@
             "x-example": {
                 "component": "DsButton",
                 "content": [
-                    "discard_label"
+                    "cancel_label"
                 ],
-                "id": "discard_button",
+                "id": "cancel_button",
                 "onClick": {
                     "event": {
-                        "name": "discard_profile"
+                        "name": "cancel"
                     }
                 },
                 "variant": "ghost"
@@ -1504,7 +1520,7 @@
         },
         "DsCard": {
             "additionalProperties": false,
-            "description": "Standard card component for the AnySDUI Design System.\n\nProvides a bounded content container styled with the surface theme tokens.",
+            "description": "Standard card component for the AnySDUI Design System.\n\nProvides a bounded content container styled with the surface theme tokens. Usage: Use DsCard to group related content, with one DsColumn as its child. Do not use it as a page root or nest cards inside cards.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
@@ -1539,6 +1555,10 @@
                 "modifier": {
                     "$ref": "#/$defs/ModifierOps",
                     "description": "Layout modifiers applied to the card container."
+                },
+                "shape": {
+                    "$ref": "#/$defs/ShapeRef",
+                    "description": "Corner shape token of the card, `medium` by default."
                 }
             },
             "required": [
@@ -1552,12 +1572,16 @@
                 "content": [
                     "profile_column"
                 ],
-                "id": "root"
+                "id": "root",
+                "shape": {
+                    "type": "shape",
+                    "value": "large"
+                }
             }
         },
         "DsColumn": {
             "additionalProperties": false,
-            "description": "Standard vertical layout column for the AnySDUI Design System.\n\nPositions children vertically and applies spacing between them.",
+            "description": "Standard vertical layout column for the AnySDUI Design System.\n\nPositions children vertically and applies spacing between them. Usage: Use DsColumn to stack children top to bottom; it is the usual root of a screen. Set spacing instead of adding empty spacer components.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
@@ -1630,7 +1654,7 @@
         },
         "DsIcon": {
             "additionalProperties": false,
-            "description": "Standard icon container for the AnySDUI Design System.\n\nRenders an ImageVector at the specified dp size and applies the semantic tint.",
+            "description": "Standard icon container for the AnySDUI Design System.\n\nRenders an ImageVector at the specified dp size and applies the semantic tint. Usage: Use DsIcon for a design-system icon token. Give a meaningful icon an accessibility.label; for any other glyph use MaterialSymbol.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
@@ -1684,7 +1708,7 @@
         },
         "DsRow": {
             "additionalProperties": false,
-            "description": "Standard horizontal layout row for the AnySDUI Design System.\n\nPositions children horizontally and applies spacing between them.",
+            "description": "Standard horizontal layout row for the AnySDUI Design System.\n\nPositions children horizontally and applies spacing between them. Usage: Use DsRow to place a few children side by side, such as an icon and a label or a pair of buttons. Wrap long content in a DsColumn instead.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
@@ -1740,17 +1764,16 @@
             "x-example": {
                 "component": "DsRow",
                 "content": [
-                    "profile_icon",
-                    "profile_title"
+                    "cancel_button",
+                    "confirm_button"
                 ],
-                "id": "profile_header",
-                "spacing": 8,
-                "verticalAlignment": "centerVertically"
+                "id": "root",
+                "spacing": 8
             }
         },
         "DsText": {
             "additionalProperties": false,
-            "description": "Standard text component for the AnySDUI Design System.\n\nRenders read-only text styled using the system's typography and color tokens.",
+            "description": "Standard text component for the AnySDUI Design System.\n\nRenders read-only text styled using the system's typography and color tokens. Usage: Use DsText for every piece of text, including button labels. Pick the role with the style token (title, body, caption, button), never by setting a size.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
@@ -1769,9 +1792,22 @@
                 "id": {
                     "$ref": "#/$defs/ComponentId"
                 },
+                "maxLines": {
+                    "$ref": "#/$defs/DynamicNumber",
+                    "description": "Most lines to show before the text is cut; unlimited by default."
+                },
                 "modifier": {
                     "$ref": "#/$defs/ModifierOps",
                     "description": "Layout and styling modifiers to apply to the text."
+                },
+                "overflow": {
+                    "default": "clip",
+                    "description": "How text past `maxLines` is cut.",
+                    "enum": [
+                        "clip",
+                        "ellipsis",
+                        "visible"
+                    ]
                 },
                 "style": {
                     "$ref": "#/$defs/TypographyRef",
@@ -1784,6 +1820,18 @@
                 "text": {
                     "$ref": "#/$defs/DynamicString",
                     "description": "The text content to display."
+                },
+                "textAlign": {
+                    "default": "start",
+                    "description": "Horizontal alignment of the text within its bounds.",
+                    "enum": [
+                        "left",
+                        "right",
+                        "center",
+                        "justify",
+                        "start",
+                        "end"
+                    ]
                 }
             },
             "required": [
@@ -1794,30 +1842,30 @@
             "type": "object",
             "x-example": {
                 "component": "DsText",
-                "id": "profile_title",
+                "id": "headline",
                 "style": {
                     "type": "typography",
                     "value": "title"
                 },
-                "text": {
-                    "@path": "/profile/name"
-                }
+                "text": "Release notes"
             }
         },
         "DsTextField": {
             "additionalProperties": false,
-            "description": "Standard text input field for the AnySDUI Design System.\n\nRenders a label above the text box, with support for placeholders, enabled state, and state-hoisted value change notification.",
+            "description": "Standard text input field for the AnySDUI Design System.\n\nRenders a label above the text box, with support for placeholders, enabled state, and state-hoisted value change notification. Usage: Use DsTextField for one line of free text. Bind value to a path so input is stored, give it a label, and attach @checks for required or formatted input.",
             "properties": {
                 "@accessibility": {
                     "$ref": "#/$defs/AccessibilityAttributes"
                 },
+                "@checks": {
+                    "description": "A list of validation check rules to perform on the component.",
+                    "items": {
+                        "$ref": "#/$defs/CheckRule"
+                    },
+                    "type": "array"
+                },
                 "component": {
                     "const": "DsTextField"
-                },
-                "enabled": {
-                    "$ref": "#/$defs/DynamicBoolean",
-                    "default": true,
-                    "description": "Whether the input field is interactive."
                 },
                 "id": {
                     "$ref": "#/$defs/ComponentId"
@@ -1826,19 +1874,10 @@
                     "$ref": "#/$defs/DynamicString",
                     "description": "Text label displayed above the input field."
                 },
-                "modifier": {
-                    "$ref": "#/$defs/ModifierOps",
-                    "description": "Layout and styling modifiers to apply to the container."
-                },
                 "placeholder": {
                     "$ref": "#/$defs/DynamicString",
                     "default": "",
                     "description": "Hint text displayed when the input field is empty."
-                },
-                "readOnly": {
-                    "$ref": "#/$defs/DynamicBoolean",
-                    "default": false,
-                    "description": "Whether the input field is read-only and non-editable."
                 },
                 "value": {
                     "$ref": "#/$defs/DynamicString",
@@ -1854,56 +1893,12 @@
             "type": "object",
             "x-example": {
                 "component": "DsTextField",
-                "id": "profile_name_field",
-                "label": "Display name",
-                "placeholder": "Your name",
+                "id": "email_field",
+                "label": "Email",
+                "placeholder": "you@example.com",
                 "value": {
-                    "@path": "/profile/draftName"
+                    "@path": "/form/email"
                 }
-            }
-        },
-        "MaterialSymbol": {
-            "additionalProperties": false,
-            "description": "Google Material Symbols glyph drawn by ligature name from the bundled variable font.",
-            "properties": {
-                "@accessibility": {
-                    "$ref": "#/$defs/AccessibilityAttributes"
-                },
-                "component": {
-                    "const": "MaterialSymbol"
-                },
-                "id": {
-                    "$ref": "#/$defs/ComponentId"
-                },
-                "modifier": {
-                    "$ref": "#/$defs/ModifierOps",
-                    "description": "Layout modifiers applied to the symbol."
-                },
-                "name": {
-                    "$ref": "#/$defs/DynamicString",
-                    "description": "Ligature name of the symbol, for example `shopping_cart`."
-                },
-                "size": {
-                    "$ref": "#/$defs/DynamicNumber",
-                    "default": 24,
-                    "description": "Width and height of the square in dp."
-                },
-                "tint": {
-                    "$ref": "#/$defs/ColorRef",
-                    "description": "Glyph colour, defaulting to the current content colour."
-                }
-            },
-            "required": [
-                "id",
-                "component",
-                "name"
-            ],
-            "type": "object",
-            "x-example": {
-                "component": "MaterialSymbol",
-                "id": "root",
-                "name": "shopping_cart",
-                "size": 24
             }
         }
     },
@@ -2410,7 +2405,7 @@
             "type": "object"
         }
     },
-    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; DsTextField writes back to the path bound to value, is editable only when value is a path, and needs a label. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons; give a meaningful DsIcon an accessibility.label. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
+    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; Inputs (DsTextField, DsSwitch, DsCheckbox, DsSlider, DsChipGroup) write back to the path bound to value and are editable only when value is a path. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons. Lists are DsListItem rows; an empty list is one DsEmptyState. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
     "protocolVersion": "1.0",
     "x-nonNormative": true
 }

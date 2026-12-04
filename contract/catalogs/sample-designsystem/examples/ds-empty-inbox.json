@@ -1,0 +1,51 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "empty_inbox",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "empty_inbox",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsEmptyState",
+                    "message": "emptyInbox",
+                    "icon": {
+                        "type": "icon",
+                        "value": "check"
+                    },
+                    "actions": [
+                        "refresh_button"
+                    ]
+                },
+                {
+                    "id": "refresh_button",
+                    "component": "DsButton",
+                    "variant": "ghost",
+                    "onClick": {
+                        "event": {
+                            "name": "refresh"
+                        }
+                    },
+                    "content": [
+                        "refresh_label"
+                    ]
+                },
+                {
+                    "id": "refresh_label",
+                    "component": "DsText",
+                    "text": "Refresh",
+                    "style": {
+                        "type": "typography",
+                        "value": "button"
+                    }
+                }
+            ]
+        }
+    }
+]

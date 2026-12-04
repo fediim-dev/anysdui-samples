@@ -1,0 +1,23 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "upload",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "upload",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsProgressBar",
+                    "label": "Uploading photos",
+                    "progress": 0.4
+                }
+            ]
+        }
+    }
+]

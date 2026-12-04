@@ -1,0 +1,67 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "survey_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "question_title",
+              "component": "Text",
+              "text": "Please select your preferred option:",
+              "variant": "body"
+            },
+            {
+              "id": "choice_picker",
+              "component": "ChoicePicker",
+              "label": "Select an option",
+              "options": [
+                {
+                  "label": "Option A",
+                  "value": "option_a"
+                },
+                {
+                  "label": "Option B",
+                  "value": "option_b"
+                },
+                {
+                  "label": "Option C",
+                  "value": "option_c"
+                }
+              ],
+              "value": {
+                "@path": "/survey/choice_selection"
+              },
+              "variant": "mutuallyExclusive"
+            },
+            {
+              "id": "next_button",
+              "component": "Button",
+              "child": "next_label",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "next_survey",
+                  "userMessage": "Proceed to the next question"
+                }
+              }
+            },
+            {
+              "id": "next_label",
+              "component": "Text",
+              "text": "Next",
+              "variant": "body"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

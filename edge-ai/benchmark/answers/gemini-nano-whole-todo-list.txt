@@ -1,0 +1,3 @@
+<a2ui-json>
+[{"version":"1.0","createSurface":{"surfaceId":"todo_surface","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"List","direction":"vertical","children":["task_1","task_2","task_3"]},{"id":"task_1","component":"Card","child":"checkbox_1"},{"id":"task_2","component":"Card","child":"checkbox_2"},{"id":"task_3","component":"Card","child":"checkbox_3"}]}]
+</a2ui-json>

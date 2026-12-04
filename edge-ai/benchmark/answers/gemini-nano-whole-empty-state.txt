@@ -1,0 +1,57 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "empty_state_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Row",
+          "children": [
+            {
+              "componentId": "icon_message",
+              "component": "Icon",
+              "name": "info"
+            },
+            {
+              "componentId": "message_text",
+              "component": "Text",
+              "text": "There are no messages yet."
+            },
+            {
+              "componentId": "refresh_button",
+              "component": "Button",
+              "child": "refresh_icon",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "refresh_messages"
+                }
+              },
+              "child": "refresh_icon"
+            }
+          ]
+        },
+        {
+          "id": "icon_message",
+          "component": "Icon",
+          "name": "info"
+        },
+        {
+          "id": "message_text",
+          "component": "Text",
+          "text": "There are no messages yet."
+        },
+        {
+          "id": "refresh_icon",
+          "component": "Icon",
+          "name": "refresh"
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

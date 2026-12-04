@@ -1,0 +1,66 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "profile_surface",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "children": [
+          {
+            "id": "profile_card",
+            "component": "Card",
+            "child": "profile_content",
+            "weight": 1
+          },
+          {
+            "id": "follow_button",
+            "component": "Button",
+            "child": "follow_label",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "follow_user"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "profile_content",
+        "component": "Column",
+        "align": "stretch",
+        "justify": "start",
+        "children": [
+          {
+            "id": "person_icon",
+            "component": "Icon",
+            "name": "person"
+          },
+          {
+            "id": "name_text",
+            "component": "Text",
+            "text": "Jane Doe",
+            "variant": "body"
+          },
+          {
+            "id": "job_title_text",
+            "component": "Text",
+            "text": "Senior UI Designer",
+            "variant": "caption"
+          }
+        ]
+      },
+      {
+        "id": "follow_label",
+        "component": "Text",
+        "text": "Follow",
+        "variant": "body"
+      }
+    ]
+  }
+}
+</a2ui-json>

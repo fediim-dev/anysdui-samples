@@ -1,0 +1,40 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "topics",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "topics",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsChipGroup",
+                    "options": [
+                        "Kotlin",
+                        "Compose",
+                        "A2UI",
+                        "Design"
+                    ],
+                    "value": {
+                        "@path": "/interests"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "topics",
+            "path": "/interests",
+            "value": [
+                "Kotlin"
+            ]
+        }
+    }
+]

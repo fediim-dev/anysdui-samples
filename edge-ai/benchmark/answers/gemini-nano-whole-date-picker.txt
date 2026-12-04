@@ -1,0 +1,56 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "bookingForm",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "dateInput",
+              "component": "DateTimeInput",
+              "label": "Start Date",
+              "enableDate": true,
+              "enableTime": true,
+              "value": {
+                "@path": "/booking/startDateTime"
+              },
+              "max": "2099-12-31",
+              "min": "2000-01-01"
+            },
+            {
+              "id": "confirmButton",
+              "component": "Button",
+              "child": "confirmLabel",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "confirmBooking",
+                  "context": {
+                    "startDateTime": {
+                      "@path": "/booking/startDateTime"
+                    }
+                  }
+                }
+              },
+              "child": "confirmLabel",
+              "component": "Text",
+              "text": "Confirm Booking"
+            }
+          ]
+        },
+        {
+          "id": "confirmLabel",
+          "component": "Text",
+          "text": "Confirm Booking"
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

@@ -3,19 +3,52 @@
         "anyComponent": {
             "oneOf": [
                 {
+                    "$ref": "#/components/DsAvatar"
+                },
+                {
+                    "$ref": "#/components/DsBadge"
+                },
+                {
+                    "$ref": "#/components/DsBox"
+                },
+                {
                     "$ref": "#/components/DsButton"
                 },
                 {
                     "$ref": "#/components/DsCard"
                 },
                 {
+                    "$ref": "#/components/DsCheckbox"
+                },
+                {
+                    "$ref": "#/components/DsChipGroup"
+                },
+                {
                     "$ref": "#/components/DsColumn"
+                },
+                {
+                    "$ref": "#/components/DsEmptyState"
                 },
                 {
                     "$ref": "#/components/DsIcon"
                 },
                 {
+                    "$ref": "#/components/DsLinkButton"
+                },
+                {
+                    "$ref": "#/components/DsListItem"
+                },
+                {
+                    "$ref": "#/components/DsProgressBar"
+                },
+                {
                     "$ref": "#/components/DsRow"
+                },
+                {
+                    "$ref": "#/components/DsSlider"
+                },
+                {
+                    "$ref": "#/components/DsSwitch"
                 },
                 {
                     "$ref": "#/components/DsText"
@@ -84,6 +117,187 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
     "components": {
+        "DsAvatar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsAvatar"
+                        },
+                        "containerColor": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ColorRef",
+                            "default": {
+                                "type": "color",
+                                "value": "accent"
+                            },
+                            "description": "Fill colour token.",
+                            "x-default": "DsTheme.colors.accent"
+                        },
+                        "debugOutline": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Draws a hairline around the avatar while tuning a layout. Marked `@SduiIgnore` because it is not meant for agents; AnySDUI 1.0.0-alpha04 does not read that annotation yet, so the property is still listed.",
+                            "x-default": "false"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the avatar."
+                        },
+                        "name": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The person's display name; the initials come from it."
+                        },
+                        "shape": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ShapeRef",
+                            "description": "Shape token; `pill` draws a circle.",
+                            "x-default": "DsShapes.pill"
+                        },
+                        "size": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "default": 40,
+                            "description": "Width and height in dp.",
+                            "x-default": "40"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "name"
+                    ]
+                }
+            ],
+            "description": "A person's initials in a filled shape.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsAvatar",
+                "id": "avatar",
+                "name": {
+                    "@path": "/user/name"
+                },
+                "size": 48
+            },
+            "x-invariants": [
+                "`name` is `@SduiReadyWhenResolved`: while it is bound to a path with no data yet the surface draws its loading slot in the avatar's place, so an avatar never flashes empty initials. The initials are the first letters of the first two words of `name`."
+            ],
+            "x-usage": "Use DsAvatar to show a person, usually as the leading child of a DsListItem. Bind name to the person's name; it shows a loading state until the name arrives."
+        },
+        "DsBadge": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsBadge"
+                        },
+                        "containerColor": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ColorRef",
+                            "default": {
+                                "type": "color",
+                                "value": "error"
+                            },
+                            "description": "Fill colour token.",
+                            "x-default": "DsTheme.colors.error"
+                        },
+                        "count": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "The number to show."
+                        },
+                        "max": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "default": 99,
+                            "description": "Largest number shown before it is written as `max+`.",
+                            "x-default": "99"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the badge."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "count"
+                    ]
+                }
+            ],
+            "description": "Small count bubble, such as unread messages.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsBadge",
+                "count": {
+                    "@path": "/user/unread"
+                },
+                "id": "unread_badge"
+            },
+            "x-invariants": [
+                "A count of 0 or less draws nothing; a count above `max` shows `max+`."
+            ],
+            "x-usage": "Use DsBadge for a small count on top of another component, inside a DsBox with contentAlignment topEnd."
+        },
+        "DsBox": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsBox"
+                        },
+                        "content": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "Children drawn on top of each other.",
+                            "x-scope": "BoxScope"
+                        },
+                        "contentAlignment": {
+                            "default": "topStart",
+                            "description": "Where every child is placed inside the box.",
+                            "enum": [
+                                "topStart",
+                                "topCenter",
+                                "topEnd",
+                                "centerStart",
+                                "center",
+                                "centerEnd",
+                                "bottomStart",
+                                "bottomCenter",
+                                "bottomEnd"
+                            ],
+                            "x-default": "SduiAlignment.TopStart"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the box."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Stacks its children on top of each other, all at one alignment.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsBox",
+                "content": [
+                    "avatar",
+                    "unread_badge"
+                ],
+                "contentAlignment": "topEnd",
+                "id": "root"
+            },
+            "x-invariants": [
+                "Children are drawn in list order, so the last one is on top. The box provides its own `BoxScope` to them and no column or row scope, so a child's `weight` modifier does nothing."
+            ],
+            "x-usage": "Use DsBox only to overlay components, such as a DsBadge on a DsAvatar. Use DsColumn or DsRow for ordinary layout."
+        },
         "DsButton": {
             "allOf": [
                 {
@@ -132,7 +346,8 @@
                                 "ghost": "Transparent button showing text and/or icon in primary color.",
                                 "primary": "Filled button using the primary theme color.",
                                 "secondary": "Filled button using the accent theme color."
-                            }
+                            },
+                            "x-preferred": true
                         }
                     },
                     "required": [
@@ -145,26 +360,34 @@
             "description": "Standard button component for the AnySDUI Design System.\n\nExposes options for variants, enabled state, custom click actions, and content slot.",
             "type": "object",
             "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not put more than one primary DsButton on a screen; make the others secondary or ghost."
+            ],
             "x-example": {
                 "component": "DsButton",
                 "content": [
-                    "discard_label"
+                    "cancel_label"
                 ],
-                "id": "discard_button",
+                "id": "cancel_button",
                 "onClick": {
                     "event": {
-                        "name": "discard_profile"
+                        "name": "cancel"
                     }
                 },
                 "variant": "ghost"
             },
+            "x-invariants": [
+                "While `loading` is true the button ignores taps, whatever `enabled` says."
+            ],
+            "x-preferred": true,
             "x-stateSupport": [
                 "disabled",
                 "focused",
                 "hovered",
                 "loading",
                 "pressed"
-            ]
+            ],
+            "x-usage": "Use DsButton for an action the user takes. Put its label in a child DsText and its handler in onClick; use variant ghost for a secondary or dismissive action."
         },
         "DsCard": {
             "allOf": [
@@ -202,6 +425,11 @@
                         "modifier": {
                             "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
                             "description": "Layout modifiers applied to the card container."
+                        },
+                        "shape": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ShapeRef",
+                            "description": "Corner shape token of the card, `medium` by default.",
+                            "x-default": "DsShapes.medium"
                         }
                     },
                     "required": [
@@ -221,11 +449,151 @@
                 "content": [
                     "profile_column"
                 ],
-                "id": "root"
+                "id": "root",
+                "shape": {
+                    "type": "shape",
+                    "value": "large"
+                }
             },
             "x-invariants": [
                 "An omitted or unresolvable `containerColor` resolves to `DsTheme.colors.surface` and an omitted or unresolvable `contentColor` to `DsTheme.colors.onSurface`, so a payload that sets neither renders exactly as it did before either parameter existed."
-            ]
+            ],
+            "x-preferred": true,
+            "x-usage": "Use DsCard to group related content, with one DsColumn as its child. Do not use it as a page root or nest cards inside cards."
+        },
+        "DsCheckbox": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "$ref": "common_types.json#/$defs/Checkable"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsCheckbox"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the box takes input.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "Text shown after the box."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the row holding box and label."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Whether the box is checked.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Checkbox with a label, for an option the user confirms before submitting a form.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsCheckbox",
+                "id": "root",
+                "label": "I accept the terms",
+                "value": {
+                    "@path": "/form/terms"
+                }
+            },
+            "x-invariants": [
+                "A two-way `Boolean` pair like DsSwitch. Being `@SduiCheckable`, it takes `@checks`, so a form can require it: `{\"condition\": {\"@path\": \"/form/terms\"}, \"message\": \"...\"}`."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsCheckbox for an option confirmed with a form, such as accepting terms. Attach @checks to make it required."
+        },
+        "DsChipGroup": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsChipGroup"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the group."
+                        },
+                        "options": {
+                            "description": "The options to show, in order.",
+                            "items": {
+                                "minLength": 1,
+                                "type": "string"
+                            },
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true
+                        },
+                        "singleSelect": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "When true, selecting a chip clears the others.",
+                            "x-default": "false"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicStringList",
+                            "description": "The selected options.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "options",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Wrapping group of filter chips; the user selects any number of options.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not list more than about a dozen options; use a DsTextField search instead."
+            ],
+            "x-example": {
+                "component": "DsChipGroup",
+                "id": "root",
+                "options": [
+                    "Kotlin",
+                    "Compose",
+                    "A2UI",
+                    "Design"
+                ],
+                "value": {
+                    "@path": "/interests"
+                }
+            },
+            "x-invariants": [
+                "`value` is a two-way `List<String>`: the selected options, stored as a JSON array of strings. `options` is a literal array whose schema comes from `@SduiSchema`, because AnySDUI has no generated schema for a plain `List<String>` property."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsChipGroup to let the user pick tags or filters from a short fixed list. Bind value to a string-array path."
         },
         "DsColumn": {
             "allOf": [
@@ -301,7 +669,69 @@
                     }
                 ],
                 "spacing": 12
-            }
+            },
+            "x-preferred": true,
+            "x-usage": "Use DsColumn to stack children top to bottom; it is the usual root of a screen. Set spacing instead of adding empty spacer components."
+        },
+        "DsEmptyState": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "actions": {
+                            "$ref": "common_types.json#/$defs/ChildList",
+                            "description": "Buttons shown under the message, such as Retry.",
+                            "x-scope": "ColumnScope"
+                        },
+                        "component": {
+                            "const": "DsEmptyState"
+                        },
+                        "icon": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/IconRef",
+                            "default": {
+                                "type": "icon",
+                                "value": "info"
+                            },
+                            "description": "Icon token drawn above the message.",
+                            "x-default": "DsIcons.Info"
+                        },
+                        "message": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "A DsStrings key, or the text itself."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the column."
+                        }
+                    },
+                    "required": [
+                        "actions",
+                        "component",
+                        "message"
+                    ]
+                }
+            ],
+            "description": "Centered icon, message and optional actions for a screen with nothing to show.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "actions": [
+                    "refresh_button"
+                ],
+                "component": "DsEmptyState",
+                "icon": {
+                    "type": "icon",
+                    "value": "check"
+                },
+                "id": "root",
+                "message": "emptyInbox"
+            },
+            "x-invariants": [
+                "`message` is `@SduiRes(ResType.STRING)`: a key from DsStrings (`emptyInbox`, `offline`, `noResults`) shows that copy, and any other text is shown as written."
+            ],
+            "x-usage": "Use DsEmptyState as the whole content of a list or screen that has no items, with a DsStrings key as message and at most two DsButton actions."
         },
         "DsIcon": {
             "allOf": [
@@ -357,7 +787,178 @@
                     "type": "color",
                     "value": "primary"
                 }
-            }
+            },
+            "x-preferred": true,
+            "x-usage": "Use DsIcon for a design-system icon token. Give a meaningful icon an accessibility.label; for any other glyph use MaterialSymbol."
+        },
+        "DsLinkButton": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsLinkButton"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the button."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action run when the user taps the link."
+                        },
+                        "text": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "The link text."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "onClick",
+                        "text"
+                    ]
+                }
+            ],
+            "deprecated": true,
+            "description": "Text-only link button.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-deprecated-reason": "Use DsButton with variant ghost and a child DsText.",
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "DsListItem": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsListItem"
+                        },
+                        "headline": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "Main line of the row."
+                        },
+                        "leading": {
+                            "$ref": "common_types.json#/$defs/Child",
+                            "description": "The one component drawn before the text."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the row."
+                        },
+                        "onClick": {
+                            "$ref": "common_types.json#/$defs/Action",
+                            "description": "Action run when the user taps the row."
+                        },
+                        "showDivider": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether a divider is drawn under the row.",
+                            "x-default": "true"
+                        },
+                        "supporting": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "default": "",
+                            "description": "Secondary line under the headline; hidden when empty.",
+                            "x-default": "\"\""
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "headline",
+                        "leading",
+                        "onClick"
+                    ]
+                }
+            ],
+            "description": "One tappable row of a list: a leading child, a headline and an optional supporting line.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not put buttons inside a list item; the whole row is the tap target."
+            ],
+            "x-example": {
+                "component": "DsListItem",
+                "headline": "Ada Lovelace",
+                "id": "root",
+                "leading": "ada_avatar",
+                "onClick": {
+                    "event": {
+                        "context": {
+                            "thread": "ada"
+                        },
+                        "name": "open_thread"
+                    }
+                },
+                "supporting": "Notes on the engine"
+            },
+            "x-invariants": [
+                "`leading` holds exactly one component id (`@SduiChild`), usually a DsAvatar or a DsIcon; it is not a list."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsListItem for each row of a list of people, messages or settings. Put the avatar or icon in leading and handle the tap in onClick."
+        },
+        "DsProgressBar": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsProgressBar"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "default": "",
+                            "description": "Text shown above the bar; hidden when empty.",
+                            "x-default": "\"\""
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the column holding label and bar."
+                        },
+                        "progress": {
+                            "description": "Completed share of the task, from 0 to 1.",
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "progress"
+                    ]
+                }
+            ],
+            "description": "Horizontal bar showing how far a task has got.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not resend the whole surface to move the bar; send `updateComponents` for this node only."
+            ],
+            "x-example": {
+                "component": "DsProgressBar",
+                "id": "root",
+                "label": "Uploading photos",
+                "progress": 0.4
+            },
+            "x-invariants": [
+                "`progress` is a literal number from 0 to 1. Its schema is hand-written with `@SduiSchema`, which is how a catalog states a range or a literal-only number that a Kotlin type cannot express: STRICT validation refuses a `{\"@path\": ...}` binding or a string. 1.0.0-alpha04 does not check `minimum`/`maximum` at runtime, so the range guides the agent and the bar clamps anything outside it."
+            ],
+            "x-usage": "Use DsProgressBar for a task with a known share done, such as an upload."
         },
         "DsRow": {
             "allOf": [
@@ -420,13 +1021,152 @@
             "x-example": {
                 "component": "DsRow",
                 "content": [
-                    "profile_icon",
-                    "profile_title"
+                    "cancel_button",
+                    "confirm_button"
                 ],
-                "id": "profile_header",
-                "spacing": 8,
-                "verticalAlignment": "centerVertically"
-            }
+                "id": "root",
+                "spacing": 8
+            },
+            "x-preferred": true,
+            "x-usage": "Use DsRow to place a few children side by side, such as an icon and a label or a pair of buttons. Wrap long content in a DsColumn instead."
+        },
+        "DsSlider": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsSlider"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "Text shown above the slider."
+                        },
+                        "max": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "default": 1.0,
+                            "description": "Largest value.",
+                            "x-default": "1.0"
+                        },
+                        "min": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "default": 0.0,
+                            "description": "Smallest value.",
+                            "x-default": "0.0"
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the column holding label and slider."
+                        },
+                        "steps": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Number of discrete stops between `min` and `max`; 0 is continuous.",
+                            "x-default": "0"
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "Current number.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Slider choosing a number in a range, with a label above it.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not use a slider for an exact number such as a quantity; use a DsTextField."
+            ],
+            "x-example": {
+                "component": "DsSlider",
+                "id": "volume_slider",
+                "label": "Volume",
+                "max": 10,
+                "min": 0,
+                "steps": 9,
+                "value": {
+                    "@path": "/settings/volume"
+                }
+            },
+            "x-invariants": [
+                "A two-way `Double` pair: bound to a path, the renderer stores a JSON number. A value outside `min`..`max` is drawn clamped and stored unchanged until the user moves the thumb."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsSlider to pick an approximate value in a range, such as volume or a rating. Bind value to a number path."
+        },
+        "DsSwitch": {
+            "allOf": [
+                {
+                    "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsSwitch"
+                        },
+                        "enabled": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the switch takes input.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "common_types.json#/$defs/DynamicString",
+                            "description": "Text shown before the switch, describing the setting."
+                        },
+                        "modifier": {
+                            "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the row holding label and switch."
+                        },
+                        "value": {
+                            "$ref": "common_types.json#/$defs/DynamicBoolean",
+                            "description": "Whether the switch is on.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "On/off switch with a label, for a setting that applies at once.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not use a switch for a choice that only applies after a submit button; use DsCheckbox there."
+            ],
+            "x-example": {
+                "component": "DsSwitch",
+                "id": "wifi_switch",
+                "label": "Wi-Fi",
+                "value": {
+                    "@path": "/settings/wifi"
+                }
+            },
+            "x-invariants": [
+                "`value` and `onValueChange` are a two-way `Boolean` pair: bound to a path, each flip stores a JSON boolean there. A literal `value` draws the switch disabled."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsSwitch for a single setting that takes effect immediately. Bind value to a boolean path."
         },
         "DsText": {
             "allOf": [
@@ -447,9 +1187,24 @@
                         "component": {
                             "const": "DsText"
                         },
+                        "maxLines": {
+                            "$ref": "common_types.json#/$defs/DynamicNumber",
+                            "description": "Most lines to show before the text is cut; unlimited by default.",
+                            "x-default": "Int.MAX_VALUE"
+                        },
                         "modifier": {
                             "$ref": "anysdui_types.sample-designsystem.json#/$defs/ModifierOps",
                             "description": "Layout and styling modifiers to apply to the text."
+                        },
+                        "overflow": {
+                            "default": "clip",
+                            "description": "How text past `maxLines` is cut.",
+                            "enum": [
+                                "clip",
+                                "ellipsis",
+                                "visible"
+                            ],
+                            "x-default": "SduiTextOverflow.Clip"
                         },
                         "style": {
                             "$ref": "anysdui_types.sample-designsystem.json#/$defs/TypographyRef",
@@ -463,6 +1218,19 @@
                         "text": {
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "description": "The text content to display."
+                        },
+                        "textAlign": {
+                            "default": "start",
+                            "description": "Horizontal alignment of the text within its bounds.",
+                            "enum": [
+                                "left",
+                                "right",
+                                "center",
+                                "justify",
+                                "start",
+                                "end"
+                            ],
+                            "x-default": "SduiTextAlign.Start"
                         }
                     },
                     "required": [
@@ -474,22 +1242,31 @@
             "description": "Standard text component for the AnySDUI Design System.\n\nRenders read-only text styled using the system's typography and color tokens.",
             "type": "object",
             "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not write a hex colour into `color`; use a token such as `onSurface` so the text follows the light and dark palettes."
+            ],
             "x-example": {
                 "component": "DsText",
-                "id": "profile_title",
+                "id": "headline",
                 "style": {
                     "type": "typography",
                     "value": "title"
                 },
-                "text": {
-                    "@path": "/profile/name"
-                }
-            }
+                "text": "Release notes"
+            },
+            "x-invariants": [
+                "With no `color` the text takes the enclosing DsButton's or DsCard's content colour, so a label is readable on any filled surface."
+            ],
+            "x-preferred": true,
+            "x-usage": "Use DsText for every piece of text, including button labels. Pick the role with the style token (title, body, caption, button), never by setting a size."
         },
         "DsTextField": {
             "allOf": [
                 {
                     "$ref": "common_types.json#/$defs/ComponentCommon"
+                },
+                {
+                    "$ref": "common_types.json#/$defs/Checkable"
                 },
                 {
                     "properties": {
@@ -514,7 +1291,8 @@
                             "$ref": "common_types.json#/$defs/DynamicString",
                             "default": "",
                             "description": "Hint text displayed when the input field is empty.",
-                            "x-default": "\"\""
+                            "x-default": "\"\"",
+                            "x-preferred": true
                         },
                         "readOnly": {
                             "$ref": "common_types.json#/$defs/DynamicBoolean",
@@ -538,22 +1316,30 @@
             "description": "Standard text input field for the AnySDUI Design System.\n\nRenders a label above the text box, with support for placeholders, enabled state, and state-hoisted value change notification.",
             "type": "object",
             "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not validate input in the agent after submit; attach `@checks` (required, email, length, regex) so the renderer reports the problem as the user types. The example below leaves them out only because the 1.0.0-alpha04 example checker does not accept `@checks` yet; `src/jvmTest/resources/checks/sign-in.json` shows them and passes STRICT validation."
+            ],
             "x-example": {
                 "component": "DsTextField",
-                "id": "profile_name_field",
-                "label": "Display name",
-                "placeholder": "Your name",
+                "id": "email_field",
+                "label": "Email",
+                "placeholder": "you@example.com",
                 "value": {
-                    "@path": "/profile/draftName"
+                    "@path": "/form/email"
                 }
             },
+            "x-invariants": [
+                "`value` and `onValueChange` form a two-way pair: when `value` is a `{\"@path\": ...}` binding the renderer writes every keystroke back to that path; any other `value` is read-only."
+            ],
+            "x-preferred": true,
             "x-stateSupport": [
                 "disabled",
                 "focused",
                 "hovered",
                 "pressed",
                 "readOnly"
-            ]
+            ],
+            "x-usage": "Use DsTextField for one line of free text. Bind value to a path so input is stored, give it a label, and attach @checks for required or formatted input."
         },
         "MaterialSymbol": {
             "allOf": [
@@ -602,7 +1388,8 @@
             },
             "x-invariants": [
                 "Draws within a square of size dp. An unspecified tint means the content colour."
-            ]
+            ],
+            "x-usage": "Use MaterialSymbol for an icon the DsIcon tokens do not have, named by its Material Symbols ligature such as shopping_cart. Prefer DsIcon when a token exists."
         }
     },
     "description": "A standard Compose Multiplatform design system catalog for Server-Driven UI.",
@@ -1175,7 +1962,7 @@
             "type": "object"
         }
     },
-    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; DsTextField writes back to the path bound to value, is editable only when value is a path, and needs a label. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons; give a meaningful DsIcon an accessibility.label. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
+    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; Inputs (DsTextField, DsSwitch, DsCheckbox, DsSlider, DsChipGroup) write back to the path bound to value and are editable only when value is a path. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons. Lists are DsListItem rows; an empty list is one DsEmptyState. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
     "protocolVersion": "1.0",
     "title": "Sample Design System"
 }

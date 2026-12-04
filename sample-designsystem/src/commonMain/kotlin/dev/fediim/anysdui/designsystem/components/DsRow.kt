@@ -11,6 +11,8 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
+import dev.fediim.anysdui.annotations.SduiPreferred
+import dev.fediim.anysdui.annotations.SduiUsage
 import dev.fediim.anysdui.annotations.SduiHorizontalArrangement
 import dev.fediim.anysdui.annotations.SduiVerticalAlignment
 import dev.fediim.anysdui.runtime.LocalBoxScope
@@ -60,6 +62,10 @@ private fun resolveHorizontalArrangement(
  * @param modifier Layout and styling modifiers to apply to the row.
  * @param content Composable slot for the row's children.
  */
+@SduiUsage(
+    "Use DsRow to place a few children side by side, such as an icon and a label or a pair of buttons. Wrap long content in a DsColumn instead."
+)
+@SduiPreferred
 @SduiComponent
 @Composable
 fun DsRow(

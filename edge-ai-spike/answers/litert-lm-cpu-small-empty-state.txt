@@ -1,3 +1,0 @@
-<a2ui-json>
-[{"version":"v1.0","createSurface":{"surfaceId":"empty_state","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"Column","align":"center","justify":"center","weight":1},{"id":"icon","component":"Icon","name":"refresh"},{"id":"message","component":"Text","text":"There are no messages"},{"id":"refresh_button","component":"Button","action":{"event":{"name":"refresh"},"context":{}},"child":"refresh_icon"}]}]
-</a2ui-json>

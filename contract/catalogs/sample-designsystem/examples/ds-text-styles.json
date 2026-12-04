@@ -1,0 +1,47 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "text_styles",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "text_styles",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsColumn",
+                    "spacing": 4,
+                    "content": [
+                        "headline",
+                        "summary"
+                    ]
+                },
+                {
+                    "id": "headline",
+                    "component": "DsText",
+                    "text": "Release notes",
+                    "style": {
+                        "type": "typography",
+                        "value": "title"
+                    }
+                },
+                {
+                    "id": "summary",
+                    "component": "DsText",
+                    "text": "This release adds shapes, strings and eleven new components to the sample design system.",
+                    "maxLines": 2,
+                    "overflow": "ellipsis",
+                    "textAlign": "start",
+                    "color": {
+                        "type": "color",
+                        "value": "onSurface"
+                    }
+                }
+            ]
+        }
+    }
+]

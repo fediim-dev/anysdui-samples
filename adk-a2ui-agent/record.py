@@ -1,4 +1,4 @@
-"""SPIKE-00 (#327): record path S against the running agent (`agent.py`) over A2A 0.3.
+"""Record path S against the running agent (`agent.py`) over A2A 0.3.
 
 Writes into contract/fixtures/a2a/adk-0.3-a2ui-1.0-sdk010/ (the 0.6.0 run wrote adk-0.3-a2ui-1.0/):
   00-agent-card.json                         the fetched agent card

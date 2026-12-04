@@ -1,0 +1,48 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "podcast_episode_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Card",
+          "child": "episode_card_content",
+          "weight": 1
+        },
+        {
+          "id": "episode_card_content",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Episode Title Placeholder",
+              "variant": "body"
+            },
+            {
+              "id": "description",
+              "component": "Text",
+              "text": "This is a detailed description of the podcast episode.",
+              "variant": "body"
+            },
+            {
+              "id": "audio_player",
+              "component": "AudioPlayer",
+              "url": {
+                "@path": "/media/podcast/episodeUrl"
+              },
+              "description": "Podcast Episode Audio",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

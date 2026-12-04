@@ -1,0 +1,88 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "counter_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Row",
+          "children": [
+            {
+              "component": "Button",
+              "id": "minus_button",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "decrement_counter",
+                  "userMessage": "Decrease count"
+                }
+              },
+              "child": "minus_label",
+              "checks": [
+                {
+                  "condition": {
+                    "type": "FunctionCall",
+                    "args": {
+                      "@call": "numeric",
+                      "value": {
+                        "@path": "/counter/value"
+                      }
+                    }
+                  },
+                  "message": "Cannot decrement below zero"
+                }
+              ]
+            },
+            {
+              "component": "Text",
+              "id": "counter_display",
+              "text": "1000",
+              "variant": "body"
+            },
+            {
+              "component": "Button",
+              "id": "plus_button",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "increment_counter",
+                  "userMessage": "Increase count"
+                }
+              },
+              "child": "plus_label",
+              "checks": [
+                {
+                  "condition": {
+                    "type": "FunctionCall",
+                    "args": {
+                      "@call": "numeric",
+                      "value": {
+                        "@path": "/counter/value"
+                      }
+                    }
+                  },
+                  "message": "Cannot increment beyond maximum"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "minus_label",
+          "component": "Text",
+          "text": "Minus"
+        },
+        {
+          "id": "plus_label",
+          "component": "Text",
+          "text": "Plus"
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>
