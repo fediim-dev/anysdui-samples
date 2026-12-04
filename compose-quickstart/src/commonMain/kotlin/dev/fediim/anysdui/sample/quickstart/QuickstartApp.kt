@@ -30,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.patrykandpatrick.vico.compose.common.ProvideVicoTheme
+import com.patrykandpatrick.vico.compose.common.vicoTheme
 import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
 import dev.fediim.anysdui.compose.charts.anysdui.generated.ComposeChartsRenderer
 import dev.fediim.anysdui.compose.markdown.anysdui.generated.ComposeMarkdownRenderer
@@ -210,7 +212,8 @@ private fun QuickstartContent(bundle: QuickstartBundle) {
                         },
                         colors =
                             ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.secondary
+                                containerColor = MaterialTheme.colorScheme.secondary,
+                                contentColor = MaterialTheme.colorScheme.onSecondary,
                             ),
                     ) {
                         Text(activeThemeName)
@@ -237,7 +240,14 @@ private fun QuickstartContent(bundle: QuickstartBundle) {
                     )
                 }
 
-                SduiSurface(host = host, surfaceId = activeSurfaceId)
+                ProvideVicoTheme(
+                    vicoTheme.copy(
+                        textColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineColor = MaterialTheme.colorScheme.outlineVariant,
+                    )
+                ) {
+                    SduiSurface(host = host, surfaceId = activeSurfaceId)
+                }
             }
         }
     }
@@ -258,37 +268,22 @@ private fun ThemeSpec.toColorScheme(isDark: Boolean): ColorScheme {
     val surfaceVariant = c("surfaceVariant", Color(0xFFDCE3E9))
     val onSurfaceVariant = c("onSurfaceVariant", Color(0xFF40484D))
 
-    return if (isDark) {
-        darkColorScheme(
-            primary,
-            onPrimary,
-            primaryContainer,
-            onPrimaryContainer,
-            secondary,
-            onSecondary,
-            background,
-            onBackground,
-            surface,
-            onSurface,
-            surfaceVariant,
-            onSurfaceVariant,
-        )
-    } else {
-        lightColorScheme(
-            primary,
-            onPrimary,
-            primaryContainer,
-            onPrimaryContainer,
-            secondary,
-            onSecondary,
-            background,
-            onBackground,
-            surface,
-            onSurface,
-            surfaceVariant,
-            onSurfaceVariant,
-        )
-    }
+    // Named: the factories' fifth parameter is inversePrimary, so positional arguments shift.
+    val scheme = if (isDark) darkColorScheme() else lightColorScheme()
+    return scheme.copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        primaryContainer = primaryContainer,
+        onPrimaryContainer = onPrimaryContainer,
+        secondary = secondary,
+        onSecondary = onSecondary,
+        background = background,
+        onBackground = onBackground,
+        surface = surface,
+        onSurface = onSurface,
+        surfaceVariant = surfaceVariant,
+        onSurfaceVariant = onSurfaceVariant,
+    )
 }
 
 internal fun buildRegistrations(

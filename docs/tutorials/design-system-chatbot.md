@@ -648,7 +648,14 @@ fun ChatScreen(client: ChatClient) {
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                BasicTextField(draft, { draft = it }, Modifier.weight(1f).padding(8.dp))
+                BasicTextField(
+                    draft,
+                    { draft = it },
+                    Modifier.weight(1f)
+                        .padding(8.dp)
+                        .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
+                        .padding(12.dp),
+                )
                 BasicText(
                     "Send",
                     Modifier.clickable {

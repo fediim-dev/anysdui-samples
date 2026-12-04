@@ -31,6 +31,9 @@ kotlin {
             implementation("dev.fediim:anysdui-compose-basic")
             implementation("dev.fediim:anysdui-compose-material3")
             implementation("dev.fediim:anysdui-compose-charts")
+            // The charts take their colors from Vico's theme, which follows the system dark mode;
+            // the app provides one with its own text and line colors.
+            implementation("com.patrykandpatrick.vico:compose:3.3.1")
             implementation("dev.fediim:anysdui-compose-markdown")
             implementation("org.jetbrains.compose.runtime:runtime:1.12.0")
             implementation("org.jetbrains.compose.foundation:foundation:1.12.0")

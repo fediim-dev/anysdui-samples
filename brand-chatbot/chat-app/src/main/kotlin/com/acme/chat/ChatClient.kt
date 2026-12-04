@@ -4,12 +4,14 @@ import androidx.compose.runtime.mutableStateListOf
 import com.acme.chat.wire.BotPart
 import com.acme.chat.wire.ClientFrame
 import com.acme.chat.wire.ServerFrame
+import com.acme.chat.wire.decodeClientFrame
 import com.acme.chat.wire.decodeServerFrame
 import com.acme.chat.wire.encodeFrame
 import com.acme.sdui.anysdui.generated.BrandRenderer
 import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
 import dev.fediim.anysdui.protocol.A2uiJson
 import dev.fediim.anysdui.protocol.A2uiMessageSerializer
+import dev.fediim.anysdui.protocol.Action
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.runtime.ActionInterceptor
 import dev.fediim.anysdui.runtime.SurfaceHost
@@ -26,8 +28,10 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
@@ -53,6 +57,17 @@ fun toUserTurn(send: (String) -> Unit): ActionInterceptor = ActionInterceptor { 
     val actionJson = A2uiJson.encodeToJsonElement(A2uiMessageSerializer, action).jsonObject
     send(encodeFrame(ClientFrame.ActionTaken(actionJson)))
     null
+}
+
+/**
+ * The words a tapped quick reply (the event `reply`, its text in `context.text`) says for the user,
+ * or null for any other frame, so the chat shows them as the user's bubble.
+ */
+fun quickReplyText(frame: String): String? {
+    val action = (decodeClientFrame(frame) as? ClientFrame.ActionTaken)?.action ?: return null
+    val tapped = A2uiJson.decodeFromJsonElement(A2uiMessageSerializer, action) as? Action
+    if (tapped?.name != "reply") return null
+    return (tapped.context["text"] as? JsonPrimitive)?.contentOrNull
 }
 
 /**
@@ -98,7 +113,12 @@ class ChatClient(
             try {
                 http.webSocket(url) {
                     send(Frame.Text(encodeFrame(ClientFrame.Hello(capabilities()))))
-                    launch { for (frame in pending) send(Frame.Text(frame)) }
+                    launch {
+                        for (frame in pending) {
+                            quickReplyText(frame)?.let { messages += ChatMessage.FromUser(it) }
+                            send(Frame.Text(frame))
+                        }
+                    }
                     for (frame in incoming) {
                         val text = (frame as? Frame.Text)?.readText() ?: continue
                         try {
