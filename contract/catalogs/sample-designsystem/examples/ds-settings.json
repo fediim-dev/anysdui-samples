@@ -1,0 +1,56 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "settings",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "settings",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsColumn",
+                    "spacing": 8,
+                    "content": [
+                        "wifi_switch",
+                        "volume_slider"
+                    ]
+                },
+                {
+                    "id": "wifi_switch",
+                    "component": "DsSwitch",
+                    "label": "Wi-Fi",
+                    "value": {
+                        "@path": "/settings/wifi"
+                    }
+                },
+                {
+                    "id": "volume_slider",
+                    "component": "DsSlider",
+                    "label": "Volume",
+                    "value": {
+                        "@path": "/settings/volume"
+                    },
+                    "min": 0,
+                    "max": 10,
+                    "steps": 9
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "settings",
+            "path": "/settings",
+            "value": {
+                "wifi": true,
+                "volume": 4
+            }
+        }
+    }
+]

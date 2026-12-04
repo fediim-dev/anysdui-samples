@@ -1,0 +1,49 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "article_view",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Article Headline"
+            },
+            {
+              "id": "image_hero",
+              "component": "Image",
+              "url": {
+                "@path": "/articles/hero_image.jpg"
+              },
+              "description": "A compelling image related to the article",
+              "variant": "header"
+            },
+            {
+              "id": "divider",
+              "component": "Divider",
+              "axis": "horizontal"
+            },
+            {
+              "id": "paragraph_1",
+              "component": "Text",
+              "text": "This is the first paragraph of the article. It introduces the main topic and sets the stage for the content that follows. We aim to be engaging and informative for our readers."
+            },
+            {
+              "id": "paragraph_2",
+              "component": "Text",
+              "text": "The second paragraph delves deeper into the subject matter, providing more context and supporting details for the initial introduction. This section explores the nuances and implications of the topic discussed."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

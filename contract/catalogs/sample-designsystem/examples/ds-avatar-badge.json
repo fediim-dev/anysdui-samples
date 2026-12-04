@@ -1,0 +1,52 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "avatar_badge",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "avatar_badge",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsBox",
+                    "contentAlignment": "topEnd",
+                    "content": [
+                        "avatar",
+                        "unread_badge"
+                    ]
+                },
+                {
+                    "id": "avatar",
+                    "component": "DsAvatar",
+                    "name": {
+                        "@path": "/user/name"
+                    },
+                    "size": 48
+                },
+                {
+                    "id": "unread_badge",
+                    "component": "DsBadge",
+                    "count": {
+                        "@path": "/user/unread"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "avatar_badge",
+            "path": "/user",
+            "value": {
+                "name": "Grace Hopper",
+                "unread": 3
+            }
+        }
+    }
+]

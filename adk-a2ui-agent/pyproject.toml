@@ -1,7 +1,7 @@
 [project]
-name = "adk-a2ui-agent-spike"
+name = "adk-a2ui-agent"
 version = "0.1.0"
-description = "SPIKE-00 (#327): how far a scripted ADK agent on a2ui-agent-sdk gets towards A2UI v1.0 over A2A 0.3"
+description = "A scripted Google ADK agent emitting A2UI v1.0 through a2ui-agent-sdk over A2A 0.3"
 requires-python = ">=3.10"
 dependencies = [
     "a2ui-agent-sdk==0.10.0",

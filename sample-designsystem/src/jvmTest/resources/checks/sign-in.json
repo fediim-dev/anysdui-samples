@@ -1,0 +1,16 @@
+[
+  {"version": "1.0", "createSurface": {"surfaceId": "sign_in_checks", "catalogId": "urn:anysdui:sample-designsystem:1.0.0"}},
+  {"version": "1.0", "updateComponents": {"surfaceId": "sign_in_checks", "components": [
+    {"id": "root", "component": "DsColumn", "spacing": 12, "content": ["email_field", "terms_box", "submit_button"]},
+    {"id": "email_field", "component": "DsTextField", "label": "Email", "value": {"@path": "/form/email"}, "@checks": [
+      {"condition": {"@call": "required", "args": {"value": {"@path": "/form/email"}}}, "message": "Enter your email."},
+      {"condition": {"@call": "email", "args": {"value": {"@path": "/form/email"}}}, "message": "That is not an email address."}
+    ]},
+    {"id": "terms_box", "component": "DsCheckbox", "label": "I accept the terms", "value": {"@path": "/form/terms"}, "@checks": [
+      {"condition": {"@path": "/form/terms"}, "message": "Accept the terms to continue."}
+    ]},
+    {"id": "submit_button", "component": "DsButton", "onClick": {"event": {"name": "sign_in"}}, "content": ["submit_label"]},
+    {"id": "submit_label", "component": "DsText", "text": "Sign in", "style": {"type": "typography", "value": "button"}}
+  ]}},
+  {"version": "1.0", "updateDataModel": {"surfaceId": "sign_in_checks", "path": "/form", "value": {"email": "", "terms": false}}}
+]

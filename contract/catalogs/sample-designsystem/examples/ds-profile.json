@@ -14,6 +14,10 @@
                 {
                     "id": "root",
                     "component": "DsCard",
+                    "shape": {
+                        "type": "shape",
+                        "value": "large"
+                    },
                     "content": [
                         "profile_column"
                     ]

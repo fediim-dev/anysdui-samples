@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.annotations.ResType
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
+import dev.fediim.anysdui.annotations.SduiPreferred
+import dev.fediim.anysdui.annotations.SduiUsage
 import dev.fediim.anysdui.annotations.SduiRes
 import dev.fediim.anysdui.designsystem.DsTheme
 
@@ -23,6 +25,10 @@ import dev.fediim.anysdui.designsystem.DsTheme
  * @param size Dimensions in dp for width and height of the icon.
  * @param modifier Layout modifiers applied to the icon.
  */
+@SduiUsage(
+    "Use DsIcon for a design-system icon token. Give a meaningful icon an accessibility.label; for any other glyph use MaterialSymbol."
+)
+@SduiPreferred
 @SduiComponent
 @Composable
 fun DsIcon(

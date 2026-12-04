@@ -1,0 +1,77 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "product_list",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "List",
+          "children": [
+            {
+              "componentId": "product_card_template",
+              "path": "/products"
+            }
+          ]
+        },
+        {
+          "id": "product_card_template",
+          "component": "Card",
+          "child": "product_card_content"
+        },
+        {
+          "id": "product_card_content",
+          "component": "Row",
+          "align": "stretch",
+          "justify": "spaceBetween",
+          "children": [
+            {
+              "componentId": "product_image",
+              "component": "Image",
+              "description": "Product image",
+              "url": {
+                "@path": "/products/${item.imageUrl}"
+              },
+              "variant": "mediumFeature"
+            },
+            {
+              "componentId": "product_name",
+              "component": "Text",
+              "text": "Product Name"
+            },
+            {
+              "componentId": "product_price",
+              "component": "Text",
+              "text": "Price"
+            },
+            {
+              "componentId": "buy_button",
+              "component": "Button",
+              "child": "buy_label",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "buy_product",
+                  "context": {
+                    "productId": {
+                      "@path": "/products/${item.id}"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "buy_label",
+          "component": "Text",
+          "text": "Buy Now"
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

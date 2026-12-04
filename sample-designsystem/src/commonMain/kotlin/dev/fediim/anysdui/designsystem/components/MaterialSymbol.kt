@@ -21,6 +21,7 @@ import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiUsage
 import org.jetbrains.compose.resources.Font
 
 /**
@@ -42,6 +43,10 @@ import org.jetbrains.compose.resources.Font
     {"id": "root", "component": "MaterialSymbol", "name": "shopping_cart", "size": 24}
   ]}}
 ]""",
+)
+@SduiUsage(
+    "Use MaterialSymbol for an icon the DsIcon tokens do not have, named by its Material " +
+        "Symbols ligature such as shopping_cart. Prefer DsIcon when a token exists."
 )
 @SduiComponent
 @Composable

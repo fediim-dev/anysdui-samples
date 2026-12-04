@@ -1,0 +1,37 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "inbox",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "inbox",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsListItem",
+                    "headline": "Ada Lovelace",
+                    "supporting": "Notes on the engine",
+                    "leading": "ada_avatar",
+                    "onClick": {
+                        "event": {
+                            "name": "open_thread",
+                            "context": {
+                                "thread": "ada"
+                            }
+                        }
+                    }
+                },
+                {
+                    "id": "ada_avatar",
+                    "component": "DsAvatar",
+                    "name": "Ada Lovelace"
+                }
+            ]
+        }
+    }
+]

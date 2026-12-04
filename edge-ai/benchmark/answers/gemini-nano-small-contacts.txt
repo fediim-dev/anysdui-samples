@@ -1,0 +1,84 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "contacts_list",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "List",
+          "children": [
+            {
+              "componentId": "contact_row_1",
+              "path": "/contacts/contact_1"
+            },
+            {
+              "componentId": "contact_row_2",
+              "path": "/contacts/contact_2"
+            },
+            {
+              "componentId": "contact_row_3",
+              "path": "/contacts/contact_3"
+            }
+          ],
+          "direction": "vertical"
+        },
+        {
+          "id": "contact_row_1",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "icon_1",
+              "component": "Icon",
+              "name": "home"
+            },
+            {
+              "componentId": "name_1",
+              "component": "Text",
+              "text": "Contact One"
+            }
+          ]
+        },
+        {
+          "id": "contact_row_2",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "icon_2",
+              "component": "Icon",
+              "name": "mail"
+            },
+            {
+              "componentId": "name_2",
+              "component": "Text",
+              "text": "Contact Two"
+            }
+          ]
+        },
+        {
+          "id": "contact_row_3",
+          "component": "Row",
+          "align": "stretch",
+          "children": [
+            {
+              "componentId": "icon_3",
+              "component": "Icon",
+              "name": "person"
+            },
+            {
+              "componentId": "name_3",
+              "component": "Text",
+              "text": "Contact Three"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

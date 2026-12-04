@@ -1,0 +1,3 @@
+<a2ui-json>
+[{"version":"1.0","createSurface":{"surfaceId":"signup_surface","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"Column","align":"stretch","children":["title","email_field","subscribe_button"]},{"id":"title","component":"Text","text":"Sign Up"},{"id":"email_field","component":"TextField","label":"Email","value":{"@path":"/form/email"}},{"id":"subscribe_button","component":"Button","child":"subscribe_label","variant":"primary","action":{"event":{"name":"subscribe_action"}},{"id":"subscribe_label","component":"Text","text":"Subscribe"}]}}]
+</a2ui-json>

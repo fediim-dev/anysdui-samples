@@ -1,0 +1,47 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "settings_screen",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "notifications_check",
+              "component": "CheckBox",
+              "label": "Enable notifications",
+              "value": {
+                "@path": "/settings/notifications"
+              }
+            },
+            {
+              "id": "dark_mode_check",
+              "component": "CheckBox",
+              "label": "Enable dark mode",
+              "value": {
+                "@path": "/settings/darkMode"
+              }
+            },
+            {
+              "id": "volume_slider",
+              "component": "Slider",
+              "label": "Volume",
+              "min": 0,
+              "max": 100,
+              "steps": 1,
+              "value": {
+                "@path": "/settings/volume"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

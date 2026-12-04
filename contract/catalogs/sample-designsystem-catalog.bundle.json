@@ -3,19 +3,52 @@
         "anyComponent": {
             "oneOf": [
                 {
+                    "$ref": "#/components/DsAvatar"
+                },
+                {
+                    "$ref": "#/components/DsBadge"
+                },
+                {
+                    "$ref": "#/components/DsBox"
+                },
+                {
                     "$ref": "#/components/DsButton"
                 },
                 {
                     "$ref": "#/components/DsCard"
                 },
                 {
+                    "$ref": "#/components/DsCheckbox"
+                },
+                {
+                    "$ref": "#/components/DsChipGroup"
+                },
+                {
                     "$ref": "#/components/DsColumn"
+                },
+                {
+                    "$ref": "#/components/DsEmptyState"
                 },
                 {
                     "$ref": "#/components/DsIcon"
                 },
                 {
+                    "$ref": "#/components/DsLinkButton"
+                },
+                {
+                    "$ref": "#/components/DsListItem"
+                },
+                {
+                    "$ref": "#/components/DsProgressBar"
+                },
+                {
                     "$ref": "#/components/DsRow"
+                },
+                {
+                    "$ref": "#/components/DsSlider"
+                },
+                {
+                    "$ref": "#/components/DsSwitch"
                 },
                 {
                     "$ref": "#/components/DsText"
@@ -84,22 +117,22 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "catalogId": "urn:anysdui:sample-designsystem:1.0.0",
     "components": {
-        "DsButton": {
+        "DsAvatar": {
             "$defs": {
                 "AccessibilityAttributes": {
                     "additionalProperties": false,
                     "description": "Attributes to enhance accessibility when using assistive technologies like screen readers or model understanding.",
                     "properties": {
                         "description": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "Additional information provided by assistive technologies about an element such as instructions, format requirements, or result of an action. For example, a mute button might have a label of 'Mute' and a description of 'Silences notifications about this conversation'."
                         },
                         "hidden": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "description": "Hides the element and its children from assistive technologies when true. Default is false."
                         },
                         "label": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "A short string, typically 1 to 3 words, used by assistive technologies to convey the purpose or intent of an element. For example, an input field might have an accessible label of 'User ID' or a button might be labeled 'Submit'."
                         },
                         "live": {
@@ -128,7 +161,7 @@
                                     "properties": {
                                         "context": {
                                             "additionalProperties": {
-                                                "$ref": "#/components/DsButton/$defs/DynamicValue"
+                                                "$ref": "#/components/DsAvatar/$defs/DynamicValue"
                                             },
                                             "description": "A JSON object containing the key-value pairs for the action context. Values can be literals or paths. Use literal values unless the value must be dynamically bound to the data model. Do NOT use paths for static IDs.",
                                             "type": "object"
@@ -138,7 +171,7 @@
                                             "type": "string"
                                         },
                                         "userMessage": {
-                                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                                             "description": "An optional human-readable message describing the action performed by the user, resolved by the renderer and included in the outbound action message."
                                         }
                                     },
@@ -158,7 +191,7 @@
                             "description": "Executes a renderer or agent-side function.",
                             "properties": {
                                 "functionCall": {
-                                    "$ref": "#/components/DsButton/$defs/FunctionCall"
+                                    "$ref": "#/components/DsAvatar/$defs/FunctionCall"
                                 }
                             },
                             "required": [
@@ -174,7 +207,7 @@
                             "additionalProperties": false,
                             "properties": {
                                 "color": {
-                                    "$ref": "#/components/DsButton/$defs/ColorRef"
+                                    "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                 },
                                 "type": {
                                     "const": "solid"
@@ -195,7 +228,7 @@
                                 },
                                 "colors": {
                                     "items": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "minItems": 2,
                                     "type": "array"
@@ -241,7 +274,7 @@
                                 },
                                 "colors": {
                                     "items": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "minItems": 2,
                                     "type": "array"
@@ -279,7 +312,7 @@
                                 },
                                 "colors": {
                                     "items": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "minItems": 2,
                                     "type": "array"
@@ -308,14 +341,14 @@
                             "properties": {
                                 "colors": {
                                     "items": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "maxItems": 4,
                                     "minItems": 2,
                                     "type": "array"
                                 },
                                 "fallback": {
-                                    "$ref": "#/components/DsButton/$defs/ColorRef"
+                                    "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                 },
                                 "preset": {
                                     "enum": [
@@ -370,7 +403,7 @@
                                 "fallback": {
                                     "oneOf": [
                                         {
-                                            "$ref": "#/components/DsButton/$defs/ColorRef"
+                                            "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                         },
                                         {
                                             "additionalProperties": false,
@@ -381,7 +414,7 @@
                                                 },
                                                 "colors": {
                                                     "items": {
-                                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                                     },
                                                     "minItems": 2,
                                                     "type": "array"
@@ -427,7 +460,7 @@
                                                 },
                                                 "colors": {
                                                     "items": {
-                                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                                     },
                                                     "minItems": 2,
                                                     "type": "array"
@@ -465,7 +498,7 @@
                                                 },
                                                 "colors": {
                                                     "items": {
-                                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                                     },
                                                     "minItems": 2,
                                                     "type": "array"
@@ -505,7 +538,7 @@
                                                 "type": "number"
                                             },
                                             {
-                                                "$ref": "#/components/DsButton/$defs/ColorRef"
+                                                "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                             }
                                         ]
                                     },
@@ -533,7 +566,7 @@
                                 },
                                 "colors": {
                                     "items": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "maxItems": 25,
                                     "minItems": 4,
@@ -578,35 +611,6 @@
                         }
                     ]
                 },
-                "ChildList": {
-                    "oneOf": [
-                        {
-                            "description": "A static list of child component IDs.",
-                            "items": {
-                                "$ref": "#/components/DsButton/$defs/ComponentId"
-                            },
-                            "type": "array"
-                        },
-                        {
-                            "additionalProperties": false,
-                            "description": "A template for generating a dynamic list of children from a data model list. The `componentId` is the component to use as a template.",
-                            "properties": {
-                                "componentId": {
-                                    "$ref": "#/components/DsButton/$defs/ComponentId"
-                                },
-                                "path": {
-                                    "description": "The path to the list of component property objects in the data model.",
-                                    "type": "string"
-                                }
-                            },
-                            "required": [
-                                "componentId",
-                                "path"
-                            ],
-                            "type": "object"
-                        }
-                    ]
-                },
                 "ColorRef": {
                     "properties": {
                         "alpha": {
@@ -646,7 +650,7 @@
                 "ComponentCommon": {
                     "properties": {
                         "@accessibility": {
-                            "$ref": "#/components/DsButton/$defs/AccessibilityAttributes"
+                            "$ref": "#/components/DsAvatar/$defs/AccessibilityAttributes"
                         },
                         "@catalogId": {
                             "description": "The catalog ID for this component, overriding any surface-level default catalogId.",
@@ -657,13 +661,13 @@
                             "description": "Optional component-level metadata for vendor extensions.",
                             "properties": {
                                 "extensions": {
-                                    "$ref": "#/components/DsButton/$defs/Extensions"
+                                    "$ref": "#/components/DsAvatar/$defs/Extensions"
                                 }
                             },
                             "type": "object"
                         },
                         "id": {
-                            "$ref": "#/components/DsButton/$defs/ComponentId"
+                            "$ref": "#/components/DsAvatar/$defs/ComponentId"
                         }
                     },
                     "required": [
@@ -695,10 +699,10 @@
                             "type": "boolean"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/DataBinding"
+                            "$ref": "#/components/DsAvatar/$defs/DataBinding"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/FunctionCall"
+                            "$ref": "#/components/DsAvatar/$defs/FunctionCall"
                         }
                     ]
                 },
@@ -709,10 +713,10 @@
                             "type": "number"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/DataBinding"
+                            "$ref": "#/components/DsAvatar/$defs/DataBinding"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/FunctionCall"
+                            "$ref": "#/components/DsAvatar/$defs/FunctionCall"
                         }
                     ]
                 },
@@ -723,10 +727,10 @@
                             "type": "string"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/DataBinding"
+                            "$ref": "#/components/DsAvatar/$defs/DataBinding"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/FunctionCall"
+                            "$ref": "#/components/DsAvatar/$defs/FunctionCall"
                         }
                     ]
                 },
@@ -768,10 +772,10 @@
                             "type": "object"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/DataBinding"
+                            "$ref": "#/components/DsAvatar/$defs/DataBinding"
                         },
                         {
-                            "$ref": "#/components/DsButton/$defs/FunctionCall"
+                            "$ref": "#/components/DsAvatar/$defs/FunctionCall"
                         }
                     ]
                 },
@@ -810,7 +814,7 @@
                 "FunctionCall": {
                     "allOf": [
                         {
-                            "$ref": "#/components/DsButton/$defs/FunctionCommon"
+                            "$ref": "#/components/DsAvatar/$defs/FunctionCommon"
                         },
                         {
                             "oneOf": [
@@ -818,7 +822,7 @@
                                     "$ref": "#/$defs/anyFunction"
                                 },
                                 {
-                                    "$ref": "#/components/DsButton/$defs/IndexSystemFunction"
+                                    "$ref": "#/components/DsAvatar/$defs/IndexSystemFunction"
                                 }
                             ]
                         }
@@ -853,7 +857,7 @@
                         "args": {
                             "properties": {
                                 "offset": {
-                                    "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                                    "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                                     "default": 0,
                                     "description": "Optional. An offset to add to the 0-based index (e.g., 1 for 1-based indexing). Defaults to 0."
                                 }
@@ -1055,13 +1059,13 @@
                                 ],
                                 "properties": {
                                     "brush": {
-                                        "$ref": "#/components/DsButton/$defs/BrushRef"
+                                        "$ref": "#/components/DsAvatar/$defs/BrushRef"
                                     },
                                     "color": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "shape": {
-                                        "$ref": "#/components/DsButton/$defs/ShapeRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ShapeRef"
                                     },
                                     "type": {
                                         "const": "background"
@@ -1072,7 +1076,7 @@
                                 "additionalProperties": false,
                                 "properties": {
                                     "action": {
-                                        "$ref": "#/components/DsButton/$defs/Action"
+                                        "$ref": "#/components/DsAvatar/$defs/Action"
                                     },
                                     "enabled": {
                                         "type": "boolean"
@@ -1116,13 +1120,13 @@
                                 ],
                                 "properties": {
                                     "brush": {
-                                        "$ref": "#/components/DsButton/$defs/BrushRef"
+                                        "$ref": "#/components/DsAvatar/$defs/BrushRef"
                                     },
                                     "color": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "shape": {
-                                        "$ref": "#/components/DsButton/$defs/ShapeRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ShapeRef"
                                     },
                                     "type": {
                                         "const": "border"
@@ -1140,7 +1144,7 @@
                                 "additionalProperties": false,
                                 "properties": {
                                     "shape": {
-                                        "$ref": "#/components/DsButton/$defs/ShapeRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ShapeRef"
                                     },
                                     "type": {
                                         "const": "clip"
@@ -1154,19 +1158,19 @@
                                 "additionalProperties": false,
                                 "properties": {
                                     "ambientColor": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "clip": {
                                         "type": "boolean"
                                     },
                                     "elevation": {
-                                        "$ref": "#/components/DsButton/$defs/ElevationRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ElevationRef"
                                     },
                                     "shape": {
-                                        "$ref": "#/components/DsButton/$defs/ShapeRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ShapeRef"
                                     },
                                     "spotColor": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "type": {
                                         "const": "shadow"
@@ -1377,7 +1381,7 @@
                                         "type": "number"
                                     },
                                     "ambientShadowColor": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "cameraDistance": {
                                         "exclusiveMinimum": 0,
@@ -1410,13 +1414,13 @@
                                         "type": "number"
                                     },
                                     "shadowElevation": {
-                                        "$ref": "#/components/DsButton/$defs/ElevationRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ElevationRef"
                                     },
                                     "shape": {
-                                        "$ref": "#/components/DsButton/$defs/ShapeRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ShapeRef"
                                     },
                                     "spotShadowColor": {
-                                        "$ref": "#/components/DsButton/$defs/ColorRef"
+                                        "$ref": "#/components/DsAvatar/$defs/ColorRef"
                                     },
                                     "transformOriginX": {
                                         "type": "number"
@@ -1457,7 +1461,12 @@
                                     "const": "shape"
                                 },
                                 "value": {
-                                    "type": "string"
+                                    "enum": [
+                                        "large",
+                                        "medium",
+                                        "pill",
+                                        "small"
+                                    ]
                                 }
                             },
                             "required": [
@@ -1884,7 +1893,219 @@
             },
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsAvatar"
+                        },
+                        "containerColor": {
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
+                            "default": {
+                                "type": "color",
+                                "value": "accent"
+                            },
+                            "description": "Fill colour token.",
+                            "x-default": "DsTheme.colors.accent"
+                        },
+                        "debugOutline": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "Draws a hairline around the avatar while tuning a layout. Marked `@SduiIgnore` because it is not meant for agents; AnySDUI 1.0.0-alpha04 does not read that annotation yet, so the property is still listed.",
+                            "x-default": "false"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the avatar."
+                        },
+                        "name": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "The person's display name; the initials come from it."
+                        },
+                        "shape": {
+                            "$ref": "#/components/DsAvatar/$defs/ShapeRef",
+                            "description": "Shape token; `pill` draws a circle.",
+                            "x-default": "DsShapes.pill"
+                        },
+                        "size": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "default": 40,
+                            "description": "Width and height in dp.",
+                            "x-default": "40"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "name"
+                    ]
+                }
+            ],
+            "description": "A person's initials in a filled shape.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsAvatar",
+                "id": "avatar",
+                "name": {
+                    "@path": "/user/name"
+                },
+                "size": 48
+            },
+            "x-invariants": [
+                "`name` is `@SduiReadyWhenResolved`: while it is bound to a path with no data yet the surface draws its loading slot in the avatar's place, so an avatar never flashes empty initials. The initials are the first letters of the first two words of `name`."
+            ],
+            "x-usage": "Use DsAvatar to show a person, usually as the leading child of a DsListItem. Bind name to the person's name; it shows a loading state until the name arrives."
+        },
+        "DsBadge": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsBadge"
+                        },
+                        "containerColor": {
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
+                            "default": {
+                                "type": "color",
+                                "value": "error"
+                            },
+                            "description": "Fill colour token.",
+                            "x-default": "DsTheme.colors.error"
+                        },
+                        "count": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "description": "The number to show."
+                        },
+                        "max": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "default": 99,
+                            "description": "Largest number shown before it is written as `max+`.",
+                            "x-default": "99"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the badge."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "count"
+                    ]
+                }
+            ],
+            "description": "Small count bubble, such as unread messages.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsBadge",
+                "count": {
+                    "@path": "/user/unread"
+                },
+                "id": "unread_badge"
+            },
+            "x-invariants": [
+                "A count of 0 or less draws nothing; a count above `max` shows `max+`."
+            ],
+            "x-usage": "Use DsBadge for a small count on top of another component, inside a DsBox with contentAlignment topEnd."
+        },
+        "DsBox": {
+            "$defs": {
+                "ChildList": {
+                    "oneOf": [
+                        {
+                            "description": "A static list of child component IDs.",
+                            "items": {
+                                "$ref": "#/components/DsAvatar/$defs/ComponentId"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "additionalProperties": false,
+                            "description": "A template for generating a dynamic list of children from a data model list. The `componentId` is the component to use as a template.",
+                            "properties": {
+                                "componentId": {
+                                    "$ref": "#/components/DsAvatar/$defs/ComponentId"
+                                },
+                                "path": {
+                                    "description": "The path to the list of component property objects in the data model.",
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "componentId",
+                                "path"
+                            ],
+                            "type": "object"
+                        }
+                    ]
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsBox"
+                        },
+                        "content": {
+                            "$ref": "#/components/DsBox/$defs/ChildList",
+                            "description": "Children drawn on top of each other.",
+                            "x-scope": "BoxScope"
+                        },
+                        "contentAlignment": {
+                            "default": "topStart",
+                            "description": "Where every child is placed inside the box.",
+                            "enum": [
+                                "topStart",
+                                "topCenter",
+                                "topEnd",
+                                "centerStart",
+                                "center",
+                                "centerEnd",
+                                "bottomStart",
+                                "bottomCenter",
+                                "bottomEnd"
+                            ],
+                            "x-default": "SduiAlignment.TopStart"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the box."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "content"
+                    ]
+                }
+            ],
+            "description": "Stacks its children on top of each other, all at one alignment.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsBox",
+                "content": [
+                    "avatar",
+                    "unread_badge"
+                ],
+                "contentAlignment": "topEnd",
+                "id": "root"
+            },
+            "x-invariants": [
+                "Children are drawn in list order, so the last one is on top. The box provides its own `BoxScope` to them and no column or row scope, so a child's `weight` modifier does nothing."
+            ],
+            "x-usage": "Use DsBox only to overlay components, such as a DsBadge on a DsAvatar. Use DsColumn or DsRow for ordinary layout."
+        },
+        "DsButton": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
@@ -1892,28 +2113,28 @@
                             "const": "DsButton"
                         },
                         "content": {
-                            "$ref": "#/components/DsButton/$defs/ChildList",
+                            "$ref": "#/components/DsBox/$defs/ChildList",
                             "description": "Composable content rendered inside the button row.",
                             "x-scope": "RowScope"
                         },
                         "enabled": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "default": true,
                             "description": "Whether the button responds to user interaction.",
                             "x-default": "true"
                         },
                         "loading": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "default": false,
                             "description": "Whether the button is in a loading state, suppressing click interactions.",
                             "x-default": "false"
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout modifiers applied to the button container."
                         },
                         "onClick": {
-                            "$ref": "#/components/DsButton/$defs/Action",
+                            "$ref": "#/components/DsAvatar/$defs/Action",
                             "description": "Action callback triggered when the button is clicked."
                         },
                         "variant": {
@@ -1929,7 +2150,8 @@
                                 "ghost": "Transparent button showing text and/or icon in primary color.",
                                 "primary": "Filled button using the primary theme color.",
                                 "secondary": "Filled button using the accent theme color."
-                            }
+                            },
+                            "x-preferred": true
                         }
                     },
                     "required": [
@@ -1942,31 +2164,39 @@
             "description": "Standard button component for the AnySDUI Design System.\n\nExposes options for variants, enabled state, custom click actions, and content slot.",
             "type": "object",
             "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not put more than one primary DsButton on a screen; make the others secondary or ghost."
+            ],
             "x-example": {
                 "component": "DsButton",
                 "content": [
-                    "discard_label"
+                    "cancel_label"
                 ],
-                "id": "discard_button",
+                "id": "cancel_button",
                 "onClick": {
                     "event": {
-                        "name": "discard_profile"
+                        "name": "cancel"
                     }
                 },
                 "variant": "ghost"
             },
+            "x-invariants": [
+                "While `loading` is true the button ignores taps, whatever `enabled` says."
+            ],
+            "x-preferred": true,
             "x-stateSupport": [
                 "disabled",
                 "focused",
                 "hovered",
                 "loading",
                 "pressed"
-            ]
+            ],
+            "x-usage": "Use DsButton for an action the user takes. Put its label in a child DsText and its handler in onClick; use variant ghost for a secondary or dismissive action."
         },
         "DsCard": {
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
@@ -1974,7 +2204,7 @@
                             "const": "DsCard"
                         },
                         "containerColor": {
-                            "$ref": "#/components/DsButton/$defs/ColorRef",
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
                             "default": {
                                 "type": "color",
                                 "value": "surface"
@@ -1983,12 +2213,12 @@
                             "x-default": "DsTheme.colors.surface"
                         },
                         "content": {
-                            "$ref": "#/components/DsButton/$defs/ChildList",
+                            "$ref": "#/components/DsBox/$defs/ChildList",
                             "description": "Composable children displayed in a vertical column inside the card.",
                             "x-scope": "ColumnScope"
                         },
                         "contentColor": {
-                            "$ref": "#/components/DsButton/$defs/ColorRef",
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
                             "default": {
                                 "type": "color",
                                 "value": "onSurface"
@@ -1997,8 +2227,13 @@
                             "x-default": "DsTheme.colors.onSurface"
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout modifiers applied to the card container."
+                        },
+                        "shape": {
+                            "$ref": "#/components/DsAvatar/$defs/ShapeRef",
+                            "description": "Corner shape token of the card, `medium` by default.",
+                            "x-default": "DsShapes.medium"
                         }
                     },
                     "required": [
@@ -2018,16 +2253,215 @@
                 "content": [
                     "profile_column"
                 ],
-                "id": "root"
+                "id": "root",
+                "shape": {
+                    "type": "shape",
+                    "value": "large"
+                }
             },
             "x-invariants": [
                 "An omitted or unresolvable `containerColor` resolves to `DsTheme.colors.surface` and an omitted or unresolvable `contentColor` to `DsTheme.colors.onSurface`, so a payload that sets neither renders exactly as it did before either parameter existed."
-            ]
+            ],
+            "x-preferred": true,
+            "x-usage": "Use DsCard to group related content, with one DsColumn as its child. Do not use it as a page root or nest cards inside cards."
+        },
+        "DsCheckbox": {
+            "$defs": {
+                "CheckRule": {
+                    "additionalProperties": false,
+                    "description": "A single validation check rule applied to an input component. The condition function or path evaluates to a structured validation result object or a boolean (which is coerced to a validation result object).",
+                    "properties": {
+                        "condition": {
+                            "description": "Path or function call evaluating to a structured validation result object or a boolean.",
+                            "oneOf": [
+                                {
+                                    "$ref": "#/components/DsAvatar/$defs/DataBinding"
+                                },
+                                {
+                                    "$ref": "#/components/DsAvatar/$defs/FunctionCall"
+                                }
+                            ]
+                        },
+                        "message": {
+                            "description": "Optional fallback error message.",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "condition"
+                    ],
+                    "type": "object"
+                },
+                "Checkable": {
+                    "description": "Properties for components that support renderer-side checks.",
+                    "properties": {
+                        "@checks": {
+                            "description": "A list of validation check rules to perform on the component.",
+                            "items": {
+                                "$ref": "#/components/DsCheckbox/$defs/CheckRule"
+                            },
+                            "type": "array"
+                        }
+                    },
+                    "type": "object"
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "$ref": "#/components/DsCheckbox/$defs/Checkable"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsCheckbox"
+                        },
+                        "enabled": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the box takes input.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "Text shown after the box."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the row holding box and label."
+                        },
+                        "value": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "description": "Whether the box is checked.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Checkbox with a label, for an option the user confirms before submitting a form.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "component": "DsCheckbox",
+                "id": "root",
+                "label": "I accept the terms",
+                "value": {
+                    "@path": "/form/terms"
+                }
+            },
+            "x-invariants": [
+                "A two-way `Boolean` pair like DsSwitch. Being `@SduiCheckable`, it takes `@checks`, so a form can require it: `{\"condition\": {\"@path\": \"/form/terms\"}, \"message\": \"...\"}`."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsCheckbox for an option confirmed with a form, such as accepting terms. Attach @checks to make it required."
+        },
+        "DsChipGroup": {
+            "$defs": {
+                "DynamicStringList": {
+                    "description": "Represents a value that can be either a literal array of strings, a path to a string array in the data model, or a function call returning a string array.",
+                    "oneOf": [
+                        {
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "$ref": "#/components/DsAvatar/$defs/DataBinding"
+                        },
+                        {
+                            "$ref": "#/components/DsAvatar/$defs/FunctionCall"
+                        }
+                    ]
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsChipGroup"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the group."
+                        },
+                        "options": {
+                            "description": "The options to show, in order.",
+                            "items": {
+                                "minLength": 1,
+                                "type": "string"
+                            },
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true
+                        },
+                        "singleSelect": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "default": false,
+                            "description": "When true, selecting a chip clears the others.",
+                            "x-default": "false"
+                        },
+                        "value": {
+                            "$ref": "#/components/DsChipGroup/$defs/DynamicStringList",
+                            "description": "The selected options.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "options",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Wrapping group of filter chips; the user selects any number of options.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not list more than about a dozen options; use a DsTextField search instead."
+            ],
+            "x-example": {
+                "component": "DsChipGroup",
+                "id": "root",
+                "options": [
+                    "Kotlin",
+                    "Compose",
+                    "A2UI",
+                    "Design"
+                ],
+                "value": {
+                    "@path": "/interests"
+                }
+            },
+            "x-invariants": [
+                "`value` is a two-way `List<String>`: the selected options, stored as a JSON array of strings. `options` is a literal array whose schema comes from `@SduiSchema`, because AnySDUI has no generated schema for a plain `List<String>` property."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsChipGroup to let the user pick tags or filters from a short fixed list. Bind value to a string-array path."
         },
         "DsColumn": {
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
@@ -2035,7 +2469,7 @@
                             "const": "DsColumn"
                         },
                         "content": {
-                            "$ref": "#/components/DsButton/$defs/ChildList",
+                            "$ref": "#/components/DsBox/$defs/ChildList",
                             "description": "Composable children displayed sequentially from top to bottom.",
                             "x-scope": "ColumnScope"
                         },
@@ -2050,11 +2484,11 @@
                             "x-default": "SduiHorizontalAlignment.Start"
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout modifiers applied to the column."
                         },
                         "spacing": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "default": 8,
                             "description": "Space in dp between adjacent children in the column.",
                             "x-default": "8"
@@ -2098,9 +2532,11 @@
                     }
                 ],
                 "spacing": 12
-            }
+            },
+            "x-preferred": true,
+            "x-usage": "Use DsColumn to stack children top to bottom; it is the usual root of a screen. Set spacing instead of adding empty spacer components."
         },
-        "DsIcon": {
+        "DsEmptyState": {
             "$defs": {
                 "IconRef": {
                     "properties": {
@@ -2139,7 +2575,67 @@
             },
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "actions": {
+                            "$ref": "#/components/DsBox/$defs/ChildList",
+                            "description": "Buttons shown under the message, such as Retry.",
+                            "x-scope": "ColumnScope"
+                        },
+                        "component": {
+                            "const": "DsEmptyState"
+                        },
+                        "icon": {
+                            "$ref": "#/components/DsEmptyState/$defs/IconRef",
+                            "default": {
+                                "type": "icon",
+                                "value": "info"
+                            },
+                            "description": "Icon token drawn above the message.",
+                            "x-default": "DsIcons.Info"
+                        },
+                        "message": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "A DsStrings key, or the text itself."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the column."
+                        }
+                    },
+                    "required": [
+                        "actions",
+                        "component",
+                        "message"
+                    ]
+                }
+            ],
+            "description": "Centered icon, message and optional actions for a screen with nothing to show.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-example": {
+                "actions": [
+                    "refresh_button"
+                ],
+                "component": "DsEmptyState",
+                "icon": {
+                    "type": "icon",
+                    "value": "check"
+                },
+                "id": "root",
+                "message": "emptyInbox"
+            },
+            "x-invariants": [
+                "`message` is `@SduiRes(ResType.STRING)`: a key from DsStrings (`emptyInbox`, `offline`, `noResults`) shows that copy, and any other text is shown as written."
+            ],
+            "x-usage": "Use DsEmptyState as the whole content of a list or screen that has no items, with a DsStrings key as message and at most two DsButton actions."
+        },
+        "DsIcon": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
@@ -2147,21 +2643,21 @@
                             "const": "DsIcon"
                         },
                         "icon": {
-                            "$ref": "#/components/DsIcon/$defs/IconRef",
+                            "$ref": "#/components/DsEmptyState/$defs/IconRef",
                             "description": "Vector graphic icon asset to render from the design system icon tokens."
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout modifiers applied to the icon."
                         },
                         "size": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "default": 24,
                             "description": "Dimensions in dp for width and height of the icon.",
                             "x-default": "24"
                         },
                         "tint": {
-                            "$ref": "#/components/DsButton/$defs/ColorRef",
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
                             "default": {
                                 "type": "color",
                                 "value": "contentColor"
@@ -2190,12 +2686,189 @@
                     "type": "color",
                     "value": "primary"
                 }
-            }
+            },
+            "x-preferred": true,
+            "x-usage": "Use DsIcon for a design-system icon token. Give a meaningful icon an accessibility.label; for any other glyph use MaterialSymbol."
+        },
+        "DsLinkButton": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsLinkButton"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the button."
+                        },
+                        "onClick": {
+                            "$ref": "#/components/DsAvatar/$defs/Action",
+                            "description": "Action run when the user taps the link."
+                        },
+                        "text": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "The link text."
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "onClick",
+                        "text"
+                    ]
+                }
+            ],
+            "deprecated": true,
+            "description": "Text-only link button.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-deprecated-reason": "Use DsButton with variant ghost and a child DsText.",
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ]
+        },
+        "DsListItem": {
+            "$defs": {
+                "Child": {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentId",
+                    "description": "A reference to a single child component ID."
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsListItem"
+                        },
+                        "headline": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "Main line of the row."
+                        },
+                        "leading": {
+                            "$ref": "#/components/DsListItem/$defs/Child",
+                            "description": "The one component drawn before the text."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the row."
+                        },
+                        "onClick": {
+                            "$ref": "#/components/DsAvatar/$defs/Action",
+                            "description": "Action run when the user taps the row."
+                        },
+                        "showDivider": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether a divider is drawn under the row.",
+                            "x-default": "true"
+                        },
+                        "supporting": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "default": "",
+                            "description": "Secondary line under the headline; hidden when empty.",
+                            "x-default": "\"\""
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "headline",
+                        "leading",
+                        "onClick"
+                    ]
+                }
+            ],
+            "description": "One tappable row of a list: a leading child, a headline and an optional supporting line.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not put buttons inside a list item; the whole row is the tap target."
+            ],
+            "x-example": {
+                "component": "DsListItem",
+                "headline": "Ada Lovelace",
+                "id": "root",
+                "leading": "ada_avatar",
+                "onClick": {
+                    "event": {
+                        "context": {
+                            "thread": "ada"
+                        },
+                        "name": "open_thread"
+                    }
+                },
+                "supporting": "Notes on the engine"
+            },
+            "x-invariants": [
+                "`leading` holds exactly one component id (`@SduiChild`), usually a DsAvatar or a DsIcon; it is not a list."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsListItem for each row of a list of people, messages or settings. Put the avatar or icon in leading and handle the tap in onClick."
+        },
+        "DsProgressBar": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsProgressBar"
+                        },
+                        "label": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "default": "",
+                            "description": "Text shown above the bar; hidden when empty.",
+                            "x-default": "\"\""
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the column holding label and bar."
+                        },
+                        "progress": {
+                            "description": "Completed share of the task, from 0 to 1.",
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "progress"
+                    ]
+                }
+            ],
+            "description": "Horizontal bar showing how far a task has got.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not resend the whole surface to move the bar; send `updateComponents` for this node only."
+            ],
+            "x-example": {
+                "component": "DsProgressBar",
+                "id": "root",
+                "label": "Uploading photos",
+                "progress": 0.4
+            },
+            "x-invariants": [
+                "`progress` is a literal number from 0 to 1. Its schema is hand-written with `@SduiSchema`, which is how a catalog states a range or a literal-only number that a Kotlin type cannot express: STRICT validation refuses a `{\"@path\": ...}` binding or a string. 1.0.0-alpha04 does not check `minimum`/`maximum` at runtime, so the range guides the agent and the bar clamps anything outside it."
+            ],
+            "x-usage": "Use DsProgressBar for a task with a known share done, such as an upload."
         },
         "DsRow": {
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
@@ -2203,7 +2876,7 @@
                             "const": "DsRow"
                         },
                         "content": {
-                            "$ref": "#/components/DsButton/$defs/ChildList",
+                            "$ref": "#/components/DsBox/$defs/ChildList",
                             "description": "Composable slot for the row's children.",
                             "x-scope": "RowScope"
                         },
@@ -2221,11 +2894,11 @@
                             "x-default": "SduiHorizontalArrangement.Start"
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout and styling modifiers to apply to the row."
                         },
                         "spacing": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "default": 8,
                             "description": "Spacing in dp between adjacent children.",
                             "x-default": "8"
@@ -2253,13 +2926,152 @@
             "x-example": {
                 "component": "DsRow",
                 "content": [
-                    "profile_icon",
-                    "profile_title"
+                    "cancel_button",
+                    "confirm_button"
                 ],
-                "id": "profile_header",
-                "spacing": 8,
-                "verticalAlignment": "centerVertically"
-            }
+                "id": "root",
+                "spacing": 8
+            },
+            "x-preferred": true,
+            "x-usage": "Use DsRow to place a few children side by side, such as an icon and a label or a pair of buttons. Wrap long content in a DsColumn instead."
+        },
+        "DsSlider": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsSlider"
+                        },
+                        "label": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "Text shown above the slider."
+                        },
+                        "max": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "default": 1.0,
+                            "description": "Largest value.",
+                            "x-default": "1.0"
+                        },
+                        "min": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "default": 0.0,
+                            "description": "Smallest value.",
+                            "x-default": "0.0"
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the column holding label and slider."
+                        },
+                        "steps": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "default": 0,
+                            "description": "Number of discrete stops between `min` and `max`; 0 is continuous.",
+                            "x-default": "0"
+                        },
+                        "value": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "description": "Current number.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "Slider choosing a number in a range, with a label above it.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not use a slider for an exact number such as a quantity; use a DsTextField."
+            ],
+            "x-example": {
+                "component": "DsSlider",
+                "id": "volume_slider",
+                "label": "Volume",
+                "max": 10,
+                "min": 0,
+                "steps": 9,
+                "value": {
+                    "@path": "/settings/volume"
+                }
+            },
+            "x-invariants": [
+                "A two-way `Double` pair: bound to a path, the renderer stores a JSON number. A value outside `min`..`max` is drawn clamped and stored unchanged until the user moves the thumb."
+            ],
+            "x-stateSupport": [
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsSlider to pick an approximate value in a range, such as volume or a rating. Bind value to a number path."
+        },
+        "DsSwitch": {
+            "allOf": [
+                {
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "properties": {
+                        "component": {
+                            "const": "DsSwitch"
+                        },
+                        "enabled": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "default": true,
+                            "description": "Whether the switch takes input.",
+                            "x-default": "true"
+                        },
+                        "label": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
+                            "description": "Text shown before the switch, describing the setting."
+                        },
+                        "modifier": {
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
+                            "description": "Layout modifiers applied to the row holding label and switch."
+                        },
+                        "value": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
+                            "description": "Whether the switch is on.",
+                            "x-twoWay": true
+                        }
+                    },
+                    "required": [
+                        "component",
+                        "label",
+                        "value"
+                    ]
+                }
+            ],
+            "description": "On/off switch with a label, for a setting that applies at once.",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not use a switch for a choice that only applies after a submit button; use DsCheckbox there."
+            ],
+            "x-example": {
+                "component": "DsSwitch",
+                "id": "wifi_switch",
+                "label": "Wi-Fi",
+                "value": {
+                    "@path": "/settings/wifi"
+                }
+            },
+            "x-invariants": [
+                "`value` and `onValueChange` are a two-way `Boolean` pair: bound to a path, each flip stores a JSON boolean there. A literal `value` draws the switch disabled."
+            ],
+            "x-stateSupport": [
+                "disabled",
+                "focused",
+                "hovered",
+                "pressed"
+            ],
+            "x-usage": "Use DsSwitch for a single setting that takes effect immediately. Bind value to a boolean path."
         },
         "DsText": {
             "$defs": {
@@ -2286,12 +3098,12 @@
             },
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
                         "color": {
-                            "$ref": "#/components/DsButton/$defs/ColorRef",
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
                             "default": {
                                 "type": "color",
                                 "value": "contentColor"
@@ -2302,9 +3114,24 @@
                         "component": {
                             "const": "DsText"
                         },
+                        "maxLines": {
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
+                            "description": "Most lines to show before the text is cut; unlimited by default.",
+                            "x-default": "Int.MAX_VALUE"
+                        },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout and styling modifiers to apply to the text."
+                        },
+                        "overflow": {
+                            "default": "clip",
+                            "description": "How text past `maxLines` is cut.",
+                            "enum": [
+                                "clip",
+                                "ellipsis",
+                                "visible"
+                            ],
+                            "x-default": "SduiTextOverflow.Clip"
                         },
                         "style": {
                             "$ref": "#/components/DsText/$defs/TypographyRef",
@@ -2316,8 +3143,21 @@
                             "x-default": "DsTheme.typography.body"
                         },
                         "text": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The text content to display."
+                        },
+                        "textAlign": {
+                            "default": "start",
+                            "description": "Horizontal alignment of the text within its bounds.",
+                            "enum": [
+                                "left",
+                                "right",
+                                "center",
+                                "justify",
+                                "start",
+                                "end"
+                            ],
+                            "x-default": "SduiTextAlign.Start"
                         }
                     },
                     "required": [
@@ -2329,22 +3169,31 @@
             "description": "Standard text component for the AnySDUI Design System.\n\nRenders read-only text styled using the system's typography and color tokens.",
             "type": "object",
             "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not write a hex colour into `color`; use a token such as `onSurface` so the text follows the light and dark palettes."
+            ],
             "x-example": {
                 "component": "DsText",
-                "id": "profile_title",
+                "id": "headline",
                 "style": {
                     "type": "typography",
                     "value": "title"
                 },
-                "text": {
-                    "@path": "/profile/name"
-                }
-            }
+                "text": "Release notes"
+            },
+            "x-invariants": [
+                "With no `color` the text takes the enclosing DsButton's or DsCard's content colour, so a label is readable on any filled surface."
+            ],
+            "x-preferred": true,
+            "x-usage": "Use DsText for every piece of text, including button labels. Pick the role with the style token (title, body, caption, button), never by setting a size."
         },
         "DsTextField": {
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
+                },
+                {
+                    "$ref": "#/components/DsCheckbox/$defs/Checkable"
                 },
                 {
                     "properties": {
@@ -2352,33 +3201,34 @@
                             "const": "DsTextField"
                         },
                         "enabled": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "default": true,
                             "description": "Whether the input field is interactive.",
                             "x-default": "true"
                         },
                         "label": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "Text label displayed above the input field."
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout and styling modifiers to apply to the container."
                         },
                         "placeholder": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "default": "",
                             "description": "Hint text displayed when the input field is empty.",
-                            "x-default": "\"\""
+                            "x-default": "\"\"",
+                            "x-preferred": true
                         },
                         "readOnly": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "default": false,
                             "description": "Whether the input field is read-only and non-editable.",
                             "x-default": "false"
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "Current text value of the input field.",
                             "x-twoWay": true
                         }
@@ -2393,27 +3243,35 @@
             "description": "Standard text input field for the AnySDUI Design System.\n\nRenders a label above the text box, with support for placeholders, enabled state, and state-hoisted value change notification.",
             "type": "object",
             "unevaluatedProperties": false,
+            "x-antiPatterns": [
+                "Do not validate input in the agent after submit; attach `@checks` (required, email, length, regex) so the renderer reports the problem as the user types. The example below leaves them out only because the 1.0.0-alpha04 example checker does not accept `@checks` yet; `src/jvmTest/resources/checks/sign-in.json` shows them and passes STRICT validation."
+            ],
             "x-example": {
                 "component": "DsTextField",
-                "id": "profile_name_field",
-                "label": "Display name",
-                "placeholder": "Your name",
+                "id": "email_field",
+                "label": "Email",
+                "placeholder": "you@example.com",
                 "value": {
-                    "@path": "/profile/draftName"
+                    "@path": "/form/email"
                 }
             },
+            "x-invariants": [
+                "`value` and `onValueChange` form a two-way pair: when `value` is a `{\"@path\": ...}` binding the renderer writes every keystroke back to that path; any other `value` is read-only."
+            ],
+            "x-preferred": true,
             "x-stateSupport": [
                 "disabled",
                 "focused",
                 "hovered",
                 "pressed",
                 "readOnly"
-            ]
+            ],
+            "x-usage": "Use DsTextField for one line of free text. Bind value to a path so input is stored, give it a label, and attach @checks for required or formatted input."
         },
         "MaterialSymbol": {
             "allOf": [
                 {
-                    "$ref": "#/components/DsButton/$defs/ComponentCommon"
+                    "$ref": "#/components/DsAvatar/$defs/ComponentCommon"
                 },
                 {
                     "properties": {
@@ -2421,21 +3279,21 @@
                             "const": "MaterialSymbol"
                         },
                         "modifier": {
-                            "$ref": "#/components/DsButton/$defs/ModifierOps",
+                            "$ref": "#/components/DsAvatar/$defs/ModifierOps",
                             "description": "Layout modifiers applied to the symbol."
                         },
                         "name": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "Ligature name of the symbol, for example `shopping_cart`."
                         },
                         "size": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "default": 24,
                             "description": "Width and height of the square in dp.",
                             "x-default": "24"
                         },
                         "tint": {
-                            "$ref": "#/components/DsButton/$defs/ColorRef",
+                            "$ref": "#/components/DsAvatar/$defs/ColorRef",
                             "description": "Glyph colour, defaulting to the current content colour.",
                             "x-default": "androidx.compose.ui.graphics.Color.Unspecified"
                         }
@@ -2457,7 +3315,8 @@
             },
             "x-invariants": [
                 "Draws within a square of size dp. An unspecified tint means the content colour."
-            ]
+            ],
+            "x-usage": "Use MaterialSymbol for an icon the DsIcon tokens do not have, named by its Material Symbols ligature such as shopping_cart. Prefer DsIcon when a token exists."
         }
     },
     "description": "A standard Compose Multiplatform design system catalog for Server-Driven UI.",
@@ -2473,7 +3332,7 @@
                         "values": {
                             "description": "The list of boolean values to evaluate.",
                             "items": {
-                                "$ref": "#/components/DsButton/$defs/DynamicBoolean"
+                                "$ref": "#/components/DsAvatar/$defs/DynamicBoolean"
                             },
                             "minItems": 2,
                             "type": "array"
@@ -2502,7 +3361,7 @@
                 "args": {
                     "properties": {
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The string to check as an email address."
                         }
                     },
@@ -2529,19 +3388,19 @@
                 "args": {
                     "properties": {
                         "currency": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
                         },
                         "decimals": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
                         },
                         "grouping": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "description": "The monetary amount."
                         }
                     },
@@ -2569,11 +3428,11 @@
                 "args": {
                     "properties": {
                         "format": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicValue",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicValue",
                             "description": "The date to format."
                         }
                     },
@@ -2601,15 +3460,15 @@
                 "args": {
                     "properties": {
                         "decimals": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
                         },
                         "grouping": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "description": "The number to format."
                         }
                     },
@@ -2636,7 +3495,7 @@
                 "args": {
                     "properties": {
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The template: text with embedded `${expression}` parts, where an expression is a JSON Pointer path, a literal (quoted string, number, `true` or `false`) or a function call with named arguments. Expressions nest, and `\\${` is a literal `${`."
                         }
                     },
@@ -2685,7 +3544,7 @@
                             "type": "integer"
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The string whose length is checked."
                         }
                     },
@@ -2712,7 +3571,7 @@
                 "args": {
                     "properties": {
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicBoolean",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicBoolean",
                             "description": "The boolean value to negate."
                         }
                     },
@@ -2759,7 +3618,7 @@
                             "type": "number"
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "description": "The number whose range is checked."
                         }
                     },
@@ -2794,10 +3653,10 @@
                                     "type": "string"
                                 },
                                 {
-                                    "$ref": "#/components/DsButton/$defs/DataBinding"
+                                    "$ref": "#/components/DsAvatar/$defs/DataBinding"
                                 },
                                 {
-                                    "$ref": "#/components/DsButton/$defs/FunctionCall"
+                                    "$ref": "#/components/DsAvatar/$defs/FunctionCall"
                                 }
                             ]
                         }
@@ -2828,7 +3687,7 @@
                         "values": {
                             "description": "The list of boolean values to evaluate.",
                             "items": {
-                                "$ref": "#/components/DsButton/$defs/DynamicBoolean"
+                                "$ref": "#/components/DsAvatar/$defs/DynamicBoolean"
                             },
                             "minItems": 2,
                             "type": "array"
@@ -2857,31 +3716,31 @@
                 "args": {
                     "properties": {
                         "few": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
                         },
                         "many": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "String for the 'many' category (e.g., large groups in various languages)."
                         },
                         "one": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "String for the 'one' category (e.g., 1 item)."
                         },
                         "other": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The default/fallback string (used for general plural cases)."
                         },
                         "two": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicNumber",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicNumber",
                             "description": "The numeric value used to determine the plural category."
                         },
                         "zero": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "String for the 'zero' category (e.g., 0 items)."
                         }
                     },
@@ -2913,7 +3772,7 @@
                             "type": "string"
                         },
                         "value": {
-                            "$ref": "#/components/DsButton/$defs/DynamicString",
+                            "$ref": "#/components/DsAvatar/$defs/DynamicString",
                             "description": "The string to test against the pattern."
                         }
                     },
@@ -2972,7 +3831,7 @@
                             "type": "string"
                         },
                         "theme": {
-                            "$ref": "#/components/DsButton/$defs/ThemeSpec",
+                            "$ref": "#/components/DsAvatar/$defs/ThemeSpec",
                             "description": "The ThemeSpec to apply."
                         }
                     },
@@ -3030,7 +3889,7 @@
             "type": "object"
         }
     },
-    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; DsTextField writes back to the path bound to value, is editable only when value is a path, and needs a label. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons; give a meaningful DsIcon an accessibility.label. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
+    "instructions": "Lay out with DsColumn and DsRow; group related content in DsCard holding one DsColumn. Exactly one component has the id root; other ids are snake_case names of letters, digits and underscores that say what the component is (email_field, submit_button). A container lists its children as an array of ids in content. Bind a value with {\"@path\": \"/form/email\"} (RFC 6901, leading slash) and send the data in updateDataModel; Inputs (DsTextField, DsSwitch, DsCheckbox, DsSlider, DsChipGroup) write back to the path bound to value and are editable only when value is a path. DsButton takes its label as a child DsText and its handler as onClick: {\"event\": {\"name\": \"submit\"}}. Use DsText for all text and DsIcon for icons. Lists are DsListItem rows; an empty list is one DsEmptyState. Style with theme tokens, never literal colors: write {\"type\":\"color\",\"value\":\"primary\"} and {\"type\":\"typography\",\"value\":\"title\"}, not \"#6750A4\". Leave light and dark to the host, or call setThemeMode. Pick a component's preset look with its variant property (DsButton). Send a theme only in createSurface or with setTheme, never inside a component; animate only through the theme's motion section.",
     "protocolVersion": "1.0",
     "title": "Sample Design System"
 }

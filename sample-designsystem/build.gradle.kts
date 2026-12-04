@@ -50,6 +50,7 @@ kotlin {
                 implementation(libs.compose.material.icons.core)
                 implementation(libs.compose.ui)
                 implementation(libs.compose.components.resources)
+                implementation(libs.kotlinx.serialization.json)
             }
         }
         commonTest.dependencies {
@@ -154,4 +155,24 @@ tasks.named<Jar>("jvmJar") {
                 },
         )
     )
+}
+
+// This repository owns the sample design system, so it owns the contract/ copies of its catalog
+// too. `./gradlew -p sample-designsystem syncContractCatalog` refreshes them after a component
+// signature, an annotation or a KDoc changes.
+tasks.register<Sync>("syncContractCatalog") {
+    dependsOn("kspCommonMainKotlinMetadata")
+    val generated = layout.buildDirectory.dir("generated/ksp/metadata/commonMain/resources")
+    from(generated) {
+        include("catalog.json", "catalog.bundle.json")
+        rename("catalog(.*)", "sample-designsystem-catalog$1")
+        include("anysdui_types.sample-designsystem.json", "sample-designsystem.generation-profile.json")
+    }
+    from(generated) {
+        include("examples/**")
+        into("sample-designsystem")
+    }
+    into(layout.projectDirectory.dir("../contract/catalogs"))
+    // Sync deletes what it did not copy; keep every other catalog in the directory.
+    preserve { exclude("sample-designsystem*", "anysdui_types.sample-designsystem.json", "sample-designsystem/**") }
 }

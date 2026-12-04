@@ -1,0 +1,35 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "media_card_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            {
+              "id": "title",
+              "component": "Text",
+              "text": "Video Title"
+            },
+            {
+              "id": "video_player",
+              "component": "Video",
+              "url": {
+                "@path": "/media/videoUrl"
+              },
+              "posterUrl": {
+                "@path": "/media/videoPosterUrl"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

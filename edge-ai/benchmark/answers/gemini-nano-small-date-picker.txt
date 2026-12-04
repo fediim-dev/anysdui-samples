@@ -1,0 +1,65 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "booking_form",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "Column",
+        "children": [
+          {
+            "id": "title",
+            "component": "Text",
+            "text": "Booking Details"
+          },
+          {
+            "id": "start_date",
+            "component": "DateTimeInput",
+            "label": "Start Date",
+            "enableDate": true,
+            "value": {
+              "@path": "/booking/start_date"
+            }
+          },
+          {
+            "id": "start_time",
+            "component": "DateTimeInput",
+            "label": "Start Time",
+            "enableTime": true,
+            "value": {
+              "@path": "/booking/start_time"
+            }
+          },
+          {
+            "id": "confirm_btn",
+            "component": "Button",
+            "child": "confirm_label",
+            "variant": "primary",
+            "action": {
+              "event": {
+                "name": "confirm_booking",
+                "context": {
+                  "start_date": {
+                    "@path": "/booking/start_date"
+                  },
+                  "start_time": {
+                    "@path": "/booking/start_time"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "confirm_label",
+            "component": "Text",
+            "text": "Confirm Booking"
+          }
+        ]
+      }
+    ]
+  }
+}
+</a2ui-json>

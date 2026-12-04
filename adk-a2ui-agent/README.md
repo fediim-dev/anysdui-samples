@@ -1,8 +1,8 @@
-# ADK + a2ui-agent-sdk + A2UI v1.0 spike (#327, ported in #436)
+# Google ADK agent emitting A2UI v1.0 (`adk-a2ui-agent`)
 
 A scripted ADK agent that emits A2UI v1.0 through `a2ui-agent-sdk` 0.10.0 with `a2ui-adk` 0.2.0 and `a2ui-a2a` 0.2.0, served over A2A 0.3. It produces the path-S recordings in `contract/fixtures/a2a/adk-0.3-a2ui-1.0-sdk010/` (#436, #1584). The original 0.6.0 run produced `contract/fixtures/a2a/adk-0.3-a2ui-1.0/`. The findings are in `docs/plans/spike-adk-a2ui-1.0.md` in anysdui-kmp. The recorders write into this repository's `contract/fixtures/a2a/` copies; copy new recordings to the same paths in anysdui-kmp, which is the source of truth for them.
 
-This is a sample. It is not a Gradle module, and nothing here is published or used at runtime.
+It shows the Python side of an AnySDUI deployment: an [ADK](https://google.github.io/adk-docs/) agent whose model output the SDK turns into validated A2UI parts, served to any A2A 0.3 client, such as an AnySDUI app with `anysdui-a2a`. It is not a Gradle module, and nothing here is published or used at runtime. The surface id `spike_form` and the agent name `adk_a2ui_spike` are kept because the recordings contain them.
 
 Do not expose it: it binds 127.0.0.1, sends A2UI with fixed renderer capabilities instead of reading each turn's `a2uiRendererCapabilities`, and never evicts its per-session processors.
 

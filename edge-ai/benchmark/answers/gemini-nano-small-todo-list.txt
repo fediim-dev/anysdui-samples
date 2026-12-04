@@ -1,0 +1,87 @@
+<a2ui-json>
+{
+  "version": "1.0",
+  "createSurface": {
+    "surfaceId": "todo_surface",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "sendDataModel": false,
+    "components": [
+      {
+        "id": "root",
+        "component": "List",
+        "children": [
+          {
+            "componentId": "item_card",
+            "path": "/todo/items/1",
+            "component": "Card",
+            "id": "todo_item_1"
+          },
+          {
+            "componentId": "item_card",
+            "path": "/todo/items/2",
+            "component": "Card",
+            "id": "todo_item_2"
+          },
+          {
+            "componentId": "item_card",
+            "path": "/todo/items/3",
+            "component": "Card",
+            "id": "todo_item_3"
+          }
+        ],
+        "direction": "vertical"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "todo_item_1",
+      "component": "Card",
+      "child": "checkbox_1",
+      "weight": {
+        "child": "checkbox_1"
+      }
+    },
+    {
+      "id": "todo_item_2",
+      "component": "Card",
+      "child": "checkbox_2",
+      "weight": {
+        "child": "checkbox_2"
+      }
+    },
+    {
+      "id": "todo_item_3",
+      "component": "Card",
+      "child": "checkbox_3",
+      "weight": {
+        "child": "checkbox_3"
+      }
+    },
+    {
+      "id": "checkbox_1",
+      "component": "CheckBox",
+      "label": "Task 1",
+      "value": {
+        "@path": "/todo/items/1"
+      }
+    },
+    {
+      "id": "checkbox_2",
+      "component": "CheckBox",
+      "label": "Task 2",
+      "value": {
+        "@path": "/todo/items/2"
+      }
+    },
+    {
+      "id": "checkbox_3",
+      "component": "CheckBox",
+      "label": "Task 3",
+      "value": {
+        "@path": "/todo/items/3"
+      }
+    }
+  ]
+}
+</a2ui-json>

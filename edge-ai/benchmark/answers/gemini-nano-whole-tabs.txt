@@ -1,0 +1,38 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "tabs_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Tabs",
+          "tabs": [
+            {
+              "title": "Overview",
+              "child": "overview_content"
+            },
+            {
+              "title": "Details",
+              "child": "details_content"
+            }
+          ]
+        },
+        {
+          "id": "overview_content",
+          "component": "Text",
+          "text": "This is the content for the Overview tab."
+        },
+        {
+          "id": "details_content",
+          "component": "Text",
+          "text": "This is the content for the Details tab."
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

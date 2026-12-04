@@ -1,0 +1,106 @@
+<a2ui-json>
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "pricing_surface",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Row",
+          "align": "stretch",
+          "justify": "spaceAround",
+          "children": [
+            {
+              "componentId": "plan_card_1",
+              "path": "/pricing/plan1"
+            },
+            {
+              "componentId": "plan_card_2",
+              "path": "/pricing/plan2"
+            }
+          ]
+        },
+        {
+          "id": "plan_card_1",
+          "component": "Card",
+          "child": "plan_row_1",
+          "weight": 1
+        },
+        {
+          "id": "plan_card_2",
+          "component": "Card",
+          "child": "plan_row_2",
+          "weight": 1
+        },
+        {
+          "id": "plan_row_1",
+          "component": "Row",
+          "align": "stretch",
+          "justify": "spaceAround",
+          "children": [
+            {
+              "componentId": "plan_name_1",
+              "component": "Text",
+              "text": "Basic Plan"
+            },
+            {
+              "componentId": "price_1",
+              "component": "Text",
+              "text": "5 per month"
+            },
+            {
+              "componentId": "plan_button_1",
+              "component": "Button",
+              "child": "choose_button_1",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "select_plan",
+                  "context": {
+                    "planId": "plan1"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "plan_row_2",
+          "component": "Row",
+          "align": "stretch",
+          "justify": "spaceAround",
+          "children": [
+            {
+              "componentId": "plan_name_2",
+              "component": "Text",
+              "text": "Pro Plan"
+            },
+            {
+              "componentId": "price_2",
+              "component": "Text",
+              "text": "15 per month"
+            },
+            {
+              "componentId": "plan_button_2",
+              "component": "Button",
+              "child": "choose_button_2",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "select_plan",
+                  "context": {
+                    "planId": "plan2"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
+</a2ui-json>

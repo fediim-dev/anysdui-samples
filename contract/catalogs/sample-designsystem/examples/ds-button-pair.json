@@ -1,0 +1,83 @@
+[
+    {
+        "version": "1.0",
+        "createSurface": {
+            "surfaceId": "confirm",
+            "catalogId": "urn:anysdui:sample-designsystem:1.0.0"
+        }
+    },
+    {
+        "version": "1.0",
+        "updateComponents": {
+            "surfaceId": "confirm",
+            "components": [
+                {
+                    "id": "root",
+                    "component": "DsRow",
+                    "spacing": 8,
+                    "content": [
+                        "cancel_button",
+                        "confirm_button"
+                    ]
+                },
+                {
+                    "id": "cancel_button",
+                    "component": "DsButton",
+                    "variant": "ghost",
+                    "onClick": {
+                        "event": {
+                            "name": "cancel"
+                        }
+                    },
+                    "content": [
+                        "cancel_label"
+                    ]
+                },
+                {
+                    "id": "cancel_label",
+                    "component": "DsText",
+                    "text": "Cancel",
+                    "style": {
+                        "type": "typography",
+                        "value": "button"
+                    }
+                },
+                {
+                    "id": "confirm_button",
+                    "component": "DsButton",
+                    "variant": "primary",
+                    "loading": {
+                        "@path": "/request/pending"
+                    },
+                    "onClick": {
+                        "event": {
+                            "name": "confirm"
+                        }
+                    },
+                    "content": [
+                        "confirm_label"
+                    ]
+                },
+                {
+                    "id": "confirm_label",
+                    "component": "DsText",
+                    "text": "Confirm",
+                    "style": {
+                        "type": "typography",
+                        "value": "button"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "version": "1.0",
+        "updateDataModel": {
+            "surfaceId": "confirm",
+            "path": "/request",
+            "value": {
+                "pending": false
+            }
+        }
+    }
+]

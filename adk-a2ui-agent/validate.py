@@ -1,4 +1,4 @@
-"""SPIKE-00 (#327): validate every recording and diff it against the scripted ground truth.
+"""Validate every recording and diff it against the scripted ground truth.
 
 Writes contract/fixtures/a2a/adk-0.3-a2ui-1.0-sdk010/validation.json (the 0.6.0 run wrote adk-0.3-a2ui-1.0/). For each recording file:
   - every A2UI message is validated against the pinned v1.0 RC schema for its direction:

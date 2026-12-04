@@ -11,6 +11,8 @@ import androidx.compose.ui.unit.dp
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
+import dev.fediim.anysdui.annotations.SduiPreferred
+import dev.fediim.anysdui.annotations.SduiUsage
 import dev.fediim.anysdui.annotations.SduiHorizontalAlignment
 import dev.fediim.anysdui.annotations.SduiVerticalArrangement
 import dev.fediim.anysdui.runtime.LocalBoxScope
@@ -60,6 +62,10 @@ private fun resolveVerticalArrangement(
  * @param modifier Layout modifiers applied to the column.
  * @param content Composable children displayed sequentially from top to bottom.
  */
+@SduiUsage(
+    "Use DsColumn to stack children top to bottom; it is the usual root of a screen. Set spacing instead of adding empty spacer components."
+)
+@SduiPreferred
 @SduiComponent
 @Composable
 fun DsColumn(

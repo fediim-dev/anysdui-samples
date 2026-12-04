@@ -1,4 +1,4 @@
-"""SPIKE-00 (#327) agent, ported for #436 and #1584: a scripted ADK agent on a2ui-agent-sdk 0.10.0 with
+"""A scripted ADK agent (#327, ported for #436 and #1584) on a2ui-agent-sdk 0.10.0 with
 a2ui-adk 0.2.0, served over A2A 0.3. Path S only.
 
 ADK's legacy `A2aAgentExecutor` route converts each ADK event through the SDK's processor-aware
@@ -76,12 +76,13 @@ def put_processor_in_store(callback_context: CallbackContext) -> None:
 agent = LlmAgent(
     name="adk_a2ui_spike",
     model=ScriptedLlm(),
-    instruction="Scripted agent for SPIKE-00; the model ignores this instruction.",
+    instruction="Scripted agent; the model ignores this instruction.",
     before_agent_callback=put_processor_in_store if WIRING == "session-state" else None,
 )
 
 card = AgentCard(
     name="adk_a2ui_spike",
+    # Kept word for word: the recorded agent card (00-agent-card.json) carries it.
     description="SPIKE-00 (#327): scripted ADK agent emitting A2UI v1.0 via a2ui-agent-sdk 0.10.0",
     url=f"http://localhost:{PORT}/",
     version="0.1.0",

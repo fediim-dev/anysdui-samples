@@ -1,3 +1,0 @@
-<a2ui-json>
-{"version":"v1.0","createSurface":{"surfaceId":"survey_surface","catalogId":"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json","sendDataModel":false,"components":[{"id":"root","component":"Column","children":["Text","ChoicePicker","Button"]},{"id":"title","component":"Text","text":"Survey Question"},{"id":"question_picker","component":"ChoicePicker","label":"Please select an option","options":[{"label":"Option A","value":"option_a"},{"label":"Option B","value":"option_b"},{"label":"Option C","value":"option_c"}],"value":{"path":"/form/survey_choice}},{"id":"next_button","component":"Button","child":"next_label","variant":"primary","action":{"event":{"name":"next_question"}}},{"id":"next_label","component":"Text","text":"Next"}]}}]
-</a2ui-json>

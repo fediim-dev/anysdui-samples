@@ -7,13 +7,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.takeOrElse
 import dev.fediim.anysdui.annotations.ResType
 import dev.fediim.anysdui.annotations.SduiChildren
 import dev.fediim.anysdui.annotations.SduiComponent
 import dev.fediim.anysdui.annotations.SduiDefault
 import dev.fediim.anysdui.annotations.SduiExample
+import dev.fediim.anysdui.annotations.SduiPreferred
 import dev.fediim.anysdui.annotations.SduiRes
+import dev.fediim.anysdui.annotations.SduiUsage
+import dev.fediim.anysdui.designsystem.DsShapes
 import dev.fediim.anysdui.designsystem.DsTheme
 import dev.fediim.anysdui.designsystem.LocalDsContentColor
 import dev.fediim.anysdui.runtime.LocalBoxScope
@@ -36,6 +40,7 @@ import dev.fediim.anysdui.runtime.LocalRowScope
  * @param containerColor Background color of the card container, defaulting to theme surface color.
  * @param contentColor Preferred content and text color within the card, defaulting to theme
  *   onSurface color.
+ * @param shape Corner shape token of the card, `medium` by default.
  * @param content Composable children displayed in a vertical column inside the card.
  */
 @SduiExample(
@@ -44,7 +49,7 @@ import dev.fediim.anysdui.runtime.LocalRowScope
         """[
   {"version": "1.0", "createSurface": {"surfaceId": "profile"}},
   {"version": "1.0", "updateComponents": {"surfaceId": "profile", "components": [
-    {"id": "root", "component": "DsCard", "content": ["profile_column"]},
+    {"id": "root", "component": "DsCard", "shape": {"type": "shape", "value": "large"}, "content": ["profile_column"]},
     {"id": "profile_column", "component": "DsColumn", "spacing": 12, "modifier": [{"type": "padding", "all": 16}], "content": ["profile_header", "profile_bio", "profile_name_field", "profile_actions"]},
     {"id": "profile_header", "component": "DsRow", "spacing": 8, "verticalAlignment": "centerVertically", "content": ["profile_icon", "profile_title"]},
     {"id": "profile_icon", "component": "DsIcon", "icon": {"type": "icon", "value": "user"}, "tint": {"type": "color", "value": "primary"}},
@@ -60,6 +65,11 @@ import dev.fediim.anysdui.runtime.LocalRowScope
   {"version": "1.0", "updateDataModel": {"surfaceId": "profile", "path": "/profile", "value": {"name": "Ada Lovelace", "draftName": "Ada Lovelace", "bio": "Writes about engines and numbers."}}}
 ]""",
 )
+@SduiUsage(
+    "Use DsCard to group related content, with one DsColumn as its child. Do not use it as a page " +
+        "root or nest cards inside cards."
+)
+@SduiPreferred
 @SduiComponent
 @Composable
 fun DsCard(
@@ -70,10 +80,12 @@ fun DsCard(
     @SduiRes(ResType.COLOR)
     @SduiDefault("DsTheme.colors.onSurface")
     contentColor: Color = DsTheme.colors.onSurface,
+    @SduiRes(ResType.SHAPE) @SduiDefault("DsShapes.medium") shape: Shape = DsShapes.medium,
     @SduiChildren content: @Composable ColumnScope.() -> Unit,
 ) {
     Card(
         modifier = modifier,
+        shape = shape,
         colors =
             CardDefaults.cardColors(
                 containerColor = containerColor.takeOrElse { DsTheme.colors.surface },
