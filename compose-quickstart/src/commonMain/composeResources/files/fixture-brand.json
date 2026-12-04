@@ -36,6 +36,12 @@
           "id": "brand_column",
           "component": "M3Column",
           "spacing": 16,
+          "modifier": [
+            {
+              "all": 16,
+              "type": "padding"
+            }
+          ],
           "content": [
             "brand_title",
             "brand_body",

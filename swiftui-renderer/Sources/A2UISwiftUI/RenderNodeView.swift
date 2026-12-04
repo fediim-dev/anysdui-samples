@@ -15,7 +15,14 @@ public struct RenderNodeView: View {
     public var body: some View {
         switch node {
         case .text(let s, let variant):
-            Text(LocalizedStringKey(s)).font(variant == "caption" ? .caption : .body)
+            // SwiftUI's inline Markdown drops block syntax, so a leading `#` heading picks the font.
+            let level = s.prefix(while: { $0 == "#" }).count
+            if (1...6).contains(level), s.dropFirst(level).first == " " {
+                Text(LocalizedStringKey(String(s.dropFirst(level + 1))))
+                    .font([.largeTitle, .title, .title2, .title3, .headline, .subheadline][level - 1])
+            } else {
+                Text(LocalizedStringKey(s)).font(variant == "caption" ? .caption : .body)
+            }
         case .column(let children):
             VStack(alignment: .leading, spacing: 8) { each(children) }
         case .row(let children):

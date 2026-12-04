@@ -41,4 +41,13 @@ class ActionTurnTest {
         assertNull(kept)
         assertIs<ClientFrame.ActionTaken>(decodeClientFrame(sent.single()))
     }
+
+    @Test
+    fun aQuickReplyShowsItsTextAsTheUsersWords() {
+        val text = buildJsonObject { put("text", "Do you have running shoes?") }
+        val reply = Action("reply", "m1", "shoes_button", "2026-01-01T00:00:00Z", text)
+
+        assertEquals("Do you have running shoes?", quickReplyText(sentBy(reply).first.single()))
+        assertNull(quickReplyText(sentBy(action(text)).first.single()))
+    }
 }

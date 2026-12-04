@@ -1,6 +1,7 @@
 package com.acme.chat
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,7 +60,14 @@ fun ChatScreen(client: ChatClient) {
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                BasicTextField(draft, { draft = it }, Modifier.weight(1f).padding(8.dp))
+                BasicTextField(
+                    draft,
+                    { draft = it },
+                    Modifier.weight(1f)
+                        .padding(8.dp)
+                        .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
+                        .padding(12.dp),
+                )
                 BasicText(
                     "Send",
                     Modifier.clickable {
