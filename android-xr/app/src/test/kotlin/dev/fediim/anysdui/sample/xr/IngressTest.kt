@@ -1,6 +1,6 @@
 package dev.fediim.anysdui.sample.xr
 
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.compose.xr.anysdui.generated.ComposeXrRenderer
 import dev.fediim.anysdui.protocol.A2uiJson
 import dev.fediim.anysdui.protocol.A2uiMessage
@@ -38,7 +38,7 @@ class IngressTest {
             registrations =
                 listOf(
                     CatalogRegistration(
-                        ComposeBasicRenderer,
+                        ComposeFoundationRenderer,
                         CatalogValidator.fromJsonString(read("contract/catalogs/compose-basic-catalog.json")),
                     ),
                     CatalogRegistration(

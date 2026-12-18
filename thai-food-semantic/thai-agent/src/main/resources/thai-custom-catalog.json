@@ -1,0 +1,60 @@
+{
+  "catalogId": "urn:anysdui:thai-custom:1.0.0",
+  "protocolVersion": "1.0",
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        { "$ref": "#/components/StarRating" },
+        { "$ref": "#/components/ScaledIngredients" }
+      ]
+    }
+  },
+  "components": {
+    "StarRating": {
+      "type": "object",
+      "description": "Interactive 1-to-5 star rating widget with optional label and bound numeric rating.",
+      "properties": {
+        "id": { "type": "string" },
+        "component": { "const": "StarRating" },
+        "@catalogId": { "type": "string" },
+        "label": { "type": "string" },
+        "value": {
+          "oneOf": [
+            { "type": "number" },
+            {
+              "type": "object",
+              "properties": { "@path": { "type": "string" } },
+              "required": ["@path"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "max": { "type": "number" }
+      },
+      "required": ["id", "component", "value"]
+    },
+    "ScaledIngredients": {
+      "type": "object",
+      "description": "Reactive Pad Thai ingredient list that scales quantities live when the bound servings slider changes.",
+      "properties": {
+        "id": { "type": "string" },
+        "component": { "const": "ScaledIngredients" },
+        "@catalogId": { "type": "string" },
+        "title": { "type": "string" },
+        "servings": {
+          "oneOf": [
+            { "type": "number" },
+            {
+              "type": "object",
+              "properties": { "@path": { "type": "string" } },
+              "required": ["@path"],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": ["id", "component", "servings"]
+    }
+  },
+  "instructions": "Use StarRating(label = \"Rate this Recipe\", value = bind(\"/rating\"), max = 5) for 1-to-5 star ratings and ScaledIngredients(title = \"Ingredients\", servings = bind(\"/servings\")) alongside a servings Slider."
+}

@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +35,12 @@ import dev.fediim.anysdui.validation.ComponentNode
 @Composable
 fun ChatScreen(client: ChatClient) {
     var draft by remember { mutableStateOf("") }
+    val listState = rememberLazyListState()
+    LaunchedEffect(client.messages.size) {
+        if (client.messages.isNotEmpty()) {
+            listState.animateScrollToItem(client.messages.lastIndex)
+        }
+    }
     val loadingSlot: @Composable (String) -> Unit = remember {
         { id -> BasicText("Loading $id...") }
     }
@@ -40,8 +48,12 @@ fun ChatScreen(client: ChatClient) {
         { node, _ -> BasicText("Could not draw ${node.id}") }
     }
     AcmeTheme {
-        Column(Modifier.fillMaxSize().padding(12.dp)) {
-            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 items(client.messages) { message ->
                     when (message) {
                         is ChatMessage.FromUser ->
@@ -59,14 +71,19 @@ fun ChatScreen(client: ChatClient) {
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 BasicTextField(
-                    draft,
-                    { draft = it },
-                    Modifier.weight(1f)
-                        .padding(8.dp)
-                        .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
-                        .padding(12.dp),
+                    value = draft,
+                    onValueChange = { draft = it },
+                    singleLine = true,
+                    modifier =
+                        Modifier.weight(1f)
+                            .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                 )
                 BasicText(
                     "Send",
@@ -74,7 +91,7 @@ fun ChatScreen(client: ChatClient) {
                             if (draft.isNotBlank()) client.sendUserText(draft)
                             draft = ""
                         }
-                        .padding(8.dp),
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                 )
             }
         }

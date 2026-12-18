@@ -11,6 +11,7 @@ kotlin { jvmToolchain(21) }
 android {
     namespace = "com.acme.chat"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.acme.chat"
@@ -35,8 +36,8 @@ tasks.named("preBuild") { dependsOn(rootProject.tasks.named("syncAcmeCatalog")) 
 dependencies {
     implementation(project(":acme-sdui-$acmeVariant"))
     implementation(project(":chat-wire"))
-    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha04")
-    implementation("dev.fediim:anysdui-compose-basic:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha06")
+    implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
     implementation(libs.androidx.activity.compose)

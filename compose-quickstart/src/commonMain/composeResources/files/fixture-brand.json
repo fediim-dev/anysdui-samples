@@ -3,7 +3,7 @@
     "version": "1.0",
     "createSurface": {
       "surfaceId": "quickstart_brand",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {
@@ -13,7 +13,7 @@
       "components": [
         {
           "id": "root",
-          "component": "M3Card",
+          "component": "M3ElevatedCard",
           "containerColor": {
             "type": "color",
             "value": "primaryContainer"
@@ -23,60 +23,54 @@
             "value": "onPrimaryContainer"
           },
           "content": [
-            "brand_column"
-          ],
-          "modifier": [
-            {
-              "all": 16,
-              "type": "padding"
-            }
-          ]
-        },
-        {
-          "id": "brand_column",
-          "component": "M3Column",
-          "spacing": 16,
-          "modifier": [
-            {
-              "all": 16,
-              "type": "padding"
-            }
-          ],
-          "content": [
             "brand_title",
             "brand_body",
             "brand_button"
+          ],
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            }
           ]
         },
         {
           "id": "brand_title",
-          "component": "M3Text",
-          "text": "Dynamic Brand Showcase",
-          "color": {
-            "type": "color",
-            "value": "primary"
-          },
-          "style": {
-            "type": "typography",
-            "value": "headlineSmall"
-          }
+          "@catalogId": "urn:anysdui:compose-markdown:1.0.0",
+          "component": "Markdown",
+          "text": "## Dynamic Brand Showcase",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 20,
+              "end": 20,
+              "top": 20,
+              "bottom": 8
+            }
+          ]
         },
         {
           "id": "brand_body",
-          "component": "M3Text",
+          "@catalogId": "urn:anysdui:compose-markdown:1.0.0",
+          "component": "Markdown",
           "text": "Live design-system theming swapping seamlessly between Ocean and Terracotta DTCG token sets with full light and dark mode adaptation.",
-          "color": {
-            "type": "color",
-            "value": "onSurfaceVariant"
-          },
-          "style": {
-            "type": "typography",
-            "value": "bodyMedium"
-          }
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 20,
+              "end": 20,
+              "bottom": 20
+            }
+          ]
         },
         {
           "id": "brand_button",
-          "component": "M3Button",
+          "component": "M3ElevatedButton",
           "containerColor": {
             "type": "color",
             "value": "primary"
@@ -88,6 +82,17 @@
           "content": [
             "brand_button_text"
           ],
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 20,
+              "end": 20,
+              "bottom": 20
+            }
+          ],
           "onClick": {
             "event": {
               "name": "brand_action_clicked"
@@ -96,12 +101,9 @@
         },
         {
           "id": "brand_button_text",
-          "component": "M3Text",
-          "text": "Explore Brand System",
-          "style": {
-            "type": "typography",
-            "value": "labelLarge"
-          }
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "Text",
+          "text": "Explore Brand System"
         }
       ]
     }

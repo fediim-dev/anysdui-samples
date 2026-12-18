@@ -9,11 +9,11 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import com.acme.sdui.AcmeTheme
 import com.acme.sdui.anysdui.generated.BrandRenderer
 import dev.fediim.anysdui.agent.parser.A2uiPart
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.compose.testing.SduiTestController
 import dev.fediim.anysdui.compose.testing.SduiTestSurface
 import dev.fediim.anysdui.runtime.CatalogRenderer
@@ -61,7 +61,7 @@ class ScriptedSurfacesRenderTest {
         return listOf(
             CatalogRegistration(BrandRenderer, CatalogValidator.fromJsonString(catalog, types)),
             CatalogRegistration(
-                ComposeBasicRenderer,
+                ComposeFoundationRenderer,
                 CatalogValidator.fromJsonString(basicCatalog),
             ),
         )

@@ -3,7 +3,7 @@
     "version": "1.0",
     "createSurface": {
       "surfaceId": "quickstart_form",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {
@@ -13,49 +13,70 @@
       "components": [
         {
           "id": "root",
-          "component": "M3Card",
-          "content": [
-            "form_column"
-          ],
-          "modifier": [
-            {
-              "all": 16,
-              "type": "padding"
-            }
-          ]
-        },
-        {
-          "id": "form_column",
-          "component": "M3Column",
-          "spacing": 16,
-          "modifier": [
-            {
-              "all": 16,
-              "type": "padding"
-            }
-          ],
+          "component": "M3ElevatedCard",
+          "containerColor": {
+            "type": "color",
+            "value": "surface"
+          },
+          "contentColor": {
+            "type": "color",
+            "value": "onSurface"
+          },
           "content": [
             "form_title",
-            "name_field",
-            "email_field",
-            "terms_checkbox",
+            "name_field_item",
+            "email_field_item",
+            "terms_item",
             "submit_button"
+          ],
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            }
           ]
         },
         {
           "id": "form_title",
-          "component": "M3Text",
-          "text": "User Registration",
-          "style": {
-            "type": "typography",
-            "value": "headlineSmall"
-          }
+          "@catalogId": "urn:anysdui:compose-markdown:1.0.0",
+          "component": "Markdown",
+          "text": "## User Registration",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 16,
+              "end": 16,
+              "top": 20,
+              "bottom": 4
+            }
+          ]
+        },
+        {
+          "id": "name_field_item",
+          "component": "M3ListItem",
+          "headlineContent": "name_field_wrap",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            }
+          ]
+        },
+        {
+          "id": "name_field_wrap",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "Row",
+          "children": [
+            "name_field"
+          ]
         },
         {
           "id": "name_field",
           "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
           "component": "TextField",
           "label": "Full Name",
+          "weight": 1,
           "value": {
             "@path": "/form/name"
           },
@@ -74,10 +95,29 @@
           ]
         },
         {
+          "id": "email_field_item",
+          "component": "M3ListItem",
+          "headlineContent": "email_field_wrap",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            }
+          ]
+        },
+        {
+          "id": "email_field_wrap",
+          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          "component": "Row",
+          "children": [
+            "email_field"
+          ]
+        },
+        {
           "id": "email_field",
           "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
           "component": "TextField",
           "label": "Email Address",
+          "weight": 1,
           "value": {
             "@path": "/form/email"
           },
@@ -107,6 +147,16 @@
           ]
         },
         {
+          "id": "terms_item",
+          "component": "M3ListItem",
+          "headlineContent": "terms_checkbox",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            }
+          ]
+        },
+        {
           "id": "terms_checkbox",
           "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
           "component": "CheckBox",
@@ -125,11 +175,31 @@
         },
         {
           "id": "submit_button",
-          "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
-          "component": "Button",
-          "variant": "primary",
-          "child": "submit_button_text",
-          "action": {
+          "component": "M3ElevatedButton",
+          "containerColor": {
+            "type": "color",
+            "value": "primary"
+          },
+          "contentColor": {
+            "type": "color",
+            "value": "onPrimary"
+          },
+          "content": [
+            "submit_button_text"
+          ],
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 16,
+              "end": 16,
+              "top": 12,
+              "bottom": 20
+            }
+          ],
+          "onClick": {
             "event": {
               "name": "submit_registration",
               "context": {

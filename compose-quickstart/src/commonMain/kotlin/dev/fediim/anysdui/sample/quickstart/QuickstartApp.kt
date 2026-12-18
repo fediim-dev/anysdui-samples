@@ -3,11 +3,13 @@ package dev.fediim.anysdui.sample.quickstart
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -29,10 +31,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.patrykandpatrick.vico.compose.common.ProvideVicoTheme
 import com.patrykandpatrick.vico.compose.common.vicoTheme
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.compose.charts.anysdui.generated.ComposeChartsRenderer
 import dev.fediim.anysdui.compose.markdown.anysdui.generated.ComposeMarkdownRenderer
 import dev.fediim.anysdui.compose.material3.anysdui.generated.ComposeMaterial3Renderer
@@ -74,7 +77,7 @@ data class QuickstartBundle(
 /**
  * Root composable hosting the standalone Compose Multiplatform quickstart application.
  *
- * Demonstrates multi-catalog SDUI registration ([ComposeMaterial3Renderer], [ComposeBasicRenderer],
+ * Demonstrates multi-catalog SDUI registration ([ComposeMaterial3Renderer], [ComposeFoundationRenderer],
  * [ComposeChartsRenderer], [ComposeMarkdownRenderer]), strict ingress validation, switchable
  * fixtures (Form, Analytics, Brand Showcase), and dynamic DTCG theme token swapping.
  *
@@ -82,7 +85,11 @@ data class QuickstartBundle(
  */
 @OptIn(ExperimentalResourceApi::class)
 @Composable
-fun QuickstartApp(bundle: QuickstartBundle? = null) {
+fun QuickstartApp(
+    bundle: QuickstartBundle? = null,
+    contentModifier: Modifier = Modifier,
+    onDarkModeChanged: (Boolean) -> Unit = {},
+) {
     val activeBundle by
         produceState(initialValue = bundle, bundle) {
             if (bundle != null) {
@@ -119,11 +126,15 @@ fun QuickstartApp(bundle: QuickstartBundle? = null) {
                 return
             }
 
-    QuickstartContent(current)
+    QuickstartContent(current, contentModifier, onDarkModeChanged)
 }
 
 @Composable
-private fun QuickstartContent(bundle: QuickstartBundle) {
+private fun QuickstartContent(
+    bundle: QuickstartBundle,
+    contentModifier: Modifier = Modifier,
+    onDarkModeChanged: (Boolean) -> Unit = {},
+) {
     var activeTab by remember { mutableIntStateOf(0) }
     var activeThemeName by remember { mutableStateOf("Ocean") }
     var themeMode by remember { mutableStateOf(ThemeMode.LIGHT) }
@@ -185,14 +196,20 @@ private fun QuickstartContent(bundle: QuickstartBundle) {
     }
 
     val isDark = themeMode == ThemeMode.DARK
+    LaunchedEffect(isDark) { onDarkModeChanged(isDark) }
     val colorScheme = remember(activeTheme, isDark) { activeTheme.toColorScheme(isDark) }
+
+    val buttonPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 
     MaterialTheme(colorScheme = colorScheme) {
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(
                 modifier =
-                    Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                    Modifier.fillMaxSize()
+                        .then(contentModifier)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -200,44 +217,84 @@ private fun QuickstartContent(bundle: QuickstartBundle) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     listOf("Form", "Analytics", "Brand").forEachIndexed { index, title ->
-                        if (activeTab == index)
-                            Button(onClick = { activeTab = index }) { Text(title) }
-                        else OutlinedButton(onClick = { activeTab = index }) { Text(title) }
+                        if (activeTab == index) {
+                            Button(
+                                onClick = { activeTab = index },
+                                modifier = Modifier.weight(1f),
+                                contentPadding = buttonPadding,
+                            ) {
+                                Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        } else {
+                            OutlinedButton(
+                                onClick = { activeTab = index },
+                                modifier = Modifier.weight(1f),
+                                contentPadding = buttonPadding,
+                            ) {
+                                Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
                     }
-                    Box(modifier = Modifier.weight(1f))
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Button(
                         onClick = {
                             activeThemeName =
                                 if (activeThemeName == "Ocean") "Terracotta" else "Ocean"
                         },
+                        modifier = Modifier.weight(1f),
+                        contentPadding = buttonPadding,
                         colors =
                             ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.secondary,
                                 contentColor = MaterialTheme.colorScheme.onSecondary,
                             ),
                     ) {
-                        Text(activeThemeName)
+                        Text(activeThemeName, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     OutlinedButton(
-                        onClick = { themeMode = if (isDark) ThemeMode.LIGHT else ThemeMode.DARK }
+                        onClick = { themeMode = if (isDark) ThemeMode.LIGHT else ThemeMode.DARK },
+                        modifier = Modifier.weight(1f),
+                        contentPadding = buttonPadding,
                     ) {
-                        Text(if (isDark) "Dark" else "Light")
+                        Text(
+                            if (isDark) "Dark" else "Light",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
 
-                Row(
+                Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
                 ) {
-                    Text(
-                        "Emitted Action: ${latestAction ?: "None"}",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        "Diagnostics: ${host.emittedErrors.size} errors",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "Emitted Action: ${latestAction ?: "None"}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp),
+                        )
+                        Text(
+                            "Diagnostics: ${host.emittedErrors.size} errors",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                        )
+                    }
                 }
 
                 ProvideVicoTheme(
@@ -270,6 +327,7 @@ private fun ThemeSpec.toColorScheme(isDark: Boolean): ColorScheme {
 
     // Named: the factories' fifth parameter is inversePrimary, so positional arguments shift.
     val scheme = if (isDark) darkColorScheme() else lightColorScheme()
+    val cardSurface = if (isDark) Color(0xFF232629) else Color.White
     return scheme.copy(
         primary = primary,
         onPrimary = onPrimary,
@@ -283,6 +341,8 @@ private fun ThemeSpec.toColorScheme(isDark: Boolean): ColorScheme {
         onSurface = onSurface,
         surfaceVariant = surfaceVariant,
         onSurfaceVariant = onSurfaceVariant,
+        surfaceContainerLow = cardSurface,
+        surfaceContainer = surfaceVariant.copy(alpha = if (isDark) 0.45f else 0.35f),
     )
 }
 
@@ -295,7 +355,7 @@ internal fun buildRegistrations(
             CatalogValidator.fromJsonString(bundle.catalogMaterial3Json),
         ),
         CatalogRegistration(
-            ComposeBasicRenderer,
+            ComposeFoundationRenderer,
             CatalogValidator.fromJsonString(bundle.catalogBasicJson),
         ),
         CatalogRegistration(

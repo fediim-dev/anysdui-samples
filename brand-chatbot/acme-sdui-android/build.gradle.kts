@@ -10,6 +10,7 @@ plugins {
 android {
     namespace = "com.acme.sdui"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = 2
     defaultConfig { minSdk = libs.versions.android.minSdk.get().toInt() }
 }
 
@@ -28,8 +29,8 @@ ksp {
 
 dependencies {
     implementation(project(":acme-designsystem"))
-    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-    api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+    api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
     implementation(libs.compose.foundation)
-    ksp("dev.fediim:anysdui-processor:1.0.0-alpha04")
+    ksp("dev.fediim:anysdui-processor:1.0.0-alpha06")
 }

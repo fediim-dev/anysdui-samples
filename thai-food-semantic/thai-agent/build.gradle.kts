@@ -1,0 +1,41 @@
+plugins {
+    alias(libs.plugins.kotlinJvm)
+    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.composeMultiplatform)
+    application
+}
+
+kotlin { jvmToolchain(21) }
+
+application { mainClass.set("dev.fediim.anysdui.sample.thai.agent.MainKt") }
+
+sourceSets.main {
+    resources.srcDir(rootProject.file("../contract/catalogs"))
+    resources.srcDir(rootProject.file("../contract/a2ui"))
+    resources.srcDir(rootProject.file("../compose-quickstart/src/commonMain/composeResources/files"))
+}
+
+dependencies {
+    implementation(libs.anysdui.agent)
+    implementation(project(":thai-wire"))
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.ktor.server.cio)
+    implementation(libs.ktor.server.websockets)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    compileOnly(libs.compose.runtime)
+
+    testImplementation(libs.kotlin.testJunit)
+    testImplementation(libs.ktor.server.test.host)
+    testImplementation(libs.ktor.client.websockets)
+    testImplementation(libs.ktor.client.mock)
+    testImplementation(libs.anysdui.compose.testing)
+    testImplementation(libs.anysdui.compose.foundation)
+    testImplementation(libs.anysdui.compose.material3)
+    testImplementation(compose.desktop.currentOs)
+}
+
+tasks.withType<Test>().configureEach {
+    systemProperty("java.awt.headless", "true")
+}

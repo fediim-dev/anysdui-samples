@@ -10,7 +10,7 @@ import dev.fediim.anysdui.agent.processor.CatalogConfig
 import dev.fediim.anysdui.protocol.A2uiJson
 import dev.fediim.anysdui.protocol.A2uiMessage
 import dev.fediim.anysdui.protocol.A2uiMessageSerializer
-import dev.fediim.anysdui.runtime.search.LexicalComponentSearch
+import dev.fediim.anysdui.agent.search.LexicalComponentSearch
 import dev.fediim.anysdui.validation.catalog.RcCatalog
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject

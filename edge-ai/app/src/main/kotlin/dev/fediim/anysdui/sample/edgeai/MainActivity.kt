@@ -1,20 +1,28 @@
 package dev.fediim.anysdui.sample.edgeai
 
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,7 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.runtime.ActionInterceptor
 import dev.fediim.anysdui.runtime.SduiSurface
@@ -79,7 +87,7 @@ class MainActivity : ComponentActivity() {
         SurfaceHost(
             registrations =
                 listOf(
-                    CatalogRegistration(ComposeBasicRenderer, CatalogValidator.fromJsonString(basicCatalog))
+                    CatalogRegistration(ComposeFoundationRenderer, CatalogValidator.fromJsonString(basicCatalog))
                 ),
             validationMode = ValidationMode.STRICT,
             actionInterceptors =
@@ -91,8 +99,11 @@ class MainActivity : ComponentActivity() {
                 ),
         )
 
+    @OptIn(ExperimentalLayoutApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val lightBar = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = lightBar, navigationBarStyle = lightBar)
         setContent {
             MaterialTheme {
                 Surface(Modifier.fillMaxSize()) {
@@ -106,10 +117,18 @@ class MainActivity : ComponentActivity() {
                     var shown by remember { mutableStateOf<Pair<SurfaceHost, String>?>(null) }
 
                     Column(
-                        Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
+                        Modifier.fillMaxSize()
+                            .systemBarsPadding()
+                            .imePadding()
+                            .verticalScroll(rememberScrollState())
+                            .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("AnySDUI Edge AI", style = MaterialTheme.typography.titleLarge)
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
                             listOf("gemini-nano", "litert-lm").forEach { name ->
                                 FilterChip(
                                     selected = engineName == name,
@@ -137,7 +156,13 @@ class MainActivity : ComponentActivity() {
                             Text(if (busy) "Generating…" else "Generate")
                         }
                         if (status.isNotEmpty()) Text(status, style = MaterialTheme.typography.bodySmall)
-                        shown?.let { (host, id) -> SduiSurface(host = host, surfaceId = id) }
+                        shown?.let { (host, id) ->
+                            OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+                                Box(Modifier.fillMaxWidth().padding(16.dp)) {
+                                    SduiSurface(host = host, surfaceId = id)
+                                }
+                            }
+                        }
                     }
                 }
             }

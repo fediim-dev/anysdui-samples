@@ -1,11 +1,11 @@
 # On-device AI writing AnySDUI screens (`edge-ai`)
 
-An Android app where a model running **on the phone** designs a screen from a sentence and AnySDUI (`1.0.0-alpha04`) renders it. Nothing leaves the device.
+An Android app where a model running **on the phone** designs a screen from a sentence and AnySDUI (`1.0.0-alpha06`) renders it. Nothing leaves the device.
 
 1. You pick an engine, Gemini Nano (ML Kit GenAI Prompt API, through AICore) or a `.litertlm` model (LiteRT-LM, GPU with CPU fallback), and describe a screen.
 2. `EdgePrompts` builds a small system prompt with the `anysdui-agent` SDK: a lexical search (`LexicalComponentSearch`) picks the basic-catalog components the request needs, and `ComponentPruningTransformer` / `FunctionPruningTransformer` cut the catalog to them, so the prompt fits a small context window (about 3,000 tokens instead of 7,500).
 3. `Generation.prepare` checks the answer against the **whole** basic catalog with the SDK. When that is all that is wrong, two mechanical repairs are tried: `"version": "v1.0"` is written as `"1.0"`, and children written inline are moved into the flat component list (`Judge.flatten`).
-4. The accepted messages go into a `SurfaceHost` in `ValidationMode.STRICT` and are drawn by `SduiSurface` with the `compose-basic` renderer. Tapped actions are logged.
+4. The accepted messages go into a `SurfaceHost` in `ValidationMode.STRICT` and are drawn by `SduiSurface` with the `compose-foundation` renderer. Tapped actions are logged.
 
 ## Run the app
 

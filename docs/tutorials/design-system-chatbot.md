@@ -115,6 +115,7 @@ plugins {
 android {
     namespace = "com.acme.sdui"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = 2
     defaultConfig { minSdk = libs.versions.android.minSdk.get().toInt() }
 }
 
@@ -133,10 +134,10 @@ ksp {
 
 dependencies {
     implementation(project(":acme-designsystem"))
-    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-    api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+    api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
     implementation(libs.compose.foundation)
-    ksp("dev.fediim:anysdui-processor:1.0.0-alpha04")
+    ksp("dev.fediim:anysdui-processor:1.0.0-alpha06")
 }
 ```
 
@@ -173,8 +174,8 @@ kotlin {
         commonMain {
             kotlin.srcDir(layout.buildDirectory.dir("generated/ksp/metadata/commonMain/kotlin"))
             dependencies {
-                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-                api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+                api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.ui)
@@ -199,7 +200,7 @@ ksp {
 }
 
 dependencies {
-    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha04")
+    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha06")
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
@@ -621,6 +622,12 @@ The screen draws bot text in bubbles and every created surface inline with `Sdui
 @Composable
 fun ChatScreen(client: ChatClient) {
     var draft by remember { mutableStateOf("") }
+    val listState = rememberLazyListState()
+    LaunchedEffect(client.messages.size) {
+        if (client.messages.isNotEmpty()) {
+            listState.animateScrollToItem(client.messages.lastIndex)
+        }
+    }
     val loadingSlot: @Composable (String) -> Unit = remember {
         { id -> BasicText("Loading $id...") }
     }
@@ -628,8 +635,12 @@ fun ChatScreen(client: ChatClient) {
         { node, _ -> BasicText("Could not draw ${node.id}") }
     }
     AcmeTheme {
-        Column(Modifier.fillMaxSize().padding(12.dp)) {
-            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 items(client.messages) { message ->
                     when (message) {
                         is ChatMessage.FromUser ->
@@ -647,14 +658,19 @@ fun ChatScreen(client: ChatClient) {
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 BasicTextField(
-                    draft,
-                    { draft = it },
-                    Modifier.weight(1f)
-                        .padding(8.dp)
-                        .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
-                        .padding(12.dp),
+                    value = draft,
+                    onValueChange = { draft = it },
+                    singleLine = true,
+                    modifier =
+                        Modifier.weight(1f)
+                            .border(1.dp, Color.Gray, RoundedCornerShape(16.dp))
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                 )
                 BasicText(
                     "Send",
@@ -662,7 +678,7 @@ fun ChatScreen(client: ChatClient) {
                             if (draft.isNotBlank()) client.sendUserText(draft)
                             draft = ""
                         }
-                        .padding(8.dp),
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                 )
             }
         }

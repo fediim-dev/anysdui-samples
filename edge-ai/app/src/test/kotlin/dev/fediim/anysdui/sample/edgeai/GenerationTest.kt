@@ -1,6 +1,6 @@
 package dev.fediim.anysdui.sample.edgeai
 
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
@@ -39,16 +39,17 @@ class GenerationTest {
             val host =
                 SurfaceHost(
                     registrations =
-                        listOf(CatalogRegistration(ComposeBasicRenderer, CatalogValidator.fromJsonString(catalog))),
+                        listOf(CatalogRegistration(ComposeFoundationRenderer, CatalogValidator.fromJsonString(catalog))),
                     validationMode = ValidationMode.STRICT,
                 )
             generated.messages.forEach(host::apply)
             assertEquals(emptyList(), host.emittedErrors.toList(), "${file.name} was accepted but STRICT refuses it")
         }
         println("generation | ${answers.size} answers | $screens screens | $flattened flattened")
-        // The Pixel 11 run of 2026-12-04 (Gemini Nano, alpha04): 20 small-prompt and 20 whole-catalog
-        // answers. 15 render; 14 of them only after the flatten repair, since Nano keeps writing children inline.
-        assertEquals(15, screens)
-        assertEquals(14, flattened)
+        // The Pixel 11 run of 2026-12-04 (Gemini Nano, re-judged on alpha06): 20 small-prompt and 20
+        // whole-catalog answers. 16 render; 15 of them only after the flatten repair, since Nano
+        // keeps writing children inline.
+        assertEquals(16, screens)
+        assertEquals(15, flattened)
     }
 }

@@ -3,7 +3,7 @@
     "version": "1.0",
     "createSurface": {
       "surfaceId": "quickstart_analytics",
-      "catalogId": "urn:anysdui:compose-material3:1.12.0-alpha03"
+      "catalogId": "urn:anysdui:compose-material3:1.13.0"
     }
   },
   {
@@ -13,41 +13,35 @@
       "components": [
         {
           "id": "root",
-          "component": "M3Card",
-          "content": [
-            "analytics_column"
-          ],
-          "modifier": [
-            {
-              "all": 16,
-              "type": "padding"
-            }
-          ]
-        },
-        {
-          "id": "analytics_column",
-          "component": "M3Column",
-          "spacing": 16,
-          "modifier": [
-            {
-              "all": 16,
-              "type": "padding"
-            }
-          ],
+          "component": "M3ElevatedCard",
           "content": [
             "analytics_title",
             "analytics_chart",
             "analytics_markdown"
+          ],
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            }
           ]
         },
         {
           "id": "analytics_title",
-          "component": "M3Text",
-          "text": "Monthly Performance Analytics",
-          "style": {
-            "type": "typography",
-            "value": "headlineSmall"
-          }
+          "@catalogId": "urn:anysdui:compose-markdown:1.0.0",
+          "component": "Markdown",
+          "text": "## Monthly Performance Analytics",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 16,
+              "end": 16,
+              "top": 20,
+              "bottom": 8
+            }
+          ]
         },
         {
           "id": "analytics_chart",
@@ -65,12 +59,13 @@
               "type": "fillMaxWidth"
             },
             {
-              "type": "size",
-              "height": 220
+              "type": "padding",
+              "horizontal": 16,
+              "vertical": 8
             },
             {
-              "all": 8,
-              "type": "padding"
+              "type": "size",
+              "height": 220
             }
           ],
           "onPointSelected": {
@@ -83,7 +78,19 @@
           "id": "analytics_markdown",
           "@catalogId": "urn:anysdui:compose-markdown:1.0.0",
           "component": "Markdown",
-          "text": "### Performance Highlights\n\n- **Active Users**: Up **24%** month over month\n- **Conversion Rate**: Stable at **3.8%**\n- **System Status**: All services operational\n\n> *Analytics updated daily at 00:00 UTC.*"
+          "text": "### Performance Highlights\n\n- **Active Users**: Up **24%** month over month\n- **Conversion Rate**: Stable at **3.8%**\n- **System Status**: All services operational\n\n> *Analytics updated daily at 00:00 UTC.*",
+          "modifier": [
+            {
+              "type": "fillMaxWidth"
+            },
+            {
+              "type": "padding",
+              "start": 16,
+              "end": 16,
+              "top": 8,
+              "bottom": 20
+            }
+          ]
         }
       ]
     }
