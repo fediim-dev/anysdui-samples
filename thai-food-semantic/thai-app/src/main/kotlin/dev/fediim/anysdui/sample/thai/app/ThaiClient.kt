@@ -14,6 +14,8 @@ import dev.fediim.anysdui.runtime.ActionInterceptor
 import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.sample.thai.wire.BotPart
+import dev.fediim.anysdui.sample.thai.wire.CatalogCapabilities
+import dev.fediim.anysdui.sample.thai.wire.ClientCapabilities
 import dev.fediim.anysdui.sample.thai.wire.ClientFrame
 import dev.fediim.anysdui.sample.thai.wire.ServerFrame
 import dev.fediim.anysdui.sample.thai.wire.TurnMetrics
@@ -28,16 +30,14 @@ import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
 
 private const val TAG = "ThaiApp"
 
@@ -94,7 +94,7 @@ class ThaiClient(
         private set
     var lastFirstFrameMs by mutableStateOf<Long?>(null)
         private set
-    private var requestStartNs: Long = 0L
+    private var requestStarted: TimeMark? = null
 
     fun toggleStreaming() {
         streamingEnabled = !streamingEnabled
@@ -109,7 +109,7 @@ class ThaiClient(
                     ActionInterceptor { action ->
                         val payload =
                             A2uiJson.encodeToJsonElement(A2uiMessageSerializer, action).jsonObject
-                        requestStartNs = System.nanoTime()
+                        requestStarted = TimeSource.Monotonic.markNow()
                         lastFirstFrameMs = null
                         waitingForReply = true
                         isStreamingActive = streamingEnabled
@@ -169,7 +169,7 @@ class ThaiClient(
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return
         items += ThaiFeedItem.FromUser(trimmed)
-        requestStartNs = System.nanoTime()
+        requestStarted = TimeSource.Monotonic.markNow()
         lastFirstFrameMs = null
         waitingForReply = true
         val useStream = streamingEnabled && !trimmed.lowercase().contains("benchmark")
@@ -188,9 +188,7 @@ class ThaiClient(
             is ServerFrame.Bot -> {
                 waitingForReply = false
                 isStreamingActive = false
-                if (requestStartNs != 0L) {
-                    lastRoundTripMs = (System.nanoTime() - requestStartNs) / 1_000_000
-                }
+                requestStarted?.let { lastRoundTripMs = it.elapsedNow().inWholeMilliseconds }
                 if (frame.model.isNotBlank()) serverModel = frame.model
                 if (frame.metrics != null) lastMetrics = frame.metrics
                 applyBotParts(frame.parts)
@@ -198,19 +196,17 @@ class ThaiClient(
             is ServerFrame.BotChunk -> {
                 if (frame.model.isNotBlank()) serverModel = frame.model
                 if (frame.parts.isNotEmpty()) {
-                    if (lastFirstFrameMs == null && requestStartNs != 0L &&
-                        frame.parts.any { it is BotPart.A2ui }
-                    ) {
-                        lastFirstFrameMs = (System.nanoTime() - requestStartNs) / 1_000_000
+                    if (lastFirstFrameMs == null && frame.parts.any { it is BotPart.A2ui }) {
+                        requestStarted?.let {
+                            lastFirstFrameMs = it.elapsedNow().inWholeMilliseconds
+                        }
                     }
                     applyBotParts(frame.parts)
                 }
                 if (frame.isFinal) {
                     waitingForReply = false
                     isStreamingActive = false
-                    if (requestStartNs != 0L) {
-                        lastRoundTripMs = (System.nanoTime() - requestStartNs) / 1_000_000
-                    }
+                    requestStarted?.let { lastRoundTripMs = it.elapsedNow().inWholeMilliseconds }
                     if (frame.metrics != null) lastMetrics = frame.metrics
                 }
             }
@@ -245,18 +241,9 @@ class ThaiClient(
         }
     }
 
-    private fun capabilities() = buildJsonObject {
-        putJsonObjectCompat("1.0")
-    }
-
-    private fun kotlinx.serialization.json.JsonObjectBuilder.putJsonObjectCompat(key: String) {
-        put(
-            key,
-            buildJsonObject {
-                putJsonArray("supportedCatalogIds") {
-                    registrations.map { it.catalogId }.distinct().forEach { add(it) }
-                }
-            },
-        )
-    }
+    private fun capabilities() =
+        ClientCapabilities(
+                v1 = CatalogCapabilities(registrations.map { it.catalogId }.distinct())
+            )
+            .toJsonObject()
 }

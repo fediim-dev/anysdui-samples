@@ -36,11 +36,11 @@ android {
 }
 
 dependencies {
-    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-compose-3d:1.0.0-alpha06")
+    implementation(libs.anysdui.runtime)
+    implementation(libs.anysdui.compose.foundation)
+    implementation(libs.anysdui.compose.threed)
     // XrSpatialSurface and XrOrbiter; brings the beta androidx.xr.compose with it.
-    implementation("dev.fediim:anysdui-compose-xr:1.0.0-alpha06")
+    implementation(libs.anysdui.compose.xr)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3)
     // requestFullSpace / requestHomeSpace for the space buttons.

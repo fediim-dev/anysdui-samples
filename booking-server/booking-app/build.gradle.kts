@@ -32,9 +32,9 @@ android {
 
 dependencies {
     implementation(project(":booking-wire"))
-    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-compose-material3:1.0.0-alpha06")
+    implementation(libs.anysdui.runtime)
+    implementation(libs.anysdui.compose.foundation)
+    implementation(libs.anysdui.compose.material3)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3)
     implementation(libs.kotlinx.coroutines.core)

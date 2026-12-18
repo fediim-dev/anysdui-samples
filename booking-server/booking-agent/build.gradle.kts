@@ -17,7 +17,7 @@ sourceSets.main {
 }
 
 dependencies {
-    implementation("dev.fediim:anysdui-agent:1.0.0-alpha06")
+    implementation(libs.anysdui.agent)
     implementation(project(":booking-wire"))
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.ktor.server.cio)
@@ -30,9 +30,9 @@ dependencies {
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.ktor.client.websockets)
     testImplementation(libs.ktor.client.mock)
-    testImplementation("dev.fediim:anysdui-compose-testing:1.0.0-alpha06")
-    testImplementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
-    testImplementation("dev.fediim:anysdui-compose-material3:1.0.0-alpha06")
+    testImplementation(libs.anysdui.compose.testing)
+    testImplementation(libs.anysdui.compose.foundation)
+    testImplementation(libs.anysdui.compose.material3)
     testImplementation(compose.desktop.currentOs)
 }
 

@@ -1,5 +1,6 @@
 [versions]
 agp = "9.4.0"
+anysdui = "1.0.0-alpha06"
 android-compileSdk = "37"
 android-minSdk = "28"
 android-targetSdk = "36"
@@ -56,9 +57,29 @@ postgresql = "42.7.14"
 sqlite-jdbc = "3.53.4.0"
 h2 = "2.5.252"
 embedded-postgres = "2.2.2"
+litertlm = "0.20.1"
+litert-npu = "2.4.1"
+mlkit-genai = "1.0.0-beta4"
 embedded-postgres-binaries = "18.6.0"
 
 [libraries]
+anysdui-bom = { module = "dev.fediim:anysdui-bom", version.ref = "anysdui" }
+anysdui-annotations = { module = "dev.fediim:anysdui-annotations", version.ref = "anysdui" }
+anysdui-processor = { module = "dev.fediim:anysdui-processor", version.ref = "anysdui" }
+anysdui-runtime = { module = "dev.fediim:anysdui-runtime", version.ref = "anysdui" }
+anysdui-validation = { module = "dev.fediim:anysdui-validation", version.ref = "anysdui" }
+anysdui-agent = { module = "dev.fediim:anysdui-agent", version.ref = "anysdui" }
+anysdui-compose-foundation = { module = "dev.fediim:anysdui-compose-foundation", version.ref = "anysdui" }
+anysdui-compose-material3 = { module = "dev.fediim:anysdui-compose-material3", version.ref = "anysdui" }
+anysdui-compose-charts = { module = "dev.fediim:anysdui-compose-charts", version.ref = "anysdui" }
+anysdui-compose-markdown = { module = "dev.fediim:anysdui-compose-markdown", version.ref = "anysdui" }
+anysdui-compose-media = { module = "dev.fediim:anysdui-compose-media", version.ref = "anysdui" }
+anysdui-compose-threed = { module = "dev.fediim:anysdui-compose-3d", version.ref = "anysdui" }
+anysdui-compose-xr = { module = "dev.fediim:anysdui-compose-xr", version.ref = "anysdui" }
+anysdui-compose-testing = { module = "dev.fediim:anysdui-compose-testing", version.ref = "anysdui" }
+mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkit-genai" }
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
+litert-npu-runtime = { module = "com.google.ai.edge.litert:litert-npu-runtime-google-tensor", version.ref = "litert-npu" }
 dokka-base = { module = "org.jetbrains.dokka:dokka-base", version.ref = "dokka" }
 dokka-core = { module = "org.jetbrains.dokka:dokka-core", version.ref = "dokka" }
 androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
@@ -94,6 +115,7 @@ compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMul
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }

@@ -41,18 +41,16 @@ android {
 }
 
 dependencies {
-    implementation("dev.fediim:anysdui-agent:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
-    implementation("dev.fediim:anysdui-compose-material3:1.0.0-alpha06")
+    implementation(libs.anysdui.agent)
+    implementation(libs.anysdui.runtime)
+    implementation(libs.anysdui.compose.foundation)
+    implementation(libs.anysdui.compose.material3)
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3)
     // On-device model runtimes: Gemini Nano (ML Kit GenAI Prompt API) and LiteRT-LM + Tensor NPU.
-    implementation("com.google.mlkit:genai-prompt:1.0.0-beta4")
-    implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.1")
-    implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.4.1")
-    implementation(
-        "org.jetbrains.kotlinx:kotlinx-coroutines-android:${libs.versions.kotlinx.coroutines.get()}"
-    )
+    implementation(libs.mlkit.genai.prompt)
+    implementation(libs.litertlm.android)
+    implementation(libs.litert.npu.runtime)
+    implementation(libs.kotlinx.coroutines.android)
     testImplementation(libs.kotlin.testJunit)
 }

@@ -14,6 +14,8 @@ import dev.fediim.anysdui.runtime.ActionInterceptor
 import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.sample.booking.wire.BotPart
+import dev.fediim.anysdui.sample.booking.wire.CatalogCapabilities
+import dev.fediim.anysdui.sample.booking.wire.ClientCapabilities
 import dev.fediim.anysdui.sample.booking.wire.ClientFrame
 import dev.fediim.anysdui.sample.booking.wire.ServerFrame
 import dev.fediim.anysdui.sample.booking.wire.decodeServerFrame
@@ -27,16 +29,14 @@ import io.ktor.client.plugins.websocket.WebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
 
 private const val TAG = "BookingServer"
 
@@ -79,7 +79,7 @@ class BookingClient(
         private set
     var lastDurationMs by mutableStateOf<Long?>(null)
         private set
-    private var requestStartNs: Long = 0L
+    private var requestStarted: TimeMark? = null
 
     val host =
         SurfaceHost(
@@ -89,7 +89,7 @@ class BookingClient(
                 listOf(
                     ActionInterceptor { action ->
                         Log.i(TAG, "action ${action.name} context=${action.context}")
-                        requestStartNs = System.nanoTime()
+                        requestStarted = TimeSource.Monotonic.markNow()
                         waitingForReply = true
                         val actionJson =
                             A2uiJson.encodeToJsonElement(A2uiMessageSerializer, action).jsonObject
@@ -122,8 +122,10 @@ class BookingClient(
                         try {
                             for (frame in incoming) {
                                 val text = (frame as? Frame.Text)?.readText() ?: continue
-                                if (waitingForReply && requestStartNs > 0L) {
-                                    lastDurationMs = (System.nanoTime() - requestStartNs) / 1_000_000
+                                if (waitingForReply) {
+                                    requestStarted?.let {
+                                        lastDurationMs = it.elapsedNow().inWholeMilliseconds
+                                    }
                                 }
                                 waitingForReply = false
                                 try {
@@ -162,21 +164,14 @@ class BookingClient(
 
     fun sendQuery(text: String) {
         items += BookingFeedItem.FromUser(text)
-        requestStartNs = System.nanoTime()
+        requestStarted = TimeSource.Monotonic.markNow()
         waitingForReply = true
         pending.trySend(encodeClientFrame(ClientFrame.User(text)))
     }
 
-    private fun capabilities() = buildJsonObject {
-        put(
-            "1.0",
-            buildJsonObject {
-                putJsonArray("supportedCatalogIds") {
-                    registrations.forEach { add(it.catalogId) }
-                }
-            },
-        )
-    }
+    private fun capabilities() =
+        ClientCapabilities(v1 = CatalogCapabilities(registrations.map { it.catalogId }))
+            .toJsonObject()
 
     private fun show(frame: ServerFrame?) {
         when (frame) {

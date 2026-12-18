@@ -1,16 +1,31 @@
-package dev.fediim.anysdui.sample.thai.wire
+package dev.fediim.anysdui.sample.booking.wire
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 
 val WireJson = Json {
     ignoreUnknownKeys = true
     classDiscriminator = "type"
 }
 
-/** Frames sent from the client app to the Thai food server agent over WebSocket. */
+/** Typed A2UI v1.0 renderer capabilities payload sent inside [ClientFrame.Hello]. */
+@Serializable
+data class ClientCapabilities(
+    @SerialName("1.0") val v1: CatalogCapabilities,
+) {
+    fun toJsonObject(): JsonObject =
+        WireJson.encodeToJsonElement(serializer(), this).jsonObject
+}
+
+@Serializable
+data class CatalogCapabilities(
+    val supportedCatalogIds: List<String>,
+)
+
+/** Frames sent from the client app to the booking server agent over WebSocket. */
 @Serializable
 sealed interface ClientFrame {
     @Serializable
@@ -19,11 +34,11 @@ sealed interface ClientFrame {
 
     @Serializable
     @SerialName("user")
-    data class User(val text: String, val streaming: Boolean = false) : ClientFrame
+    data class User(val text: String) : ClientFrame
 
     @Serializable
     @SerialName("action")
-    data class ActionTaken(val action: JsonObject, val streaming: Boolean = false) : ClientFrame
+    data class ActionTaken(val action: JsonObject) : ClientFrame
 }
 
 /** One piece of a bot turn: either conversational text or validated A2UI v1.0 messages. */
@@ -38,36 +53,12 @@ sealed interface BotPart {
     data class A2ui(val messages: List<JsonObject>) : BotPart
 }
 
-/** Telemetry for comparing SemanticSpec synthesis vs raw A2UI DirectJson. */
-@Serializable
-data class TurnMetrics(
-    val format: String = "SemanticSpec",
-    val latencyMs: Long = 0L,
-    val firstFrameMs: Long? = null,
-    val promptTokensApprox: Int = 0,
-    val outputTokensApprox: Int = 0,
-    val synthesizedMessages: Int = 0,
-)
-
-/** Frames sent from the Thai food server agent to the client app over WebSocket. */
+/** Frames sent from the booking server agent to the client app over WebSocket. */
 @Serializable
 sealed interface ServerFrame {
     @Serializable
     @SerialName("bot")
-    data class Bot(
-        val parts: List<BotPart>,
-        val model: String = "",
-        val metrics: TurnMetrics? = null,
-    ) : ServerFrame
-
-    @Serializable
-    @SerialName("bot_chunk")
-    data class BotChunk(
-        val parts: List<BotPart>,
-        val isFinal: Boolean = false,
-        val model: String = "",
-        val metrics: TurnMetrics? = null,
-    ) : ServerFrame
+    data class Bot(val parts: List<BotPart>, val model: String = "") : ServerFrame
 
     @Serializable
     @SerialName("error")

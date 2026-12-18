@@ -6,7 +6,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxFormatFactory
 import dev.fediim.anysdui.agent.format.callsyntax.CallSyntaxOptions
 import dev.fediim.anysdui.agent.parser.A2uiPart
