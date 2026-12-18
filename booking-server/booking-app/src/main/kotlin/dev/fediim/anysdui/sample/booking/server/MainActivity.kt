@@ -1,8 +1,12 @@
 package dev.fediim.anysdui.sample.booking.server
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -51,6 +55,8 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalLayoutApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val lightBar = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = lightBar, navigationBarStyle = lightBar)
         setContent {
             MaterialTheme {
                 Surface(Modifier.fillMaxSize()) {
@@ -58,6 +64,7 @@ class MainActivity : ComponentActivity() {
                     val client = remember { BookingClient(material3Catalog, basicCatalog, scope) }
                     val listState = rememberLazyListState()
                     var input by remember { mutableStateOf("") }
+                    var promptsExpanded by remember { mutableStateOf(false) }
                     var elapsedMs by remember { mutableLongStateOf(0L) }
                     val agentUrl =
                         remember {
@@ -113,23 +120,39 @@ class MainActivity : ComponentActivity() {
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            if (client.connectionStatus != "Connected") {
-                                OutlinedButton(onClick = { client.connect(agentUrl) }) {
-                                    Text("Reconnect")
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (client.connectionStatus != "Connected") {
+                                    OutlinedButton(onClick = { client.connect(agentUrl) }) {
+                                        Text("Reconnect")
+                                    }
+                                }
+                                OutlinedButton(onClick = { promptsExpanded = !promptsExpanded }) {
+                                    Text(if (promptsExpanded) "Close ✕" else "Prompts ▾")
                                 }
                             }
                         }
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(
-                                "Top 3 Chinese restaurants in New York",
-                                "Italian restaurants in New York",
-                                "Show 6 restaurants in New York",
-                            ).forEach { suggestion ->
-                                AssistChip(
-                                    enabled = !client.waitingForReply,
-                                    onClick = { client.sendQuery(suggestion) },
-                                    label = { Text(suggestion) },
-                                )
+                        AnimatedVisibility(visible = promptsExpanded) {
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                listOf(
+                                    "Top 3 Chinese restaurants in New York",
+                                    "Italian restaurants in New York",
+                                    "Show 6 restaurants in New York",
+                                ).forEach { suggestion ->
+                                    AssistChip(
+                                        enabled = !client.waitingForReply,
+                                        onClick = {
+                                            promptsExpanded = false
+                                            client.sendQuery(suggestion)
+                                        },
+                                        label = { Text(suggestion) },
+                                    )
+                                }
                             }
                         }
                         LazyColumn(
@@ -195,6 +218,7 @@ class MainActivity : ComponentActivity() {
                                 value = input,
                                 onValueChange = { input = it },
                                 label = { Text("Ask for restaurants or a booking") },
+                                singleLine = true,
                                 modifier = Modifier.weight(1f),
                             )
                             Button(

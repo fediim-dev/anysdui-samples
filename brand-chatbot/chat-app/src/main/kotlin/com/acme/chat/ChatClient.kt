@@ -14,6 +14,7 @@ import dev.fediim.anysdui.protocol.A2uiMessageSerializer
 import dev.fediim.anysdui.protocol.Action
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.runtime.ActionInterceptor
+import dev.fediim.anysdui.runtime.CatalogRenderer
 import dev.fediim.anysdui.runtime.SurfaceHost
 import dev.fediim.anysdui.validation.CatalogRegistration
 import dev.fediim.anysdui.validation.CatalogValidator
@@ -86,7 +87,7 @@ class ChatClient(
     basicCatalogJson: String,
     private val scope: CoroutineScope,
 ) {
-    private val registrations =
+    private val registrations: List<CatalogRegistration<CatalogRenderer>> =
         listOf(
             CatalogRegistration(
                 BrandRenderer,

@@ -143,22 +143,30 @@ object OnDeviceBookingJudge {
     private fun padM3Component(component: JsonObject): JsonObject {
         val name = component["component"]?.jsonPrimitive?.contentOrNull ?: return component
         if (!name.startsWith("M3") || "modifier" in component) return component
-        val paddingOp =
+        val modifierArray: JsonArray =
             when {
                 name.endsWith("Card") ->
-                    buildJsonObject {
-                        put("type", "padding")
-                        put("all", 16)
+                    buildJsonArray {
+                        add(
+                            buildJsonObject {
+                                put("type", "padding")
+                                put("vertical", 6)
+                            }
+                        )
+                        add(buildJsonObject { put("type", "fillMaxWidth") })
                     }
                 name.endsWith("TextField") || name.endsWith("Button") || name == "M3ListItem" ->
-                    buildJsonObject {
-                        put("type", "padding")
-                        put("vertical", 6)
-                        put("horizontal", 8)
+                    buildJsonArray {
+                        add(
+                            buildJsonObject {
+                                put("type", "padding")
+                                put("vertical", 6)
+                                put("horizontal", 8)
+                            }
+                        )
                     }
                 else -> return component
             }
-        val modifierArray: JsonArray = buildJsonArray { add(paddingOp) }
         return JsonObject(component + ("modifier" to modifierArray))
     }
 }

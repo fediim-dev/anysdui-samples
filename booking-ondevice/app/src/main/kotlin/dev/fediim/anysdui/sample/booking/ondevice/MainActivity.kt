@@ -1,9 +1,12 @@
 package dev.fediim.anysdui.sample.booking.ondevice
 
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -147,6 +150,8 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalLayoutApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val lightBar = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = lightBar, navigationBarStyle = lightBar)
         setContent {
             MaterialTheme {
                 Surface(Modifier.fillMaxSize()) {
@@ -242,15 +247,18 @@ class MainActivity : ComponentActivity() {
                         Modifier.fillMaxSize()
                             .systemBarsPadding()
                             .imePadding()
-                            .padding(16.dp)
-                            .verticalScroll(rememberScrollState()),
+                            .verticalScroll(rememberScrollState())
+                            .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
                             "A2UI Restaurant Booking (On-Device)",
                             style = MaterialTheme.typography.titleLarge,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
                             listOf("gemma-4", "gemini-nano", "local-demo").forEach { name ->
                                 FilterChip(
                                     selected = engineName == name,
@@ -316,10 +324,8 @@ class MainActivity : ComponentActivity() {
                             Text(status, style = MaterialTheme.typography.bodySmall)
                         }
                         shown?.let { (host, id) ->
-                            Card(modifier = Modifier.fillMaxWidth()) {
-                                Box(Modifier.fillMaxWidth().padding(16.dp)) {
-                                    SduiSurface(host = host, surfaceId = id)
-                                }
+                            Box(Modifier.fillMaxWidth()) {
+                                SduiSurface(host = host, surfaceId = id)
                             }
                         }
                     }

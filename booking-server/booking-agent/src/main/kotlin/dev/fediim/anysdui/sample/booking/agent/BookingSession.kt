@@ -178,8 +178,20 @@ class BookingSession(
                 } catch (_: Exception) {
                     apologise()
                 }
-            } catch (_: A2uiParseException) {
-                apologise()
+            } catch (e: A2uiParseException) {
+                val repair =
+                    asked +
+                        BookingTurn(Role.Assistant, firstReply) +
+                        BookingTurn(
+                            Role.User,
+                            "Your JSON could not be parsed (${e.message}). Return ONLY a single valid ScreenSpec JSON object with no markdown fences or extra text.",
+                        )
+                recorded = model(systemPrompt, repair)
+                try {
+                    parseSemantic(processor, recorded)
+                } catch (_: Exception) {
+                    apologise()
+                }
             }
         history += asked.last()
         history += BookingTurn(Role.Assistant, recorded)
