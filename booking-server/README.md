@@ -2,6 +2,13 @@
 
 A standalone AnySDUI (`1.0.0-alpha06`) sample replicating Google's A2UI `restaurant_finder` table-booking workflow using a **server LLM** (Gemini or Claude, with an offline scripted fallback), `anysdui-agent` (`SemanticSpecFormatFactory`), and Material 3 Compose rendering.
 
+## Screenshots
+
+<p>
+  <img src="../screenshots/booking-server-list.png" width="240" alt="Booking Server Restaurant List" />
+  <img src="../screenshots/booking-server-form.png" width="240" alt="Booking Server Reservation Form" />
+</p>
+
 ## Behavior (matching Google's A2UI booking sample)
 
 1. **Search (`get_restaurants`)**: Ask for restaurants (e.g. *"Top 3 Chinese restaurants in New York"*, *"Italian restaurants in New York"*, or *"Show 6 restaurants in New York"*).

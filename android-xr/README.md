@@ -2,6 +2,12 @@
 
 An Android app that renders AnySDUI surfaces as Android XR spatial panels with `anysdui-compose-xr` (`1.0.0-alpha06`). Each surface goes through `XrSpatialSurface`: with spatial UI on it becomes its own `SpatialPanel`, sized and placed from the agent's `createSurface.metadata.extensions.anysdui_xr_panel`; on a phone, or in home space, it draws as an ordinary flat surface.
 
+## Screenshot
+
+<p>
+  <img src="../screenshots/android-xr.png" width="240" alt="Android XR 3D Model & Orbiter Panels" />
+</p>
+
 | Surface | Catalog | Shows |
 |---|---|---|
 | `surf_basic_all` | `compose-foundation` | all 18 basic components, in a 1024 x 720 dp movable, resizable panel with a dark `anysdui_theme` |

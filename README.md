@@ -4,7 +4,7 @@ Standalone sample projects built on the AnySDUI KMP SDK, all on the latest relea
 
 | Sample | Focus | Description |
 |---|---|---|
-| [`compose-quickstart`](./compose-quickstart) | Compose Multiplatform (Desktop + Web Wasm) | Multi-catalog registration (`material3`, `basic`, `charts`, `markdown`), offline A2UI v1.0 fixtures, strict validation, and DTCG brand theme swapping. |
+| [`compose-quickstart`](./compose-quickstart) | Compose Multiplatform (Android + Desktop + Web Wasm) | Multi-catalog registration (`material3`, `basic`, `charts`, `markdown`), offline A2UI v1.0 fixtures, strict validation, and DTCG brand theme swapping. |
 | [`brand-chatbot`](./brand-chatbot) | Design system + `anysdui-agent` | Wraps an unannotated Android/KMP design system, hosts an A2UI v1.0 chatbot agent, and renders surfaces in a Compose Android app. Walkthrough: [Design-System Chatbot Tutorial](./docs/tutorials/design-system-chatbot.md). |
 | [`sample-designsystem`](./sample-designsystem) | Annotated KMP design system | A Compose Multiplatform design system that uses every AnySDUI annotation, with 19 components (11 of them custom: inputs with two-way bindings, list items, avatars, badges, progress, empty states), shape and string tokens, and KDoc-driven catalog descriptions. Its 12 generated examples pass STRICT validation. |
 | [`adk-a2ui-agent`](./adk-a2ui-agent) | Python ADK + A2A | Scripted Google ADK agent emitting A2UI v1.0 parts over A2A 0.3 via `a2ui-agent-sdk`. |
@@ -13,7 +13,21 @@ Standalone sample projects built on the AnySDUI KMP SDK, all on the latest relea
 | [`swiftui-renderer`](./swiftui-renderer) | SwiftUI (macOS, iOS, visionOS) | A dependency-free A2UI v1.0 renderer in Swift: every basic-catalog component, functions and checks, catalog validation (78 of 78 conformance cases) and a runnable demo app. |
 | [`booking-server`](./booking-server) | Server LLM + `anysdui-agent` | Replicates Google's A2UI `restaurant_finder` table-booking workflow (search list, booking form, confirmation) over WebSocket using `SemanticSpecFormatFactory`, `gemini-3.5-flash-lite` (`thinkingLevel = "minimal"`, JSON mode; Claude & scripted fallbacks), and Material 3 `M3ElevatedCard` / `M3ListItem` rendering. |
 | [`booking-ondevice`](./booking-ondevice) | On-device AI (Android) | Replicates Google's A2UI `restaurant_finder` table-booking workflow 100% on-device with Gemma 4 E2B on Tensor G6 NPU (LiteRT-LM + stage-tight `ScreenSpec` JSON Schemas, no-thinking, repetition penalty) or Gemini Nano (AICore), rendering STRICT Material 3 `SduiSurface` screens. |
-| [`thai-food-semantic`](./thai-food-semantic) | CallSyntax + Material 3 + Media3 | Replicates the Firebase After Hours #28 demo (editorial London restaurant cards with `M3FilterChip` filters & booking, Thai recipes tabs, live-scaled servings slider, inline Media3 video via `anysdui-compose-media`, custom `StarRating`) using `CallSyntaxFormatFactory`, pruned Material 3, and built-in `DesignGuides`. |
+| [`thai-food-semantic`](./thai-food-semantic) | CallSyntax + Streaming + Material 3 + Media3 | Replicates the Firebase After Hours #28 demo (editorial London restaurant cards with `M3FilterChip` filters & booking, Thai recipes tabs, live-scaled servings slider, inline Media3 video via `anysdui-compose-media`, custom `StarRating`, live SSE streaming mode) using `CallSyntaxFormatFactory`, pruned Material 3, and built-in `DesignGuides`. |
+
+## Screenshots
+
+| Sample | Preview |
+|---|---|
+| [`compose-quickstart`](./compose-quickstart) | <img src="./screenshots/compose-quickstart-form.png" width="180" alt="Compose Quickstart Form" /> <img src="./screenshots/compose-quickstart-analytics.png" width="180" alt="Compose Quickstart Analytics" /> <img src="./screenshots/compose-quickstart-brand-dark.png" width="180" alt="Compose Quickstart Terracotta Dark" /> |
+| [`thai-food-semantic`](./thai-food-semantic) | <img src="./screenshots/thai-food-semantic-restaurants.png" width="180" alt="Thai Kitchen London Restaurants" /> <img src="./screenshots/thai-food-semantic-recipe.png" width="180" alt="Thai Kitchen Pad Thai Recipe & StarRating" /> |
+| [`booking-server`](./booking-server) | <img src="./screenshots/booking-server-list.png" width="180" alt="Booking Server Restaurant List" /> <img src="./screenshots/booking-server-form.png" width="180" alt="Booking Server Reservation Form" /> |
+| [`booking-ondevice`](./booking-ondevice) | <img src="./screenshots/booking-ondevice-list.png" width="180" alt="Booking On-Device Restaurant List" /> |
+| [`brand-chatbot`](./brand-chatbot) | <img src="./screenshots/brand-chatbot-2-product.png" width="180" alt="Brand Chatbot Product Card" /> <img src="./screenshots/brand-chatbot-3-order.png" width="180" alt="Brand Chatbot Order" /> |
+| [`edge-ai`](./edge-ai) | <img src="./screenshots/edge-ai-generated.png" width="180" alt="Edge AI Generated Screen" /> |
+| [`android-xr`](./android-xr) | <img src="./screenshots/android-xr.png" width="180" alt="Android XR 3D Model & Orbiter Panels" /> |
+| [`sample-designsystem`](./sample-designsystem) | <img src="./screenshots/sample-designsystem-1.png" width="240" alt="Sample Design System 1" /> <img src="./screenshots/sample-designsystem-2.png" width="240" alt="Sample Design System 2" /> |
+| [`swiftui-renderer`](./swiftui-renderer) | <img src="./screenshots/swiftui-renderer.png" width="260" alt="SwiftUI Renderer Demo" /> |
 
 ## Getting the AnySDUI artifacts
 

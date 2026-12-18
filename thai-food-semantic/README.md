@@ -4,6 +4,13 @@ Replicates the full demo from **Firebase After Hours #28 (*"Rendering bespoke UI
 
 > For comprehensive guidance on authoring modes, prompt optimization, server vs. on-device LLMs, styling, and media setup, see **[docs/best-practices.md](../docs/best-practices.md)**.
 
+## Screenshots
+
+<p>
+  <img src="../screenshots/thai-food-semantic-restaurants.png" width="240" alt="London Pad Thai Restaurants" />
+  <img src="../screenshots/thai-food-semantic-recipe.png" width="240" alt="Step-by-Step Pad Thai & StarRating" />
+</p>
+
 ## What It Demonstrates
 
 1. **London Pad Thai Restaurants & Live Neighborhood Filter**: *"Show me restaurants in London where I can eat pad Thai"* → Vertical Material 3 `M3OutlinedCard` showcase cards with distinct dish photos, interactive `M3FilterChip` neighborhood filters (`All Areas`, `Soho`, `Spitalfields`) that update the surface in-place, and full-width `M3FilledTonalButton` CTAs (`"Reserve at Som Saa"`).
