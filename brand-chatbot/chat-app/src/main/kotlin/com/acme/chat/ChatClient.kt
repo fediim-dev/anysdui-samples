@@ -8,7 +8,7 @@ import com.acme.chat.wire.decodeClientFrame
 import com.acme.chat.wire.decodeServerFrame
 import com.acme.chat.wire.encodeFrame
 import com.acme.sdui.anysdui.generated.BrandRenderer
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.protocol.A2uiJson
 import dev.fediim.anysdui.protocol.A2uiMessageSerializer
 import dev.fediim.anysdui.protocol.Action
@@ -93,7 +93,7 @@ class ChatClient(
                 CatalogValidator.fromJsonString(catalogJson, typesJson),
             ),
             CatalogRegistration(
-                ComposeBasicRenderer,
+                ComposeFoundationRenderer,
                 CatalogValidator.fromJsonString(basicCatalogJson),
             ),
         )

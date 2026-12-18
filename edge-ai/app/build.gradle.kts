@@ -8,6 +8,7 @@ kotlin { jvmToolchain(21) }
 android {
     namespace = "dev.fediim.anysdui.sample.edgeai"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "dev.fediim.anysdui.sample.edgeai"
@@ -34,9 +35,9 @@ android {
 }
 
 dependencies {
-    implementation("dev.fediim:anysdui-agent:1.0.0-alpha04")
-    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha04")
-    implementation("dev.fediim:anysdui-compose-basic:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-agent:1.0.0-alpha06")
+    implementation("dev.fediim:anysdui-runtime:1.0.0-alpha06")
+    implementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3)
     // The two on-device model runtimes: Gemini Nano through ML Kit's Prompt API, and LiteRT-LM.

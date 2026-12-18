@@ -133,10 +133,10 @@ ksp {
 
 dependencies {
     implementation(project(":acme-designsystem"))
-    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-    api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+    api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
     implementation(libs.compose.foundation)
-    ksp("dev.fediim:anysdui-processor:1.0.0-alpha04")
+    ksp("dev.fediim:anysdui-processor:1.0.0-alpha06")
 }
 ```
 
@@ -173,8 +173,8 @@ kotlin {
         commonMain {
             kotlin.srcDir(layout.buildDirectory.dir("generated/ksp/metadata/commonMain/kotlin"))
             dependencies {
-                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha04")
-                api("dev.fediim:anysdui-runtime:1.0.0-alpha04")
+                implementation("dev.fediim:anysdui-annotations:1.0.0-alpha06")
+                api("dev.fediim:anysdui-runtime:1.0.0-alpha06")
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.ui)
@@ -199,7 +199,7 @@ ksp {
 }
 
 dependencies {
-    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha04")
+    add("kspCommonMainMetadata", "dev.fediim:anysdui-processor:1.0.0-alpha06")
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {

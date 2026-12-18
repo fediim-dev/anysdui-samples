@@ -13,7 +13,7 @@ application { mainClass.set("com.acme.chat.agent.MainKt") }
 sourceSets.main { resources.srcDir(rootProject.tasks.named("syncAcmeCatalog")) }
 
 dependencies {
-    implementation("dev.fediim:anysdui-agent:1.0.0-alpha04")
+    implementation("dev.fediim:anysdui-agent:1.0.0-alpha06")
     implementation(project(":chat-wire"))
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.ktor.server.cio)
@@ -29,8 +29,8 @@ dependencies {
     testImplementation(libs.ktor.client.websockets)
     testImplementation(libs.ktor.client.mock)
     // Compose is test-only: the render test draws the scripted surfaces with the KMP variant.
-    testImplementation("dev.fediim:anysdui-compose-testing:1.0.0-alpha04")
-    testImplementation("dev.fediim:anysdui-compose-basic:1.0.0-alpha04")
+    testImplementation("dev.fediim:anysdui-compose-testing:1.0.0-alpha06")
+    testImplementation("dev.fediim:anysdui-compose-foundation:1.0.0-alpha06")
     testImplementation(project(":acme-sdui-kmp"))
     testImplementation(compose.desktop.currentOs)
 }

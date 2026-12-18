@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.xr.compose.platform.LocalSpatialCapabilities
 import androidx.xr.compose.platform.requestFullSpace
 import androidx.xr.compose.platform.requestHomeSpace
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.compose.threed.LocalModelSourcePolicy
 import dev.fediim.anysdui.compose.threed.anysdui.generated.Compose3dRenderer
 import dev.fediim.anysdui.compose.xr.XrSpatialSurface
@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
             SurfaceHost(
                 registrations =
                     listOf(
-                        registration(ComposeBasicRenderer, "compose-basic-catalog.json"),
+                        registration(ComposeFoundationRenderer, "compose-basic-catalog.json"),
                         registration(Compose3dRenderer, "compose-3d-catalog.json"),
                         registration(ComposeXrRenderer, "compose-xr-catalog.json"),
                     ),
@@ -82,7 +82,7 @@ class MainActivity : ComponentActivity() {
                     ),
             )
         val renderer =
-            CompositeCatalogRenderer(listOf(ComposeBasicRenderer, Compose3dRenderer, ComposeXrRenderer))
+            CompositeCatalogRenderer(listOf(ComposeFoundationRenderer, Compose3dRenderer, ComposeXrRenderer))
 
         val basic =
             A2uiJson.decodeFromString(A2uiMessageSerializer, asset("basic-all-components.json"))

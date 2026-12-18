@@ -1,6 +1,6 @@
 # Brand Design-System Chatbot Sample
 
-A complete, standalone sample demonstrating how to integrate AnySDUI (`1.0.0-alpha04`) with an existing design system, host an AI agent with `anysdui-agent`, and render dynamic A2UI v1.0 screens in a Jetpack Compose chat application.
+A complete, standalone sample demonstrating how to integrate AnySDUI (`1.0.0-alpha06`) with an existing design system, host an AI agent with `anysdui-agent`, and render dynamic A2UI v1.0 screens in a Jetpack Compose chat application.
 
 Read the full walkthrough in [Design-System Chatbot Tutorial](../docs/tutorials/design-system-chatbot.md).
 
@@ -17,7 +17,7 @@ Read the full walkthrough in [Design-System Chatbot Tutorial](../docs/tutorials/
 
 ## Dependency Resolution
 
-Resolves `dev.fediim:anysdui-*:1.0.0-alpha04` from `mavenCentral()`, or from `mavenLocal()` after `make publish-local` in anysdui-kmp while the artifacts are not on Maven Central yet.
+Resolves `dev.fediim:anysdui-*:1.0.0-alpha06` from `mavenCentral()`, or from `mavenLocal()` after `make publish-local` in anysdui-kmp while the artifacts are not on Maven Central yet.
 
 ## Running & Verifying
 

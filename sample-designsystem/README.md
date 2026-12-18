@@ -1,6 +1,6 @@
 # Sample Design System (`sample-designsystem`)
 
-A Kotlin Multiplatform design system annotated for the AnySDUI KSP processor (`1.0.0-alpha04`). It is the reference for **every annotation** in `dev.fediim.anysdui.annotations`: each one is used on a real component below, with the KDoc conventions the processor turns into catalog descriptions.
+A Kotlin Multiplatform design system annotated for the AnySDUI KSP processor (`1.0.0-alpha06`). It is the reference for **every annotation** in `dev.fediim.anysdui.annotations`: each one is used on a real component below, with the KDoc conventions the processor turns into catalog descriptions.
 
 - **Catalog ID**: `urn:anysdui:sample-designsystem:1.0.0` (`@SduiCatalog` on `DsTheme`)
 - **Targets**: Android, JVM (Desktop), iOS (`iosArm64`, `iosSimulatorArm64`), Web (`js`, `wasmJs`)
@@ -42,12 +42,12 @@ A Kotlin Multiplatform design system annotated for the AnySDUI KSP processor (`1
 | `@SduiChildren` | `DsCard`, `DsColumn`, `DsRow`, `DsBox`, `DsButton`, `DsEmptyState` | a `ChildList` slot |
 | `@SduiChild` | `DsListItem.leading` | a single `Child` slot |
 | `@SduiUserGesture` | `DsButton`, `DsListItem`, `DsLinkButton` | the action counts as a user activation (may run `openUrl`) |
-| `@SduiAction` | `DsButton.onClick` | names the action; **not read by 1.0.0-alpha04**, keep it equal to the parameter name |
+| `@SduiAction` | `DsButton.onClick` | names the action; **not read by 1.0.0-alpha06**, keep it equal to the parameter name |
 | `@SduiCheckable` | `DsTextField`, `DsCheckbox` | the component accepts `@checks` |
 | `@SduiReadyWhenResolved` | `DsAvatar.name` | the surface shows its loading slot until the bound name arrives |
 | `@SduiSchema` | `DsChipGroup.options`, `DsProgressBar.progress` | the property schema, verbatim |
 | `@SduiRes` + `@SduiTheme` | COLOR `DsColors`, TYPOGRAPHY `DsTypography`, ICON `DsIcons`, SHAPE `DsShapes`, STRING `DsStrings` | `ColorRef`, `TypographyRef`, `IconRef`, `ShapeRef` token enums in the types file |
-| `@SduiIgnore` | `DsAvatar.debugOutline` | meant to hide a property; **not read by 1.0.0-alpha04**, so it is still listed |
+| `@SduiIgnore` | `DsAvatar.debugOutline` | meant to hide a property; **not read by 1.0.0-alpha06**, so it is still listed |
 | `@Deprecated` | `DsLinkButton` | `deprecated: true`, `x-deprecated-reason`; left out of the generation profile |
 | `Sdui*` enums | `DsText`, `DsColumn`, `DsRow`, `DsBox` | shared layout and text enums |
 
@@ -67,7 +67,7 @@ The processor reads the KDoc of components, parameters and enum entries:
 
 Code blocks are dropped and `[links]` are reduced to their text.
 
-### Known 1.0.0-alpha04 limits shown here
+### Known 1.0.0-alpha06 limits shown here
 
 - `ResType.STRING` produces no `StringRef`: `DsEmptyState.message` is a plain string that the component looks up in `DsStrings` itself.
 - The `@SduiExample` checker refuses `@checks`, so the checks live in `src/jvmTest/resources/checks/sign-in.json` instead.

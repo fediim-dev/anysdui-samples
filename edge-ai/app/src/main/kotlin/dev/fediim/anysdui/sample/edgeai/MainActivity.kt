@@ -25,7 +25,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import dev.fediim.anysdui.compose.basic.anysdui.generated.ComposeBasicRenderer
+import dev.fediim.anysdui.compose.foundation.anysdui.generated.ComposeFoundationRenderer
 import dev.fediim.anysdui.protocol.CreateSurface
 import dev.fediim.anysdui.runtime.ActionInterceptor
 import dev.fediim.anysdui.runtime.SduiSurface
@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
         SurfaceHost(
             registrations =
                 listOf(
-                    CatalogRegistration(ComposeBasicRenderer, CatalogValidator.fromJsonString(basicCatalog))
+                    CatalogRegistration(ComposeFoundationRenderer, CatalogValidator.fromJsonString(basicCatalog))
                 ),
             validationMode = ValidationMode.STRICT,
             actionInterceptors =
