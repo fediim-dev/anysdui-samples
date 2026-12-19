@@ -2,11 +2,13 @@
 
 An Android Jetpack Compose sample replicating Google's A2UI `restaurant_finder` table-booking workflow **100% on-device** using AnySDUI (`1.0.0-alpha06`). No server and no network calls are required to generate the UI.
 
-## Screenshots
+## Screenshots & Demo Video
 
 <p>
   <img src="../screenshots/booking-ondevice-list.png" width="240" alt="Booking On-Device Restaurant List" />
 </p>
+
+- **On-Device Generation Demo (Gemma 4 E2B on Pixel 11 Tensor G6 NPU — Search → Form → Confirmation)**: [booking-ondevice-generation.mp4](../screenshots/booking-ondevice-generation.mp4)
 
 ## How it works
 

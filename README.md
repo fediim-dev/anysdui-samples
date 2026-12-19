@@ -29,6 +29,15 @@ Standalone sample projects built on the AnySDUI KMP SDK, all on the latest relea
 | [`sample-designsystem`](./sample-designsystem) | <img src="./screenshots/sample-designsystem-1.png" width="240" alt="Sample Design System 1" /> <img src="./screenshots/sample-designsystem-2.png" width="240" alt="Sample Design System 2" /> |
 | [`swiftui-renderer`](./swiftui-renderer) | <img src="./screenshots/swiftui-renderer.png" width="260" alt="SwiftUI Renderer Demo" /> |
 
+## Demo Videos
+
+| Sample | Recording |
+|---|---|
+| [`thai-food-semantic`](./thai-food-semantic) (Full Streaming Walkthrough) | [thai-food-semantic-streaming.mp4](./screenshots/thai-food-semantic-streaming.mp4) — Live Gemini SSE → `CallSyntaxParser.parseChunk` streaming across London restaurants, step-by-step Pad Thai with live servings scaling, and inline Media3 ExoPlayer video |
+| [`thai-food-semantic`](./thai-food-semantic) (Restaurants & Booking) | [thai-food-semantic-restaurants.mp4](./screenshots/thai-food-semantic-restaurants.mp4) — Streaming London Pad Thai restaurant cards + tapping Reserve to stream the booking form |
+| [`thai-food-semantic`](./thai-food-semantic) (Recipes & Portion Scaling) | [thai-food-semantic-recipes.mp4](./screenshots/thai-food-semantic-recipes.mp4) — Streaming Thai recipes + Step-by-step Pad Thai with real-time `Servings (1–8)` slider scaling |
+| [`booking-ondevice`](./booking-ondevice) (On-Device Gemma 4 NPU) | [booking-ondevice-generation.mp4](./screenshots/booking-ondevice-generation.mp4) — 100% on-device Gemma 4 E2B on Pixel 11 Tensor G6 NPU (search → booking form → confirmation) |
+
 ## Getting the AnySDUI artifacts
 
 The Gradle samples resolve `dev.fediim:anysdui-*:1.0.0-alpha06` from `mavenCentral()` and then `mavenLocal()`. Until the release is visible on Maven Central, publish it locally first, in a clone of anysdui-kmp at the `v1.0.0-alpha06` tag:

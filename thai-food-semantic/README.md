@@ -4,12 +4,16 @@ Replicates the full demo from **Firebase After Hours #28 (*"Rendering bespoke UI
 
 > For comprehensive guidance on authoring modes, prompt optimization, server vs. on-device LLMs, styling, and media setup, see **[docs/best-practices.md](../docs/best-practices.md)**.
 
-## Screenshots
+## Screenshots & Demo Videos
 
 <p>
   <img src="../screenshots/thai-food-semantic-restaurants.png" width="240" alt="London Pad Thai Restaurants" />
   <img src="../screenshots/thai-food-semantic-recipe.png" width="240" alt="Step-by-Step Pad Thai & StarRating" />
 </p>
+
+- **Full Streaming Walkthrough** (Restaurants → Step-by-Step Pad Thai + Live Slider → Inline Video Player): [thai-food-semantic-streaming.mp4](../screenshots/thai-food-semantic-streaming.mp4)
+- **Restaurants & Table Reservation (Streaming)**: [thai-food-semantic-restaurants.mp4](../screenshots/thai-food-semantic-restaurants.mp4)
+- **Recipes & Live Portion Scaling (Streaming)**: [thai-food-semantic-recipes.mp4](../screenshots/thai-food-semantic-recipes.mp4)
 
 ## What It Demonstrates
 
