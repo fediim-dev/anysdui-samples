@@ -31,12 +31,14 @@ Standalone sample projects built on the AnySDUI KMP SDK, all on the latest relea
 
 ## Demo Videos
 
-| Sample | Recording |
-|---|---|
-| [`thai-food-semantic`](./thai-food-semantic) (Full Streaming Walkthrough) | [thai-food-semantic-streaming.mp4](./screenshots/thai-food-semantic-streaming.mp4) — Live Gemini SSE → `CallSyntaxParser.parseChunk` streaming across London restaurants, step-by-step Pad Thai with live servings scaling, and inline Media3 ExoPlayer video |
-| [`thai-food-semantic`](./thai-food-semantic) (Restaurants & Booking) | [thai-food-semantic-restaurants.mp4](./screenshots/thai-food-semantic-restaurants.mp4) — Streaming London Pad Thai restaurant cards + tapping Reserve to stream the booking form |
-| [`thai-food-semantic`](./thai-food-semantic) (Recipes & Portion Scaling) | [thai-food-semantic-recipes.mp4](./screenshots/thai-food-semantic-recipes.mp4) — Streaming Thai recipes + Step-by-step Pad Thai with real-time `Servings (1–8)` slider scaling |
-| [`booking-ondevice`](./booking-ondevice) (On-Device Gemma 4 NPU) | [booking-ondevice-generation.mp4](./screenshots/booking-ondevice-generation.mp4) — 100% on-device Gemma 4 E2B on Pixel 11 Tensor G6 NPU (search → booking form → confirmation) |
+Click any preview thumbnail to watch the live Pixel 11 MP4 recording:
+
+| Sample | Preview & Video | Highlights |
+|---|---|---|
+| [`thai-food-semantic`](./thai-food-semantic) (Full Streaming) | [<img src="./screenshots/thai-food-semantic-restaurants.png" width="160" alt="Thai Kitchen Full Streaming Walkthrough" />](./screenshots/thai-food-semantic-streaming.mp4)<br>[▶ Watch full streaming demo (34s)](./screenshots/thai-food-semantic-streaming.mp4) | Live Gemini SSE → `CallSyntaxParser.parseChunk` streaming across London restaurants, Step-by-Step Pad Thai with live servings scaling, and inline Media3 ExoPlayer video. |
+| [`thai-food-semantic`](./thai-food-semantic) (Restaurants & Booking) | [<img src="./screenshots/thai-food-semantic-restaurants.png" width="160" alt="Thai Kitchen Restaurants & Booking" />](./screenshots/thai-food-semantic-restaurants.mp4)<br>[▶ Watch restaurants & booking (29s)](./screenshots/thai-food-semantic-restaurants.mp4) | Streaming London Pad Thai restaurant cards, neighborhood filter chips, and tapping **Reserve** to stream the interactive booking form. |
+| [`thai-food-semantic`](./thai-food-semantic) (Recipes & Portion Scaling) | [<img src="./screenshots/thai-food-semantic-recipe.png" width="160" alt="Thai Kitchen Recipes & Live Portion Scaling" />](./screenshots/thai-food-semantic-recipes.mp4)<br>[▶ Watch recipes & slider scaling (29s)](./screenshots/thai-food-semantic-recipes.mp4) | Streaming Thai recipes into Step-by-Step Pad Thai with real-time `Servings (1–8)` slider scaling (`2` → `6` servings) and custom `StarRating`. |
+| [`booking-ondevice`](./booking-ondevice) (On-Device Gemma 4 NPU) | [<img src="./screenshots/booking-ondevice-list.png" width="160" alt="Booking On-Device Gemma 4 NPU Generation" />](./screenshots/booking-ondevice-generation.mp4)<br>[▶ Watch on-device Gemma 4 demo (40s)](./screenshots/booking-ondevice-generation.mp4) | 100% on-device Gemma 4 E2B on Pixel 11 Tensor G6 NPU: search (`6.4 s`) → booking form (`8.0 s`) → confirmation (`5.4 s`). |
 
 ## Getting the AnySDUI artifacts
 
